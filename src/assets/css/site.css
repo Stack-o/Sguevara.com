@@ -916,3 +916,36 @@ a.lomo:hover .tapa, a.tapa:hover { transform: rotate(-1.2deg) translateY(-4px); 
 }
 @keyframes onda { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.45); opacity: 0; } }
 .rosa-fondo.se-puede-girar { cursor: pointer; }
+
+/* v6 — dos puertas: volver a la puerta y enlace cruzado a Build-a-verse */
+.puertas-volver {
+  display: inline-flex; align-items: center; gap: .4em; min-height: 40px; padding: 0 16px;
+  border: 1px solid var(--linea-2); border-radius: 999px; font-family: var(--mono); font-size: 13px;
+  letter-spacing: .04em; text-decoration: none; transition: background .2s, color .2s;
+}
+.puertas-volver:hover { background: var(--texto); color: var(--fondo); }
+.cabecera .logo { margin-right: auto; }
+.otra-puerta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 28px;
+  margin: 0 0 40px; padding: 26px 30px; border-radius: 10px; text-decoration: none;
+  background: #FFFFFF; color: #111; border: 3px solid #111;
+  font-family: "Avenir Next", "Futura", "Century Gothic", var(--mono); transition: transform .25s;
+}
+.otra-puerta:hover { transform: translateY(-3px); }
+.otra-puerta-pregunta { font-size: clamp(19px, 2.2vw, 26px); font-weight: 700; }
+.otra-puerta-destino { font-size: 17px; }
+.otra-puerta-destino b { background: #FFD21F; padding: 1px 6px; }
+@media (max-width: 640px) { .puertas-volver span { display: none; } }
+
+/* v6 — Observatorio */
+.obs { padding-top: 24px; padding-bottom: 72px; }
+.obs-titulo { font-family: var(--display, "Gloock"), serif; font-weight: 400; font-size: clamp(40px, 6vw, 76px); line-height: 1; margin: 6px 0 18px; }
+.obs-bajada { font-size: 21px; font-style: italic; max-width: 40ch; }
+.obs-camino { margin-top: 48px; padding: 30px; background: var(--recorte); border: 1px solid var(--linea); border-radius: 6px; }
+.obs-camino h2 { font-family: var(--display, "Gloock"), serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); margin: 6px 0 10px; }
+.obs-pasos { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.obs-pasos li { padding: 20px; border: 1px dashed var(--linea-2); border-radius: 6px; }
+.obs-pasos h3 { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; color: var(--tiempo); }
+.obs-pasos p { margin: 0; }
+.obs-estado { display: inline-block; margin-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
+.obs-proximos { margin-top: 40px; color: var(--texto-2); }

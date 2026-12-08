@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% set tituloPagina = (title + " — " + site.titulo) if title else (site.titulo + " — Tanmayo y anotaciones") %}
+  {% set tituloPagina = (title + " — " + site.titulo) if title else (site.titulo + " — Tanmayo y Build-a-verse") %}
   <title>{{ tituloPagina }}</title>
   <meta name="description" content="{{ extracto or descripcion or site.descripcion }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
@@ -25,17 +25,20 @@
 <body class="{{ claseCuerpo }}">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header class="cabecera envoltura">
-    <a class="logo" href="/" aria-label="Sergio Guevara — inicio">
+    <a class="puertas-volver" href="/" aria-label="Volver a las dos puertas">← <span>Las dos puertas</span></a>
+    <a class="logo" href="/tanmayo/" aria-label="Tanmayo — inicio">
       {% set claseMarca = "marca-nav" %}{% include "marca.njk" %}
       <span>Sergio Guevara Guitián</span>
     </a>
-    {% set enInicio = page.url == "/" %}
-    {% set enArq = page.url == "/tanmayo/" %}
+    {% set enInicio = page.url == "/tanmayo/" %}
+    {% set enArq = page.url == "/tanmayo/tres-preguntas/" %}
+    {% set enObs = page.url.startsWith("/tanmayo/observatorio") %}
     {% set enLibros = page.url.startsWith("/anotaciones") or page.url.startsWith("/compas-animico") %}
     <nav class="menu" aria-label="Principal">
-      <a href="{{ '' if enInicio else '/' }}#distinguir" data-seccion="distinguir">Distinguir</a>
-      <a href="{{ '' if enInicio else '/' }}#arquitectura" data-seccion="arquitectura"{% if enArq %} aria-current="true"{% endif %}>Arquitectura</a>
-      <a href="{{ '' if enInicio else '/' }}#libros" data-seccion="libros"{% if enLibros %} aria-current="true"{% endif %}>Libros<span class="menu-largo"> y anotaciones</span></a>
+      <a href="{{ '' if enInicio else '/tanmayo/' }}#distinguir" data-seccion="distinguir">Distinguir</a>
+      <a href="{{ '' if enInicio else '/tanmayo/' }}#arquitectura" data-seccion="arquitectura"{% if enArq %} aria-current="true"{% endif %}>Arquitectura</a>
+      <a href="{{ '' if enInicio else '/tanmayo/' }}#libros" data-seccion="libros"{% if enLibros %} aria-current="true"{% endif %}>Libros<span class="menu-largo"> y anotaciones</span></a>
+      <a href="/tanmayo/observatorio/"{% if enObs %} aria-current="page"{% endif %}>Observatorio</a>
       <a class="menu-externo" href="{{ site.linkedin }}">LinkedIn</a>
     </nav>
   </header>
@@ -45,7 +48,11 @@
   </main>
 
   <footer class="pie envoltura" id="conversemos">
-    {% if page.url != "/" %}<a class="volver-inicio" href="/">← Volver al inicio</a>{% endif %}
+    <a class="otra-puerta" href="/build-a-verse/">
+      <span class="otra-puerta-pregunta">¿Vienes para comprender el trabajo complejo?</span>
+      <span class="otra-puerta-destino">Eso lo vemos en <b>Build-a-verse</b> <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="volver-inicio" href="/">← Las dos puertas</a>
     <div class="pie-grande">
       {% set claseMarca = "marca-pie" %}{% include "marca.njk" %}
       <a class="conversemos" href="{{ site.linkedin }}">Sigamos la conversación en LinkedIn <span class="c-tiempo">↗</span></a>
