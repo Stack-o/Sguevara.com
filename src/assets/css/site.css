@@ -281,8 +281,6 @@ html, body { overflow-x: clip; }
   border-top: 1px solid var(--linea); font-family: var(--mono); font-size: 13px; text-transform: uppercase;
   letter-spacing: 0.05em; color: var(--apagado);
 }
-.pie-abierto { max-width: 60ch; margin: 48px 0 0; font-family: var(--serif); font-size: 19px; line-height: 1.5; color: var(--texto); }
-.pie-abierto b { color: var(--ser); font-weight: 600; }
 body.tierra .pie .c-sistemas { color: #7A2E05; }
 
 /* ---------- Lectura ---------- */
@@ -763,6 +761,15 @@ html { scroll-padding-top: 76px; }
 .c-portada-arte { position: relative; margin: 0; width: 100%; max-width: 400px; aspect-ratio: 4 / 5; justify-self: center; transform: rotate(1.5deg); }
 .c-portada-arte .papel { position: absolute; inset: 0; display: grid; place-items: center;
   background-image: repeating-radial-gradient(circle at 50% 46%, transparent 0 14px, color-mix(in srgb, var(--linea) 70%, transparent) 14px 15px); background-color: var(--recorte); }
+.c-portada-lado { display: flex; flex-direction: column; align-items: center; gap: 34px; min-width: 0; }
+.abierto { position: relative; width: 100%; max-width: 400px; padding: 26px 24px 22px; background: var(--recorte); border: 2px solid var(--texto); border-radius: 4px; box-shadow: 7px 7px 0 var(--ocre); transform: rotate(-1deg); }
+.abierto-sello { position: absolute; top: -17px; left: 18px; display: inline-flex; align-items: center; gap: 9px; margin: 0; padding: 6px 14px; background: var(--texto); color: var(--fondo); border-radius: 99px; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-2deg); }
+.abierto-puntos { display: inline-flex; gap: 4px; }
+.abierto-puntos i { width: 8px; height: 8px; border-radius: 50%; background: var(--ser); }
+.abierto-puntos i + i { background: var(--sistemas); } .abierto-puntos i + i + i { background: var(--ocre); }
+.abierto-texto { margin: 6px 0 0; font-family: var(--serif); font-size: 20px; line-height: 1.45; color: var(--texto); }
+.abierto-texto b { font-weight: 700; color: var(--ser); }
+.abierto-texto em { color: var(--tiempo); }
 .marca-portada { width: 58%; height: auto; color: var(--texto); }
 .marca-portada .punto { filter: drop-shadow(0 3px 2px var(--sombra)); }
 .c-portada-arte .cinta { top: 22px; left: -16px; transform: rotate(-4deg); }
