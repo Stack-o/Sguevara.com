@@ -1,0 +1,40 @@
+<svg class="bav-ilustracion" viewBox="150 20 600 490" role="img" aria-labelledby="ilu-encuentro-t">
+  <title id="ilu-encuentro-t">Ilustración geométrica: seis círculos de colores alrededor de una mesa, unidos por líneas, con notas que se superponen en el centro</title>
+  <rect width="800" height="520" fill="#FFFDF7"/>
+  <!-- contexto: anillos que no se mueven -->
+  <g fill="none" stroke="#111" stroke-opacity=".14" stroke-width="2">
+    <circle cx="400" cy="260" r="235"/><circle cx="400" cy="260" r="190" stroke-dasharray="4 10"/>
+  </g>
+  <!-- conversaciones: líneas que fluyen hacia el centro -->
+  <g class="ilu-hilos" fill="none" stroke-width="3.5" stroke-linecap="round">
+    <path d="M400 70 C400 150 380 190 400 240" stroke="#5B16F0"/>
+    <path d="M585 160 C520 190 480 220 425 250" stroke="#FF2E93"/>
+    <path d="M585 360 C520 330 470 300 425 275" stroke="#00B8D4"/>
+    <path d="M400 450 C410 380 390 330 400 285" stroke="#5B16F0"/>
+    <path d="M215 360 C280 330 330 300 375 275" stroke="#FF2E93"/>
+    <path d="M215 160 C280 190 320 220 375 250" stroke="#00B8D4"/>
+    <path d="M400 70 C520 90 585 120 585 160" stroke="#111" stroke-opacity=".25" stroke-dasharray="3 9"/>
+    <path d="M215 360 C230 420 330 450 400 450" stroke="#111" stroke-opacity=".25" stroke-dasharray="3 9"/>
+  </g>
+  <!-- la mesa -->
+  <rect x="300" y="185" width="200" height="150" rx="22" fill="#fff" stroke="#111" stroke-width="4"/>
+  <!-- notas que se cruzan en el centro -->
+  <g style="mix-blend-mode:multiply">
+    <rect x="330" y="205" width="62" height="62" fill="#FFE135" transform="rotate(-6 361 236)"/>
+    <rect x="372" y="222" width="62" height="62" fill="#00E5F0" opacity=".9" transform="rotate(5 403 253)"/>
+    <rect class="ilu-nota" x="412" y="206" width="62" height="62" fill="#FF2E93" opacity=".85" transform="rotate(-3 443 237)"/>
+    <rect x="350" y="262" width="54" height="54" fill="#B8F400" opacity=".9" transform="rotate(8 377 289)"/>
+  </g>
+  <!-- personas: solo formas -->
+  <g class="ilu-personas">
+    <circle cx="400" cy="70" r="36" fill="#5B16F0"/>
+    <circle cx="585" cy="160" r="32" fill="#FF2E93"/>
+    <rect x="555" y="330" width="62" height="62" rx="14" fill="#00E5F0"/>
+    <path d="M400 418 L436 480 L364 480 Z" fill="#FFE135" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="215" cy="360" r="34" fill="#B8F400"/>
+    <rect x="185" y="130" width="60" height="60" rx="30" fill="none" stroke="#111" stroke-width="5"/>
+  </g>
+  <!-- un octógono que llega desde afuera: otra mirada -->
+  <path class="ilu-llega" d="M700 420 l18 0 l13 13 l0 18 l-13 13 l-18 0 l-13 -13 l0 -18 Z" fill="none" stroke="#5B16F0" stroke-width="4"/>
+  <path d="M690 440 C650 420 610 400 590 380" fill="none" stroke="#5B16F0" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+</svg>

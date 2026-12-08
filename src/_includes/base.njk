@@ -21,6 +21,7 @@
   <link rel="alternate" type="application/atom+xml" title="Anotaciones — Sergio Guevara" href="/feed.xml">
   <link rel="preload" href="/assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/avatar.css">
 </head>
 <body class="{{ claseCuerpo }}">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -49,8 +50,11 @@
 
   <footer class="pie envoltura" id="conversemos">
     <a class="otra-puerta" href="/build-a-verse/">
-      <span class="otra-puerta-pregunta">¿Vienes para comprender el trabajo complejo?</span>
-      <span class="otra-puerta-destino">Eso lo vemos en <b>Build-a-verse</b> <span aria-hidden="true">→</span></span>
+      <span class="otra-puerta-avatar">{% set avId = "otra" %}{% include "avatar.njk" %}</span>
+      <span class="otra-puerta-globo">
+        <span class="otra-puerta-pregunta">¿Vienes para comprender el trabajo complejo?</span>
+        <span class="otra-puerta-destino">Eso lo vemos en <b><span>B</span>uild-a-verse</b> <span class="otra-puerta-flecha" aria-hidden="true">→</span></span>
+      </span>
     </a>
     <a class="volver-inicio" href="/">← Las dos puertas</a>
     <div class="pie-grande">

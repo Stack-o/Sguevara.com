@@ -13,19 +13,23 @@
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <meta property="og:image" content="{{ site.url }}/assets/img/build-a-verse/organizarnos-portada.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#FBF6EE">
+  <meta name="theme-color" content="#5B16F0">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/avatar.css">
   <link rel="stylesheet" href="/assets/css/bav.css">
 </head>
 <body class="bav">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header class="bav-cabecera">
-    <a class="bav-volver" href="/">← <span>Las dos puertas</span></a>
+    <a class="bav-volver" href="/">
+      <span class="bav-volver-avatar">{% set avId = "volver" %}{% include "avatar.njk" %}</span>
+      <span class="bav-volver-texto">Volver a las <b>dos puertas</b></span>
+    </a>
     <a class="bav-marca" href="/build-a-verse/" aria-label="Build-a-verse — inicio"><span class="bav-b">B</span>UILD-A-VERSE</a>
     <nav class="bav-menu" aria-label="Build-a-verse">
       <a href="/build-a-verse/#libro">El libro</a>
       <a href="/build-a-verse/#edicion-interactiva">Edición interactiva</a>
-      <a href="/build-a-verse/#talleres">Talleres</a>
+      <a href="/build-a-verse/#encuentros">Encuentros</a>
     </nav>
   </header>
 
@@ -35,8 +39,11 @@
 
   <footer class="bav-pie">
     <a class="bav-otra" href="/tanmayo/">
-      <span class="bav-otra-pregunta">¿Venías por Tanmayo?</span>
-      <span class="bav-otra-destino">Allí vemos otras formas posibles de estar en el mundo <span aria-hidden="true">→</span></span>
+      <span class="bav-otra-avatar">{% set avId = "otra" %}{% include "avatar.njk" %}</span>
+      <span class="bav-otra-globo">
+        <span class="bav-otra-pregunta">¿Venías por Tanmayo?</span>
+        <span class="bav-otra-destino">Allí vemos otras formas posibles de estar en el mundo <span class="bav-otra-flecha" aria-hidden="true">→</span></span>
+      </span>
     </a>
     <div class="bav-pie-linea">
       <span>{{ site.autor }} · sguevara.com</span>

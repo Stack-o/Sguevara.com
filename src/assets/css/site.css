@@ -925,16 +925,18 @@ a.lomo:hover .tapa, a.tapa:hover { transform: rotate(-1.2deg) translateY(-4px); 
 }
 .puertas-volver:hover { background: var(--texto); color: var(--fondo); }
 .cabecera .logo { margin-right: auto; }
-.otra-puerta {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 28px;
-  margin: 0 0 40px; padding: 26px 30px; border-radius: 10px; text-decoration: none;
-  background: #FFFFFF; color: #111; border: 3px solid #111;
-  font-family: "Avenir Next", "Futura", "Century Gothic", var(--mono); transition: transform .25s;
-}
-.otra-puerta:hover { transform: translateY(-3px); }
-.otra-puerta-pregunta { font-size: clamp(19px, 2.2vw, 26px); font-weight: 700; }
+.otra-puerta { display: flex; align-items: center; gap: clamp(14px, 2vw, 24px); margin: 0 0 40px; text-decoration: none; color: #fff; font-family: "Avenir Next", "Futura", "Century Gothic", var(--mono); }
+.otra-puerta-avatar { width: clamp(70px, 8vw, 104px); flex: none; filter: drop-shadow(0 8px 16px rgba(0,0,0,.18)); }
+.otra-puerta-globo { position: relative; flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 28px; padding: 24px 30px; border-radius: 28px;
+  background: radial-gradient(70% 120% at 100% 0%, rgba(255,46,147,.9), rgba(255,46,147,0) 60%), #5B16F0; box-shadow: 0 14px 30px rgba(58,12,163,.25); transition: transform .25s; }
+.otra-puerta-globo::before { content: ""; position: absolute; left: -16px; top: 50%; margin-top: -12px; border: 12px solid transparent; border-right: 17px solid #5B16F0; border-left: 0; }
+.otra-puerta:hover .otra-puerta-globo { transform: translateX(4px); }
+.otra-puerta-pregunta { font-size: clamp(20px, 2.4vw, 28px); font-weight: 800; line-height: 1.15; }
 .otra-puerta-destino { font-size: 17px; }
-.otra-puerta-destino b { background: #FFD21F; padding: 1px 6px; }
+.otra-puerta-destino b { color: #111; background: #FFE135; padding: 1px 8px; border-radius: 4px; }
+.otra-puerta-flecha { display: inline-block; transition: transform .25s; }
+.otra-puerta:hover .otra-puerta-flecha { transform: translateX(6px); }
+@media (max-width: 640px) { .otra-puerta { align-items: flex-start; } .otra-puerta-globo::before { top: 34px; } }
 @media (max-width: 640px) { .puertas-volver span { display: none; } }
 
 /* v6 — Observatorio */

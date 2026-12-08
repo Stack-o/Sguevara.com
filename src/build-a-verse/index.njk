@@ -2,47 +2,53 @@
 layout: bav.njk
 title: Build-a-verse · Organizar(nos)
 permalink: /build-a-verse/
-descripcion: Build-a-verse. Organizar(nos), cómo actuamos, decidimos y comprendemos el trabajo complejo. Edición interactiva del libro y talleres para equipos.
+descripcion: Build-a-verse. Organizar(nos), cómo actuamos, decidimos y comprendemos el trabajo complejo. Edición interactiva del libro y lo que va quedando de los encuentros con equipos.
 ---
-<section class="bav-hero" id="libro">
-  <div class="bav-hero-texto">
-    <p class="bav-kicker">Parte de la serie <b><span class="bav-b">B</span>UILD-A-VERSE</b></p>
-    <h1>Organizar<em>(nos)</em></h1>
-    <p class="bav-sub">Cómo actuamos, decidimos y comprendemos el trabajo <b>complejo</b>.</p>
-    <div class="bav-botones">
-      <a class="bav-boton" href="/build-a-verse/organizarnos/capitulo-1/">Leer el capítulo 1 <span aria-hidden="true">→</span></a>
-      <a class="bav-boton bav-boton-borde" href="#talleres">Ver los talleres</a>
+<section class="bav-banda bav-hero-banda" id="libro">
+  <div class="bav-hero bav-envoltura">
+    <div class="bav-hero-texto">
+      <p class="bav-kicker">Parte de la serie <b><span class="bav-b">B</span>UILD-A-VERSE</b></p>
+      <h1>Organizar<em>(nos)</em></h1>
+      <p class="bav-sub">Cómo actuamos, decidimos y comprendemos el trabajo <b>complejo</b>.</p>
+      <div class="bav-botones">
+        <a class="bav-boton" href="/build-a-verse/organizarnos/capitulo-1/">Leer el capítulo 1 <span aria-hidden="true">→</span></a>
+        <a class="bav-boton bav-boton-borde" href="#encuentros">Ver los encuentros</a>
+      </div>
     </div>
+    <figure class="bav-hero-portada">
+      <img src="/assets/img/build-a-verse/organizarnos-portada.jpg" alt="Carátula de Organizar(nos), de Sergio Guevara Guitián, parte de la serie Build-a-verse, edición interactiva" width="760" height="1019">
+    </figure>
   </div>
-  <figure class="bav-hero-portada">
-    <img src="/assets/img/build-a-verse/organizarnos-portada.jpg" alt="Carátula de Organizar(nos), de Sergio Guevara Guitián, parte de la serie Build-a-verse, edición interactiva" width="760" height="1019">
-  </figure>
   <div class="bav-fondo" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"></span></div>
 </section>
 
-<section class="bav-seccion" id="edicion-interactiva" aria-labelledby="t-edicion">
-  <p class="bav-etiqueta">Edición interactiva</p>
-  <h2 id="t-edicion">Leer, explorar, experimentar</h2>
-  <p class="bav-texto">Cada capítulo se lee, se explora como mapa y se lleva a una práctica con tu equipo.</p>
-  <a class="bav-capitulo" href="/build-a-verse/organizarnos/capitulo-1/">
-    <span class="bav-capitulo-num">1</span>
-    <span class="bav-capitulo-texto">
-      <small>Capítulo 1</small>
-      <b>La organización más allá de su estructura</b>
-      <span class="bav-capitulo-ir">Abrir la edición interactiva →</span>
-    </span>
-  </a>
-  <p class="bav-nota">Los siguientes capítulos se suman aquí cuando estén listos.</p>
+<section class="bav-banda bav-banda-amarilla" id="edicion-interactiva" aria-labelledby="t-edicion">
+  <div class="bav-envoltura">
+    <p class="bav-etiqueta">Edición interactiva</p>
+    <h2 id="t-edicion">Leer, explorar, experimentar</h2>
+    <p class="bav-texto">Cada capítulo se lee, se explora como mapa y se lleva a una práctica con tu equipo.</p>
+    <a class="bav-capitulo" href="/build-a-verse/organizarnos/capitulo-1/">
+      <span class="bav-capitulo-num">1</span>
+      <span class="bav-capitulo-texto">
+        <small>Capítulo 1</small>
+        <b>La organización más allá de su estructura</b>
+        <span class="bav-capitulo-ir">Abrir la edición interactiva →</span>
+      </span>
+    </a>
+    <p class="bav-nota">Los siguientes capítulos se suman aquí cuando estén listos.</p>
+  </div>
 </section>
 
-<section class="bav-seccion bav-talleres" id="talleres" aria-labelledby="t-talleres">
-  <div class="bav-talleres-texto">
-    <p class="bav-etiqueta">Talleres</p>
-    <h2 id="t-talleres">Organizar(nos) con tu equipo</h2>
-    <p class="bav-texto">El libro llevado a la pared: el equipo mira cómo trabaja hoy, distingue dónde se traba el flujo y decide qué probar. Con post-its, conversación y una práctica concreta para el lunes.</p>
-    <a class="bav-boton" href="{{ site.linkedin }}">Conversemos sobre un taller <span aria-hidden="true">↗</span></a>
+<section class="bav-banda" id="encuentros" aria-labelledby="t-encuentros">
+  <div class="bav-envoltura bav-encuentros">
+    <div class="bav-encuentros-texto">
+      <p class="bav-etiqueta">Encuentros</p>
+      <h2 id="t-encuentros">Lo que pasa cuando nos sentamos a organizar(nos)</h2>
+      <p class="bav-texto">Equipos que miran juntos cómo trabajan, distinguen dónde se traba el flujo y prueban algo distinto. Aquí iremos dejando lo que queda de esos encuentros: las preguntas que aparecieron, los mapas que armamos y lo que aprendimos.</p>
+      <p class="bav-pronto">Pronto, las primeras notas.</p>
+    </div>
+    <figure class="bav-encuentros-ilu">
+      {% include "bav-encuentro.njk" %}
+    </figure>
   </div>
-  <figure class="bav-talleres-ilu">
-    {% include "bav-taller.njk" %}
-  </figure>
 </section>

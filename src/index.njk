@@ -16,9 +16,10 @@ descripcion: Sergio Guevara Guitián. Dos puertas. Build-a-verse para comprender
   <meta property="og:url" content="{{ site.url }}/">
   <meta property="og:image" content="{{ site.url }}/assets/img/compartir.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#FBF6EE">
+  <meta name="theme-color" content="#5B16F0">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/avatar.css">
   <link rel="stylesheet" href="/assets/css/puerta.css">
   <script>
     // Enlaces viejos a secciones de la home (/#distinguir, /#arquitectura, /#libros) ahora viven en /tanmayo/
@@ -31,8 +32,10 @@ descripcion: Sergio Guevara Guitián. Dos puertas. Build-a-verse para comprender
 <body>
   <main class="puerta-pagina">
     <header class="pregunta">
-      <h1>¿Qué te trae hoy por aquí?</h1>
-      <p>{{ site.autor }} · dos puertas</p>
+      <div class="dice">
+        <div class="dice-avatar">{% set avId = "puerta" %}{% include "avatar.njk" %}</div>
+        <h1 class="globo">¿Qué te trae <span>hoy</span> por aquí?</h1>
+      </div>
     </header>
 
     <div class="puertas">
@@ -49,7 +52,7 @@ descripcion: Sergio Guevara Guitián. Dos puertas. Build-a-verse para comprender
         <div class="rotulo">
           <p class="kicker"><span class="bav-b">B</span>uild-a-verse · organizaciones</p>
           <h2>Organizar<em>(nos)</em></h2>
-          <p class="bajada">Cómo actuamos, decidimos y comprendemos el trabajo complejo. El libro, la edición interactiva y los talleres.</p>
+          <p class="bajada">Cómo actuamos, decidimos y comprendemos el trabajo complejo. El libro, la edición interactiva y lo que va pasando en los encuentros.</p>
           <span class="entrar">Entrar a Build-a-verse <span aria-hidden="true">→</span></span>
         </div>
       </a>
