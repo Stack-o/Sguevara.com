@@ -281,6 +281,8 @@ html, body { overflow-x: clip; }
   border-top: 1px solid var(--linea); font-family: var(--mono); font-size: 13px; text-transform: uppercase;
   letter-spacing: 0.05em; color: var(--apagado);
 }
+.pie-abierto { max-width: 60ch; margin: 48px 0 0; font-family: var(--serif); font-size: 19px; line-height: 1.5; color: var(--texto); }
+.pie-abierto b { color: var(--ser); font-weight: 600; }
 body.tierra .pie .c-sistemas { color: #7A2E05; }
 
 /* ---------- Lectura ---------- */

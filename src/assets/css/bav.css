@@ -94,6 +94,8 @@ a { color: inherit; }
 .bav-otra-destino b { color: var(--tinta); background: var(--amarillo); padding: 1px 8px; border-radius: 4px; }
 .bav-otra-flecha { display: inline-block; transition: transform .25s; }
 .bav-otra:hover .bav-otra-flecha { transform: translateX(6px); }
+.bav-declaracion { max-width: 62ch; margin-top: 40px; padding: 16px 20px; background: #fff; border: 3px solid var(--tinta); border-radius: 8px; box-shadow: 6px 6px 0 var(--amarillo); font-size: 16px; line-height: 1.5; }
+.bav-declaracion b { color: var(--violeta); }
 .bav-pie-linea { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 32px; font-size: 14px; color: #444; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -70,7 +70,7 @@ p, h1, h2 { margin: 0; }
 .puntos i + i { background: #D9A85B; } .puntos i + i + i { background: #6A9EA0; }
 .umbral, .onda { position: absolute; left: 50%; top: 15%; width: min(36vh, 52%); aspect-ratio: 3 / 4.1; border-radius: 999px 999px 6px 6px; }
 .umbral { z-index: 2; transform: translateX(-50%); background: #EFE6D6; display: grid; place-items: center; box-shadow: inset 0 0 0 10px rgba(201,138,58,.28), 0 0 80px rgba(231,192,138,.35); transition: transform .6s; }
-.umbral img { width: 86%; height: auto; }
+.umbral img { width: 90%; height: auto; }
 .p-tanmayo:hover .umbral { transform: translateX(-50%) scale(1.03); }
 .onda { z-index: 1; border: 1.5px solid rgba(231,192,138,.4); animation: onda 6s ease-out infinite; }
 .onda.o2 { animation-delay: -3s; }
@@ -90,5 +90,6 @@ p, h1, h2 { margin: 0; }
   .c1 { top: 8%; } .c2 { top: 15%; } .c3 { top: 22%; }
   .postit { width: 70px; height: 70px; font-size: 10px; }
   .pi1 { top: 10%; left: 36%; } .pi2 { top: 28%; left: 30%; } .pi3 { top: 18%; left: 52%; } .pi4 { top: 34%; left: 50%; }
-  .umbral, .onda { top: 7%; width: 44%; }
+  .umbral, .onda { top: 7%; width: 60%; }
+  .hilo { inset: auto 0 auto 0; top: 0; height: 52%; }
 }
