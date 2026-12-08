@@ -28,7 +28,7 @@ a { color: inherit; }
 .bav-volver-avatar { width: 38px; flex: none; }
 .bav-volver-texto b { font-weight: 800; }
 .bav-marca { margin-right: auto; font-weight: 800; letter-spacing: .18em; text-decoration: none; font-size: 15px; }
-.bav-menu { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.bav-menu { display: flex; flex-wrap: nowrap; gap: 4px 22px; white-space: nowrap; }
 .bav-menu a { padding: 8px 0; text-decoration: none; font-weight: 700; font-size: 15px; }
 .bav-menu a:hover { color: var(--violeta); }
 
@@ -85,11 +85,13 @@ a { color: inherit; }
 .bav-pie { max-width: var(--ancho); margin: 0 auto; padding: 8vh 4vw 40px; }
 .bav-otra { display: flex; align-items: center; gap: clamp(14px, 2vw, 24px); text-decoration: none; color: #1E1A17; }
 .bav-otra-avatar { width: clamp(70px, 8vw, 104px); flex: none; filter: drop-shadow(0 8px 16px rgba(0,0,0,.18)); }
-.bav-otra-globo { position: relative; flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 28px; padding: 24px 30px; border-radius: 28px; background: radial-gradient(120% 140% at 80% 20%, #F1D3A4, #E7C08A 45%, #C98A3A); box-shadow: 0 14px 30px rgba(59,32,10,.22); transition: transform .25s; }
-.bav-otra-globo::before { content: ""; position: absolute; left: -16px; top: 50%; margin-top: -12px; border: 12px solid transparent; border-right: 17px solid #EBC793; border-left: 0; }
+.bav-otra-globo { position: relative; flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 28px; padding: 24px 30px; border-radius: 28px; color: #fff;
+  background: radial-gradient(70% 120% at 100% 0%, rgba(255,46,147,.9), rgba(255,46,147,0) 60%), var(--violeta); box-shadow: 0 14px 30px rgba(58,12,163,.25); transition: transform .25s; }
+.bav-otra-globo::before { content: ""; position: absolute; left: -16px; top: 50%; margin-top: -12px; border: 12px solid transparent; border-right: 17px solid var(--violeta); border-left: 0; }
 .bav-otra:hover .bav-otra-globo { transform: translateX(4px); }
-.bav-otra-pregunta { font-family: "Gloock", Georgia, serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.1; }
-.bav-otra-destino { font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: 19px; }
+.bav-otra-pregunta { font-size: clamp(20px, 2.4vw, 28px); font-weight: 800; line-height: 1.15; }
+.bav-otra-destino { font-size: 17px; }
+.bav-otra-destino b { color: var(--tinta); background: var(--amarillo); padding: 1px 8px; border-radius: 4px; }
 .bav-otra-flecha { display: inline-block; transition: transform .25s; }
 .bav-otra:hover .bav-otra-flecha { transform: translateX(6px); }
 .bav-pie-linea { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 32px; font-size: 14px; color: #444; }
