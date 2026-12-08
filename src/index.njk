@@ -1,190 +1,74 @@
 ---
-layout: base.njk
-claseCuerpo: landing
+permalink: /
+descripcion: Sergio Guevara Guitián. Dos puertas. Build-a-verse para comprender el trabajo complejo y Tanmayo para explorar otras formas posibles de estar en el mundo.
 ---
-{% set notasInicio = collections.anotaciones | ultimaYDestacada %}
-
-<!-- f. 1 · Portada -->
-<section class="c-portada envoltura" id="inicio">
-  <div class="c-portada-texto">
-    <p class="eyebrow">Tanmayo · cuaderno de Sergio Guevara</p>
-    <h1 class="c-titulo">Arquitectura del <span>Ser Humano</span></h1>
-    <p class="c-tiempos">Somos Tiempo · Vivimos con Ritmos · Vivimos según Tiempos</p>
-    <p class="c-frase">Usando <span class="c-sistemas">distinciones</span> incómodas para abordar el sentido común que <span class="c-ser">no es común</span>, <span class="c-tiempo">ni tiene sentido</span>.</p>
-    <p class="c-bajada">Pienso sobre sistemas, complejidad y cómo lo abordamos. Mi curiosidad sin fin que me lleva por varios lugares los comparto a través de Tanmayo, libros, clases, artefactos y anotaciones.</p>
-    <div class="botones">
-      <a class="boton boton-tinta" href="#distinguir">Empezar por las distinciones ↓</a>
-      <a class="boton boton-borde" href="#libros">Ir a los libros</a>
-    </div>
-  </div>
-  <figure class="c-portada-arte" aria-hidden="true">
-    <div class="papel rasgado">
-      {% set claseMarca = "marca-portada" %}{% include "marca.njk" %}
-    </div>
-    <span class="cinta">«Lo que no se nombra, tiende a confundir»</span>
-    <span class="cinta cinta-folio">f. 1 · Tanmayo</span>
-  </figure>
-</section>
-
-<!-- f. 2 · Formas de distinguir -->
-<section class="c-folio envoltura" id="distinguir" aria-labelledby="t-distinguir">
-  <div class="c-folio-cabeza">
-    <div>
-      <p class="folio">f. 2 · Formas de distinguir</p>
-      <h2 id="t-distinguir">Las posibilidades se multiplican al distinguir</h2>
-      <p class="c-lede">Las distinciones son la puerta de entrada. Se sostienen sobre dos maneras de mirar: el sistema y la propensión.</p>
-    </div>
-    <p class="nota-margen"><b>Cómo leerla</b>Una pirámide apilada: lo de arriba no se puede sostener si las bases no tienen firmeza.</p>
-  </div>
-  <div class="piramide" role="list">
-    <div class="piedra piedra-cima tema-ser" role="listitem">
-      <span class="piedra-rol">Punto de entrada</span>
-      <h3>Las distinciones</h3>
-      <p><strong>Distinguir para decidir.</strong> Lo que no se nombra, no se puede ver. Y lo que no ves, lo repites en automático.</p>
-    </div>
-    <div class="piedra piedra-base tema-sistemas" role="listitem">
-      <span class="piedra-rol">Base</span>
-      <h3>Ver de manera sistémica</h3>
-      <p><strong>El sistema, no las personas.</strong> Cuando un equipo se esfuerza y no avanza, casi siempre es la estructura la que habla.</p>
-    </div>
-    <div class="piedra piedra-base tema-tiempo" role="listitem">
-      <span class="piedra-rol">Base</span>
-      <h3>La propensión</h3>
-      <p><strong>La propensión, no los estados.</strong> No buscamos llegar a un estado ideal: leemos hacia dónde ya se inclina la situación y acompañamos ese movimiento.</p>
-    </div>
-    <span class="piramide-suelo" aria-hidden="true"></span>
-  </div>
-  <a class="seguir" href="/tanmayo/">Recorrer Tanmayo →</a>
-</section>
-
-<!-- f. 3 · La arquitectura -->
-<section class="c-folio envoltura" id="arquitectura" aria-labelledby="t-arquitectura">
-  <div class="c-folio-cabeza">
-    <div>
-      <p class="folio">f. 3 · La arquitectura</p>
-      <h2 id="t-arquitectura">Tres preguntas para habitar una situación</h2>
-      <p class="c-lede">Sin respuestas prescritas. Empieza por lo simple; el mapa extendido muestra lo que opera debajo.</p>
-    </div>
-    <p class="nota-margen"><b>Ve despacio</b>El centro no es un estado al que llegar: es quien habita.</p>
-  </div>
-  <div class="arquitectura" data-arquitectura data-mostrando="1">
-    <div class="niveles" role="group" aria-label="Nivel del mapa" hidden>
-      <button type="button" data-nivel-boton="1" aria-pressed="true">Simple</button>
-      <button type="button" data-nivel-boton="2" aria-pressed="false">Extendido</button>
-    </div>
-    <div class="arq-mapa">
-      <div class="arq-centro">
-        <div><strong>Habitar</strong><span>navegando y cuidando</span><small data-nivel="1">en tiempo</small><small data-nivel="2" hidden>el habitante: distinguible, no separable del campo</small></div>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.titulo }} — Build-a-verse y Tanmayo</title>
+  <meta name="description" content="{{ descripcion }}">
+  <link rel="canonical" href="{{ site.url }}/">
+  <meta property="og:title" content="{{ site.titulo }} — Build-a-verse y Tanmayo">
+  <meta property="og:description" content="{{ descripcion }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url }}/">
+  <meta property="og:image" content="{{ site.url }}/assets/img/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#5B16F0">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/avatar.css">
+  <link rel="stylesheet" href="/assets/css/puerta.css">
+  <script>
+    // Enlaces viejos a secciones de la home (/#distinguir, /#arquitectura, /#libros) ahora viven en /tanmayo/
+    (function () {
+      var h = location.hash.slice(1);
+      if (["inicio", "distinguir", "arquitectura", "libros", "conversemos"].indexOf(h) > -1) location.replace("/tanmayo/#" + h);
+    })();
+  </script>
+</head>
+<body>
+  <main class="puerta-pagina">
+    <header class="pregunta">
+      <div class="dice">
+        <div class="dice-avatar">{% set avId = "puerta" %}{% include "avatar.njk" %}</div>
+        <h1 class="globo">¿Qué te trae <span>hoy</span> por aquí?</h1>
       </div>
-      {% for cap in tanmayo.capitulos %}
-      <div class="arq-nodo arq-n{{ loop.index }}" data-nivel="1">
-        <span class="arq-num">{{ cap.n }}</span>
-        <h3>{{ cap.pregunta }}</h3>
-        <p>{{ cap.intro }}</p>
-      </div>
-      {% endfor %}
-      <div class="arq-nodo arq-e1 tema-sistemas" data-nivel="2" hidden><h3>Lo que viene operando</h3><span class="arq-terminos">Cuerpo · Historia · Relaciones</span><p>y más: narrativas, habitus, clima…</p></div>
-      <div class="arq-nodo arq-e2 tema-ser" data-nivel="2" hidden><h3>Lo que ocurre</h3><span class="arq-terminos">Perturbación · Afectación · Diferenciación · Reorganización</span></div>
-      <div class="arq-nodo arq-e3 tema-musgo" data-nivel="2" hidden><h3>Lo que se conserva</h3><span class="arq-terminos">Continuidad · Estabilización</span><p>continuar no es quedarse igual</p></div>
-      <div class="arq-nodo arq-e4 tema-tiempo" data-nivel="2" hidden><h3>Lo que inclina</h3><span class="arq-terminos">Propensiones · Potenciales</span><p>tiende, sin estar decidido</p></div>
-    </div>
-    <p class="arq-pie"><span data-nivel="1">Tres preguntas</span><span data-nivel="2" hidden>Extendido: el mapa completo</span></p>
-  </div>
-  <a class="seguir" href="/tanmayo/">Recorrer la arquitectura extendida →</a>
-</section>
+    </header>
 
-<!-- f. 4 · Libros y anotaciones -->
-<section class="c-folio envoltura" id="libros" aria-labelledby="t-libros">
-  <div class="c-folio-cabeza">
-    <div>
-      <p class="folio">f. 4 · Libros y anotaciones</p>
-      <h2 id="t-libros">Lo que voy escribiendo y leyendo</h2>
-      <p class="c-lede">El Compás Anímico, Lecturas anotadas y Notas sueltas de varios lugares.</p>
-    </div>
-    <p class="nota-margen"><b>En la mesa</b>Zhuangzi todavía tiene la tinta fresca.</p>
-  </div>
-
-  <article class="libro-compas" aria-labelledby="t-compas">
-    {% include "taller.njk" %}
-    <div class="libro-compas-texto">
-      <span class="sello sello-listo">Libro · 20 principios</span>
-      <h3 id="t-compas">El Pequeño Libro del Compás Anímico</h3>
-      <p class="cursiva">Para navegar tus experiencias no necesitas mapas ajenos… necesitas un compás propio.</p>
-      <p>20 principios. Tienen números, pero no un orden: solo la dirección que tu compás elija.</p>
-      <div class="botones">
-        <a class="boton boton-tinta" href="/compas-animico/">Explorar los 20 principios</a>
-      </div>
-    </div>
-    <div class="rosa" data-rosa>
-      <div class="rosa-esfera">
-        <svg class="rosa-fondo" viewBox="0 0 400 400" aria-hidden="true">
-          <circle cx="200" cy="200" r="168" fill="none" stroke="#2A1A0E" stroke-opacity=".35" stroke-width="1"/>
-          <circle cx="200" cy="200" r="60" fill="#3E5A3A"/>
-          <circle cx="200" cy="200" r="54" fill="none" stroke="#F3E3CB" stroke-opacity=".35" stroke-dasharray="2 6"/>
-          <g class="rosa-aguja" data-aguja>
-            <path d="M200 92 L212 200 L200 308 L188 200 Z" fill="#7A2E05"/>
-            <path d="M200 200 L212 200 L200 308 L188 200 Z" fill="#F3E3CB"/>
-            <circle cx="200" cy="200" r="7" fill="#2A1A0E"/>
-          </g>
-        </svg>
-        {% for p in principios %}
-        <a class="rosa-nodo" href="/compas-animico/libro/#p-{{ p.n }}" data-n="{{ p.n }}" style="--a: {{ (p.n - 1) * 18 }}deg" aria-label="Principio {{ p.n }}: {{ p.titulo }}">{{ p.n }}</a>
-        {% endfor %}
-      </div>
-      <div class="rosa-lectura">
-        <p class="rosa-guia">Déjate guiar por el número que más resuene contigo, o gira el compás.</p>
-        <button type="button" class="boton boton-tinta" data-girar hidden>Girar el compás</button>
-        <div class="rosa-principio" data-principio aria-live="polite" hidden>
-          <span class="rosa-num" data-p-n></span>
-          <h4 data-p-titulo></h4>
-          <p class="cursiva" data-p-frase></p>
-          <div class="rosa-enlaces"><a data-p-libro href="/compas-animico/libro/">Leer en el libro →</a><a data-p-nota href="#" hidden>Leer la nota →</a></div>
+    <div class="puertas">
+      <a class="puerta p-bav" href="/build-a-verse/">
+        <div class="escena" aria-hidden="true">
+          <span class="circ c1"></span><span class="circ c2"></span><span class="circ c3"></span>
+          <svg class="hilo" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M22 40 C40 40 45 60 62 52 S80 40 92 46"/><path d="M24 55 C40 70 55 30 70 38"/></svg>
+          <picture class="libro"><img src="/assets/img/build-a-verse/organizarnos-portada.jpg" alt="" width="760" height="1019"></picture>
+          <span class="postit pi1">¿Quién decide?</span>
+          <span class="postit pi2">Flujo de valor</span>
+          <span class="postit pi3">Organizar(nos)</span>
+          <span class="postit pi4">¿Qué aprendimos?</span>
         </div>
-      </div>
-      <script type="application/json" id="principios-datos">{{ principios | dump | safe }}</script>
-    </div>
-  </article>
-
-  <div class="estante">
-    <a class="lomo" href="/lecturas/el-jardinero/">
-      <span class="tapa tapa-jardin">
-        <picture><source srcset="/assets/img/jardinero-poema6.webp" type="image/webp"><img src="/assets/img/jardinero-poema6.jpg" alt="" width="900" height="1290" loading="lazy"></picture>
-      </span>
-      <span class="sello sello-listo">Lectura · 85 poemas</span>
-      <span class="lomo-titulo">El jardinero</span>
-      <span class="lomo-texto">Tagore en español y en inglés, verso a verso. Cada poema que lees florece en el jardín.</span>
-    </a>
-    <a class="lomo" href="/lecturas/zhuangzi/">
-      <span class="tapa tapa-zhuangzi" aria-hidden="true">
-        <svg viewBox="0 0 240 320">
-          <g fill="none" stroke="#5E9A97" opacity=".5"><circle cx="120" cy="140" r="40"/><circle cx="120" cy="140" r="62"/><circle cx="120" cy="140" r="84"/></g>
-          <g transform="translate(120 140)"><path class="ala ala-i" d="M0 0 C-30 -40 -60 -20 -46 6 C-34 28 -10 14 0 0Z" fill="#D9A055"/><path class="ala" d="M0 0 C30 -40 60 -20 46 6 C34 28 10 14 0 0Z" fill="#DE7A52"/><path d="M0 -14 V24" stroke="#EDE3CF" stroke-width="3" stroke-linecap="round"/></g>
-          <ellipse cx="60" cy="262" rx="8" ry="16" fill="#93AE72"/>
-          <text x="182" y="272" fill="#EDE3CF" font-size="34" text-anchor="middle" font-family="'Songti TC','Noto Serif TC',serif">莊子</text>
-        </svg>
-        <span class="cinta cinta-proceso">en proceso</span>
-      </span>
-      <span class="sello sello-proceso">En proceso · 36 cuentos</span>
-      <span class="lomo-titulo">Cuentos de Zhuangzi</span>
-      <span class="lomo-texto">Parábolas del Zhuangzi en español y en chino. El índice son crisálidas que se vuelven mariposas al leer.</span>
-    </a>
-    <div class="lomo lomo-notas">
-      <a class="tapa tapa-notas" href="/anotaciones/">
-        {% set n = notasInicio[0] %}
-        {% if n %}
-        <span class="renglon-meta">{% if n.data.destacada %}★ Destacada{% else %}La más reciente{% endif %} · {{ n.data.tema }}</span>
-        <span class="renglon-titulo">{{ n.data.title }}</span>
-        <span class="renglon-texto">{{ n.data.extracto }}</span>
-        {% endif %}
+        <div class="rotulo">
+          <p class="kicker"><span class="bav-b">B</span>uild-a-verse · organizaciones</p>
+          <h2>Organizar<em>(nos)</em></h2>
+          <p class="bajada">Cómo actuamos, decidimos y comprendemos el trabajo complejo. El libro, la edición interactiva y lo que va pasando en los encuentros.</p>
+          <span class="entrar">Entrar a Build-a-verse <span aria-hidden="true">→</span></span>
+        </div>
       </a>
-      <span class="sello sello-listo">Anotaciones · {{ collections.anotaciones.length }} entradas</span>
-      <span class="lomo-titulo">Anotaciones</span>
-      <ul class="lomo-lista">
-        {% for n in collections.anotaciones | recientes(3) %}
-        <li class="tema-{{ n.data.tema | slugTema }}"><a href="{{ n.url }}"><span class="punto-tema" aria-hidden="true"></span>{{ n.data.title }}</a></li>
-        {% endfor %}
-      </ul>
+
+      <a class="puerta p-tanmayo" href="/tanmayo/">
+        <span class="onda" aria-hidden="true"></span><span class="onda o2" aria-hidden="true"></span>
+        <div class="umbral" aria-hidden="true"><img src="/assets/img/tanmayo-wordmark.svg" alt="" width="320" height="110"></div>
+        <div class="rotulo">
+          <p class="puntos" aria-hidden="true"><i></i><i></i><i></i></p>
+          <p class="kicker">Tanmayo · ser humano</p>
+          <h2>Habitar</h2>
+          <p class="bajada">Otras formas posibles de estar en el mundo. Tres preguntas, el Observatorio, libros y lecturas con movimiento.</p>
+          <span class="entrar">Entrar a Tanmayo <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
     </div>
-  </div>
-  <a class="seguir" href="/anotaciones/">Ver todas las anotaciones →</a>
-</section>
+  </main>
+</body>
+</html>

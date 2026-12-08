@@ -1,0 +1,16 @@
+{# Avatar de Sergio (cara, audífonos, lentes turquesa, barba) que mira a los lados. Requiere /assets/css/avatar.css. Variable: avId (único por página). #}
+<svg class="avatar-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  <defs><clipPath id="lentes-{{ avId }}"><path d="M61,87 H97 V104 C97,111 93,116 86,116 H70 C64,116 61,111 61,104 Z"/><path d="M139,87 H103 V104 C103,111 107,116 114,116 H130 C136,116 139,111 139,104 Z"/></clipPath></defs>
+  <circle cx="100" cy="100" r="96" fill="#F7D348"/>
+  <g class="av-cara">
+    <path d="M69,128 C61,118 58,100 58,78 C58,46 76,26 100,26 C124,26 142,46 142,78 C142,100 139,118 131,128" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+    <rect x="47" y="82" width="11" height="34" rx="5.5" fill="#111"/><rect x="142" y="82" width="11" height="34" rx="5.5" fill="#111"/>
+    <path d="M66,120 C70,130 80,132 88,131 C94,128 106,128 112,131 C120,132 130,130 134,120 C136,148 124,172 100,176 C76,172 64,148 66,120 Z" fill="#111"/>
+    <path d="M88,142 C94,139 106,139 112,142 C108,150 92,150 88,142 Z" fill="#F7D348"/>
+    <g class="av-lentes">
+      <path d="M61,87 H97 V104 C97,111 93,116 86,116 H70 C64,116 61,111 61,104 Z M139,87 H103 V104 C103,111 107,116 114,116 H130 C136,116 139,111 139,104 Z M97,92 Q100,89 103,92" fill="none" stroke="#111" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M61,87 H97 V104 C97,111 93,116 86,116 H70 C64,116 61,111 61,104 Z M139,87 H103 V104 C103,111 107,116 114,116 H130 C136,116 139,111 139,104 Z M97,92 Q100,89 103,92" fill="none" stroke="#3FC1C9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <g clip-path="url(#lentes-{{ avId }})"><rect class="av-brillo" x="30" y="70" width="8" height="60" fill="#fff" opacity=".55" transform="skewX(-20)"/></g>
+    </g>
+  </g>
+</svg>

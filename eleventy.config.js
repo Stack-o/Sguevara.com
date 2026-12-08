@@ -15,6 +15,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/_lecturas-zhuangzi": "lecturas/zhuangzi" });
   eleventyConfig.ignores.add("src/_lecturas-zhuangzi/**");
 
+  // Build-a-verse: Organizar(nos), edición interactiva, capítulo 1 (página autónoma) → /build-a-verse/organizarnos/capitulo-1/
+  eleventyConfig.addPassthroughCopy({ "src/_build-a-verse-capitulo-1": "build-a-verse/organizarnos/capitulo-1" });
+  eleventyConfig.ignores.add("src/_build-a-verse-capitulo-1/**");
+
   // Feed RSS/Atom de Anotaciones → /feed.xml
   eleventyConfig.addPlugin(feedPlugin, {
     type: "atom",
