@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanmayo · Atlas de lo viviente — Sergio Guevara</title>
+<meta name="description" content="Tanmayo: un atlas de territorios para mirar distinto cómo habitamos. Obras, lecturas, interlocutores, un cuaderno propio y una ventana para dejarse llevar.">
+<link rel="canonical" href="https://sguevara.com/tanmayo/">
+<meta property="og:title" content="Tanmayo · Atlas de lo viviente">
+<meta property="og:description" content="Tanmayo: un atlas de territorios para mirar distinto cómo habitamos. Obras, lecturas, interlocutores, un cuaderno propio y una ventana para dejarse llevar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sguevara.com/tanmayo/">
+<meta property="og:image" content="https://sguevara.com/assets/img/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --papel:#EDE1C8;--ocre:#D5A04D;--terra:#C65B39;--petro:#326568;--borgo:#783C48;--tinta:#292720;
+  --morado:#45364E;--musgo:#65765B;--coral:#D47660;--crema:#F0E4CF;--carbon:#211C19;
+  --display:"Gloock",Georgia,serif;--serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--recorte:"Oswald","Arial Narrow",sans-serif;
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--carbon);color:var(--crema);font:17px/1.55 var(--serif);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+.band{padding:clamp(40px,7vw,96px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.noche{background:var(--carbon) var(--grano);color:var(--crema)}
+.dia{background:var(--papel) var(--grano);color:var(--tinta)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:28px}
+.sup{font:600 14px/1.3 var(--sans);margin:0 0 10px;opacity:.75}
+.lede{font:italic 400 clamp(20px,2.4vw,24px)/1.35 var(--serif);max-width:38ch;margin:12px 0 0}
+.fun{font-family:var(--sans)}
+.boton{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ocre);color:var(--tinta);font:600 16px var(--sans);text-decoration:none}
+.boton.sec{background:transparent;border:1.5px solid currentColor;color:inherit}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid currentColor;background:transparent;font:500 15px var(--sans);text-align:left;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.tira{display:inline-block;font:600 15px/1 var(--recorte);text-transform:uppercase;letter-spacing:.04em;background:var(--papel);color:var(--tinta);padding:6px 10px;transform:rotate(-1.5deg)}
+.nota{font:400 14px/1.45 var(--sans);opacity:.7}
+
+/* barra */
+.barra{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:rgba(33,28,25,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(237,225,200,.08)}
+.barra .marca{text-decoration:none}
+.lugar.pronto .verbo::after{content:' · pronto'}
+.barra b{font:400 24px var(--display)}
+.barra nav{display:flex;gap:4px 16px;flex-wrap:wrap;justify-content:flex-end;font:500 15px var(--sans)}
+.barra nav a{text-decoration:none;opacity:.8;padding:6px 0}
+.barra nav a:hover{opacity:1}
+@media(max-width:520px){.barra nav a.opt{display:none}}
+
+/* umbral */
+.umbral{position:relative;min-height:calc(100svh - 56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px}
+@media(max-width:860px){.umbral{grid-template-columns:minmax(0,1fr)}}
+.umbral h1{font-size:clamp(56px,9vw,104px);color:var(--papel)}
+.umbral .lede{color:#e6d3ad}
+.umbral .quien{font:400 15px/1.45 var(--sans);opacity:.75;margin:18px 0 22px;max-width:44ch}
+#arco{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+
+/* atlas */
+.campo{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;margin-top:34px}
+@media(max-width:700px){.campo{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}}
+.ic{position:relative;border:0;background:transparent;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--crema);transition:transform .3s}
+.ic:nth-child(3n+2){transform:translateY(18px)}
+.ic svg{width:min(108px,100%);aspect-ratio:1;display:block}
+.ic span{font:500 15px/1.2 var(--sans);text-align:center}
+.ic[aria-pressed=true] svg{outline:2px solid var(--ocre);outline-offset:6px;border-radius:50%}
+.ic:hover svg{transform:scale(1.05)}
+.ic svg{transition:transform .3s}
+#lineas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.constel{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start;border-top:1px solid rgba(237,225,200,.15);padding-top:24px}
+@media(max-width:760px){.constel{grid-template-columns:minmax(0,1fr)}}
+.constel .q{font:italic 400 clamp(26px,3.4vw,34px)/1.2 var(--serif);color:var(--ocre);margin:8px 0 0}
+.constel h4{font:600 14px var(--sans);margin:12px 0 2px;opacity:.75}
+
+/* mirada */
+.mirada{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:860px){.mirada{grid-template-columns:minmax(0,1fr)}}
+#ojo{width:100%;height:auto;display:block;touch-action:none;background:var(--tinta);border-radius:4px}
+.leer{font:400 17px/1.5 var(--serif)}
+.leer b{font-weight:500}
+#entra{font:italic 400 22px/1.3 var(--serif);color:var(--ocre);min-height:2.6em}
+
+/* tronco */
+.pecera{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:26px}
+.int{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:4px 6px 4px 4px;color:inherit;text-align:left}
+.int i{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f6ecd6,#d8c7a4);box-shadow:inset 0 0 0 2px var(--tinta);display:grid;place-items:center;font:400 17px var(--display);color:var(--tinta);font-style:normal}
+.int b{font:500 16px/1.2 var(--sans);display:block}
+.int small{font:italic 400 15px/1.25 var(--serif);opacity:.8}
+
+/* lugares */
+.lugares{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:30px}
+.lugar{position:relative;display:flex;flex-direction:column;gap:8px;text-decoration:none;padding:0 0 6px}
+.lugar .fig{aspect-ratio:4/3;width:100%;display:block}
+.lugar .verbo{font:600 13px var(--sans);opacity:.75}
+.lugar h3{font-size:30px}
+.lugar p{margin:0;font-size:16px}
+.lugar.ultima{grid-column:1/-1}
+
+/* lecturas */
+.estante{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 14px;margin-top:30px}
+.libro{display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.libro .tapa{aspect-ratio:3/4;width:100%;display:block}
+.libro b{font:400 clamp(18px,4.6vw,24px)/1.1 var(--display)}
+.libro span{font:400 14px var(--sans);opacity:.8}
+.libro.cand .tapa{opacity:.55}
+
+/* cimientos */
+.cimientos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:26px}
+.cim{border-top:2px solid var(--tinta);padding-top:12px}
+.cim b{font:400 26px var(--display);display:block;margin-bottom:4px}
+
+/* cuaderno */
+.cuaderno{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:800px){.cuaderno{grid-template-columns:minmax(0,1fr)}}
+.hojac{background:var(--crema) repeating-linear-gradient(transparent 0 31px,rgba(41,39,32,.14) 31px 32px);color:var(--tinta);padding:22px;box-shadow:0 10px 26px rgba(41,39,32,.18)}
+.hojac label{font:600 14px var(--sans);display:block;margin-bottom:4px}
+.hojac textarea{width:100%;min-height:160px;border:0;background:transparent;font:italic 400 19px/32px var(--serif);resize:vertical;outline-offset:4px}
+.herram{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.herram .boton{font-size:15px;padding:0 18px}
+#dictar[aria-pressed=true]{background:var(--terra);color:var(--crema);border-color:var(--terra)}
+#dictar[aria-pressed=true] svg{animation:late 1.2s ease-in-out infinite}
+@keyframes late{50%{opacity:.35}}
+.nota-c{font:400 14px/1.4 var(--sans);margin:10px 0 0;opacity:.75}
+.guardado{font:500 14px var(--sans);min-height:1.4em;margin:8px 0 0;color:var(--petro)}
+
+/* ventana */
+.ventana{background:linear-gradient(180deg,var(--morado),var(--petro) 55%,#c9a46a);color:var(--crema)}
+.rastro{display:grid;gap:12px;margin:20px 0}
+.paso{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;background:rgba(33,28,25,.55);padding:12px 14px;border-radius:4px}
+.paso svg{width:64px;height:64px}
+.paso small{display:block;font:600 13px var(--sans);opacity:.75}
+.paso b{font:400 22px/1.15 var(--display)}
+.final{font:italic 400 clamp(28px,4.6vw,40px)/1.15 var(--serif)}
+
+footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{font:500 15px var(--sans)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="borde" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    <filter id="tiembla" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="5"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+    <filter id="borde2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+    <pattern id="semitono" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#292720" opacity=".5"/></pattern>
+    <pattern id="rayado" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V5" stroke="#292720" stroke-width="1.2" opacity=".55"/></pattern>
+  </defs>
+</svg>
+
+<header class="barra">
+  <a href="/" class="marca" aria-label="sguevara.com, inicio"><b>Tanmayo</b></a>
+  <nav aria-label="Secciones">
+    <a href="#atlas">Atlas</a><a href="#lugares">Lugares</a><a class="opt" href="#lecturas">Lecturas</a><a href="#cuaderno">Cuaderno</a>
+  </nav>
+</header>
+
+<!-- UMBRAL · nocturno -->
+<section class="band noche" id="umbral">
+<div class="in umbral">
+  <div>
+    <p class="tira">Atlas de lo viviente</p>
+    <h1 style="margin-top:18px">Tanmayo</h1>
+    <p class="lede">Para distinguir lo que participa en cómo habitamos, y lo que pasa inadvertido.</p>
+    <p class="quien">Para quien cuida su espacio, cuida algo que crece o simplemente quiere mirar diferente. Sin recetas: obras, imágenes, preguntas y otros con quienes pensar.</p>
+    <button class="boton" id="cruzar">Cruzar el umbral</button>
+  </div>
+  <svg id="arco" viewBox="0 0 390 620" role="img" aria-label="Un arco oscuro con fragmentos de papel que se transforma en un ojo">
+    <defs><clipPath id="abertura"><path id="forma"/></clipPath></defs>
+    <rect x="20" y="40" width="350" height="560" fill="#2c2421"/>
+    <g filter="url(#borde)">
+      <rect x="20" y="40" width="350" height="560" fill="var(--borgo)" opacity=".55"/>
+      <path d="M0 470 L390 430 V620 H0Z" fill="var(--morado)"/>
+    </g>
+    <g clip-path="url(#abertura)">
+      <rect width="390" height="620" fill="var(--petro)"/>
+      <g filter="url(#borde)">
+        <circle cx="250" cy="190" r="70" fill="var(--ocre)"/>
+        <path d="M60 620 L150 300 L240 620Z" fill="var(--terra)"/>
+        <rect x="210" y="330" width="120" height="160" fill="var(--papel)" transform="rotate(4 270 410)"/>
+        <rect x="210" y="330" width="120" height="160" fill="url(#semitono)" transform="rotate(4 270 410)"/>
+        <path d="M110 250 Q160 200 210 250 Q160 300 110 250Z" fill="var(--crema)"/>
+      </g>
+      <g filter="url(#borde2)">
+        <path d="M250 520 V430 L232 404 Q228 396 236 395 L252 410 V368 Q252 360 259 360 Q266 360 266 368 V404 V360 Q266 352 273 352 Q280 352 280 360 V404 V366 Q280 358 287 358 Q294 358 294 366 V410 V384 Q294 377 301 377 Q308 377 308 384 V440 Q308 480 290 520Z" fill="var(--tinta)"/>
+        <path d="M70 160 q30 -20 60 0 q-30 8 -60 0z" fill="var(--musgo)"/>
+      </g>
+      <circle id="iris" cx="195" cy="330" r="0" fill="var(--tinta)" stroke="var(--ocre)" stroke-width="10"/>
+    </g>
+    <path id="contorno" fill="none" stroke="var(--papel)" stroke-width="6" filter="url(#borde2)"/>
+    <text x="40" y="590" font-family="Oswald, sans-serif" font-size="15" fill="#e6d3ad" letter-spacing="1">UNA ABERTURA PUEDE CONVERTIRSE EN UN OJO</text>
+  </svg>
+</div>
+</section>
+
+<!-- ATLAS · nocturno -->
+<section class="band noche" id="atlas" style="padding-top:20px">
+<div class="in">
+  <p class="sup">El atlas</p>
+  <h2>Territorios y constelaciones abiertas</h2>
+  <p class="lede">Cada territorio reúne obras, interlocutores, principios y libros. Toca uno y mira con qué se ilumina.</p>
+  <div class="campo" id="campo"><svg id="lineas" aria-hidden="true"></svg></div>
+  <div class="constel" id="constel" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- LA MIRADA · exploración -->
+<section class="band noche" id="mirada" style="background-color:#1b1715">
+<div class="in mirada">
+  <svg id="ojo" viewBox="0 0 360 260" role="img" aria-label="Un ojo de papel sobre un collage. Arrastra el iris para mover la mirada y el párpado para abrirla o cerrarla."></svg>
+  <div>
+    <p class="sup">Exploración · La mirada</p>
+    <h2>Cambia la mirada y cambia lo que distingues</h2>
+    <p class="leer">Arrastra el <b>iris</b> para mover hacia dónde miras. Arrastra el <b>párpado</b> para abrir o cerrar el campo. Cada mirada deja una huella.</p>
+    <p id="entra"></p>
+    <button class="boton sec" id="limpiar">Borrar las huellas</button>
+  </div>
+</div>
+</section>
+
+<!-- TRONCO · interlocutores -->
+<section class="band" id="tronco" style="background:var(--petro);color:var(--crema)">
+<div class="in">
+  <p class="sup">El tronco · la pecera</p>
+  <h2>Con quienes pensamos</h2>
+  <p class="lede">No son autoridades que citar: son sensibilidades que tensionan cada decisión.</p>
+  <div class="pecera" id="pecera"></div>
+  <span class="chip" style="margin-top:20px;opacity:.7">La pecera completa, en preparación</span>
+</div>
+</section>
+
+<!-- LUGARES · ramas -->
+<section class="band dia" id="lugares">
+<div class="in">
+  <p class="sup">Los lugares</p>
+  <h2>Cada lugar es un verbo</h2>
+  <p class="lede">Mirar, leer, practicar, ver el conjunto y asomarse a lo que todavía no sabemos.</p>
+  <div class="lugares" id="ramas"></div>
+</div>
+</section>
+
+<!-- LECTURAS · diurno -->
+<section class="band dia" id="lecturas" style="background-color:var(--crema)">
+<div class="in">
+  <p class="sup">La biblioteca</p>
+  <h2>Lecturas hechas a mano</h2>
+  <p class="lede">Clásicos en ediciones interactivas, cada portada con identidad propia dentro de la misma familia.</p>
+  <div class="estante" id="estante"></div>
+</div>
+</section>
+
+<!-- FUNDAMENTOS -->
+<section class="band dia" id="cimientos">
+<div class="in">
+  <p class="sup">Lo que sostiene</p>
+  <h2>Los fundamentos</h2>
+  <div class="cimientos">
+    <div class="cim"><b>El Compás Anímico</b><p style="margin:0 0 10px">20 principios sin orden. Cada uno crece en capas: principio, imagen viva, ensayo e investigación.</p><a class="chip" href="https://sguevara.com/compas-animico/libro/">Girar el compás</a></div>
+    <div class="cim"><b>Principios Tanmayo</b><p style="margin:0 0 10px">Nueve principios para habitar y navegar con cuidado.</p><span class="chip" style="opacity:.6">En preparación</span></div>
+    <div class="cim"><b>El Libro Tanmayo</b><p style="margin:0 0 10px">El libro que reúne el camino: habitar, distinguir y participar.</p><span class="chip" style="opacity:.6">En progreso</span></div>
+    <div class="cim"><b>Habitar</b><p style="margin:0 0 10px">El centro no es un estado al que llegar. El mapa conceptual completo vive aparte.</p><a class="chip" href="/tanmayo/mapa/">Ver el mapa</a></div>
+  </div>
+</div>
+</section>
+
+<!-- CUADERNO · íntimo -->
+<section class="band" id="cuaderno" style="background:#e4d6b8 var(--grano);color:var(--tinta)">
+<div class="in cuaderno">
+  <div>
+    <p class="sup">Tu cuaderno</p>
+    <h2>Lo que te llevas, solo para ti</h2>
+    <p class="lede">Una pregunta por semana. Lo que escribas queda en este dispositivo, nadie más lo ve.</p>
+  </div>
+  <div class="hojac">
+    <label for="resp" id="pregSem">¿Qué repites cada día sin mirarlo?</label>
+    <textarea id="resp" placeholder="Escribe aquí… o toca el micrófono y habla."></textarea>
+    <p class="guardado" id="guardado"></p>
+    <div class="herram">
+      <button class="boton sec" id="dictar" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Dictar</span></button>
+      <button class="boton" id="pdf" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar en PDF</button>
+      <button class="boton sec" id="enviar" type="button" hidden>Enviar por WhatsApp o correo</button>
+    </div>
+    <p class="nota-c" id="notaC">El PDF lleva tu texto, la fecha y una imagen de Tanmayo de regalo, distinta cada vez.</p>
+  </div>
+</div>
+</section>
+
+<!-- VENTANA · la última rama -->
+<section class="band ventana" id="ventana">
+<div class="in">
+  <p class="sup">La ventana</p>
+  <h2>Lo que se va asomando</h2>
+  <p class="lede">Asómate y déjate llevar: un territorio, una obra, alguien con quien pensar y una pregunta para el camino.</p>
+  <div class="rastro" id="rastro"></div>
+  <p class="final" id="final"></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="boton" id="asomar">Asomarse</button><button class="boton sec" id="otra" hidden>Otra deriva</button></div>
+</div>
+</section>
+
+<section class="band noche" style="padding-block:36px">
+<footer class="in">
+  <span class="tira">Open source · el habitar no puede capitalizarse</span>
+  <span style="display:flex;gap:18px;flex-wrap:wrap"><a href="/tanmayo/mapa/">El mapa conceptual</a><a href="/tanmayo/observatorio/">El observatorio</a><a href="/anotaciones/">Anotaciones</a><a href="/">sguevara.com</a></span>
+  <p class="nota" style="flex-basis:100%;margin:0">Un taller en obra: las imágenes, los territorios y sus cruces siguen creciendo.</p>
+</footer>
+</section>
+
+<script>
+{
+const PRINCIPIOS = [{"n": 1, "titulo": "El ser humano es movimiento", "frase": "El ser humano no es estático. Es movimiento.", "nota": "/anotaciones/el-ser-humano-es-movimiento/"}, {"n": 2, "titulo": "Cuerpo es mente. Mente es cuerpo", "frase": "No existe pensamiento sin cuerpo. Toda idea nace desde un pulso, una tensión, un músculo que recuerda."}, {"n": 3, "titulo": "El estado anímico lo tiñe todo", "frase": "Lo que parece realidad muchas veces es solo un clima interno no nombrado."}, {"n": 4, "titulo": "La mente predice lo que espera", "frase": "No vemos el mundo como es. Lo vemos como estamos entrenados a verlo."}, {"n": 5, "titulo": "El lenguaje crea", "frase": "Las palabras no solo transmiten o cuentan historias. Crean mundos nuevos.", "nota": "/anotaciones/el-lenguaje-crea/"}, {"n": 6, "titulo": "Las relaciones son parte de nuestro ser", "frase": "Las relaciones no son accesorias. Nos constituyen."}, {"n": 7, "titulo": "Vivimos el futuro que queremos", "frase": "…pero también el que creemos posible."}, {"n": 8, "titulo": "Coherencia es alinear", "frase": "Alinear es sintonizar lo que siento, pienso, digo y hago… y lo que callo."}, {"n": 9, "titulo": "Toda elección nace desde un estado anímico", "frase": "No hay decisiones puramente racionales. Toda elección nace desde un estado.", "nota": "/anotaciones/toda-eleccion-nace-desde-un-estado-animico/"}, {"n": 10, "titulo": "Para realmente cambiar, necesito saber desde dónde", "frase": "Para cambiar lo que hago, necesito cambiar desde dónde lo hago."}, {"n": 11, "titulo": "Las narrativas configuran lo que soy y puedo ser", "frase": "Las narrativas no son neutras. Dan forma a lo que soy y dejo de ser."}, {"n": 12, "titulo": "Aunque sólo mire, me cambio", "frase": "No puedo sólo observar sin participar. Lo que miro, me cambia."}, {"n": 13, "titulo": "Escucho mis estados anímicos", "frase": "No hay emoción equivocada. Solo estados anímicos que no estoy escuchando."}, {"n": 14, "titulo": "El estado anímico se respira y contagia", "frase": "El estado anímico no es solo mío. Se respira y se contagia."}, {"n": 15, "titulo": "Mis creencias evolucionan", "frase": "Ninguna creencia es definitiva. Son mapas que evolucionan y pueden re-dibujarse."}, {"n": 16, "titulo": "Transformar es ajustar mis filtros y creencias", "frase": "El verdadero cambio no es forzado. La transformación se da cuando ajusto mis filtros y creencias."}, {"n": 17, "titulo": "El compás anímico abre posibilidades", "frase": "El compás no da instrucciones. Da dirección, abre posibilidades."}, {"n": 18, "titulo": "Alinear no siempre es cómodo", "frase": "Alinear no siempre es cómodo. Pero siempre es honesto."}, {"n": 19, "titulo": "Soy una red en movimiento", "frase": "No soy una isla. Soy una red viva en movimiento que afecta y es afectada.", "nota": "/anotaciones/soy-una-red-en-movimiento/"}, {"n": 20, "titulo": "Cada vez que observo distinto, cambio", "frase": "Cada vez que observo distinto, algo en mí empieza a cambiar."}];
+const ICON = {
+  mirada:'<path d="M10 50 Q50 15 90 50 Q50 85 10 50Z"/><circle cx="50" cy="50" r="14"/><circle cx="50" cy="50" r="5" fill="currentColor"/>',
+  tiempo:'<path d="M30 12 H70 M30 88 H70 M33 12 C33 40 50 45 50 50 C50 55 33 60 33 88 M67 12 C67 40 50 45 50 50 C50 55 67 60 67 88"/><path d="M40 82 Q50 70 60 82Z" fill="currentColor"/>',
+  memoria:'<path d="M50 50 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a14 14 0 1 1 -14 -14 a22 22 0 1 1 22 22 a32 32 0 1 1 -32 -32"/>',
+  incertidumbre:'<path d="M50 12 a38 38 0 1 1 -32 18 M50 26 a24 24 0 1 0 22 14 M50 40 a10 10 0 1 1 -9 5"/><circle cx="50" cy="50" r="2.5" fill="currentColor"/>',
+  cuerpo:'<path d="M35 88 V58 L22 42 Q18 35 26 34 L36 45 V20 Q36 13 41 13 Q46 13 46 20 V42 V15 Q46 9 51 9 Q56 9 56 15 V42 V19 Q56 13 61 13 Q66 13 66 19 V45 V30 Q66 24 71 24 Q76 24 76 30 V62 Q76 80 62 88Z"/>',
+  animo:'<path d="M25 58 Q12 58 14 46 Q16 36 28 38 Q30 22 48 24 Q62 16 70 32 Q86 30 86 46 Q86 58 72 58Z"/><path d="M32 68 l-4 12 M48 68 l-4 12 M64 68 l-4 12"/>',
+  lugar:'<path d="M20 88 V45 A30 30 0 0 1 80 45 V88 M33 88 V48 A17 17 0 0 1 67 48 V88 M10 88 H90"/>',
+  otros:'<path d="M8 12 H30 Q37 22 32 30 Q42 34 36 42 Q41 48 34 52 Q38 58 32 62 Q30 74 40 80 V90 H8"/><path d="M92 12 H70 Q63 22 68 30 Q58 34 64 42 Q59 48 66 52 Q62 58 68 62 Q70 74 60 80 V90 H92"/>',
+  poder:'<path d="M10 88 H30 V70 H48 V52 H66 V34 H86 V88Z"/><circle cx="76" cy="18" r="6"/><path d="M76 24 V34"/>',
+  perdida:'<path d="M38 12 H62 M42 12 Q42 24 34 30 Q18 44 24 66 Q30 88 50 88 Q70 88 76 66 Q82 44 66 30 Q58 24 58 12"/><path d="M54 34 L46 50 L56 58 L46 76"/>',
+  nohumano:'<path d="M18 82 Q16 30 82 16 Q86 72 30 80Z M18 82 L64 34 M38 62 L36 48 M50 50 L64 52"/>',
+  posible:'<path d="M50 88 V50 M50 64 Q30 62 26 42 Q44 42 50 60 M50 54 Q64 34 82 36 Q78 56 50 56"/><ellipse cx="50" cy="90" rx="18" ry="4"/>'
+};
+const ico = (k, attrs='') => `<svg viewBox="0 0 100 100" ${attrs} aria-hidden="true">${ICON[k]}</svg>`;
+
+const T = [
+  {k:'mirada', n:'La mirada', q:'¿Qué dejas de ver porque ya sabes qué es?', p:[4,12,20]},
+  {k:'tiempo', n:'El tiempo', q:'¿Qué cambia sin que haya un momento en que cambió?', p:[1,7]},
+  {k:'memoria', n:'La memoria', q:'¿Qué recuerda por ti lo que tú no recuerdas?', p:[11,2]},
+  {k:'incertidumbre', n:'La incertidumbre', q:'¿Qué haces cuando el mapa ya no sirve?', p:[15,17]},
+  {k:'cuerpo', n:'El cuerpo', q:'¿Qué sabe tu cuerpo antes que tú?', p:[2,13]},
+  {k:'animo', n:'El ánimo', q:'¿Qué clima habitas sin haberlo nombrado?', p:[3,9,14]},
+  {k:'lugar', n:'El lugar', q:'¿Qué te pide el lugar donde estás?', p:[19,6]},
+  {k:'otros', n:'Los otros', q:'¿Quién más está en esta escena aunque no hable?', p:[6,14,19]},
+  {k:'poder', n:'El poder', q:'¿Quién decide qué cuenta como normal?', p:[5,11]},
+  {k:'perdida', n:'La pérdida', q:'¿Qué sigue vivo de un mundo que se terminó?', p:[10,15]},
+  {k:'nohumano', n:'Lo no humano', q:'¿Con quién más compartes este mundo?', p:[19]},
+  {k:'posible', n:'Lo posible', q:'¿Hacia dónde se inclina ya esta situación?', p:[7,10,17]}
+];
+const TT = Object.fromEntries(T.map(t => [t.k, t]));
+
+const FICHAS = [
+  {id:'sudor', t:'Sudor', a:'Jorge Amado · 1934', tipo:'Libro', c:'#a3492a', q:'Si te sientes perdido, vas bien.', tr:['cuerpo','otros','poder','lugar']},
+  {id:'akira', t:'Akira', a:'Katsuhiro Otomo · 1988', tipo:'Película', c:'#22427f', q:'Si estás aturdido, vas bien.', tr:['incertidumbre','poder','mirada']},
+  {id:'palida', t:'Pálida luz en las colinas', a:'Kazuo Ishiguro · 1982', tipo:'Libro', c:'#a3492a', q:'Si sientes calma y a la vez incomodidad, vas bien.', tr:['memoria','perdida','animo']},
+  {id:'futuro', t:'El futuro es hoy', a:'Isabel Cabetas · 2011', tipo:'Ensayo', c:'#5c8f86', q:'Si te sientes reconocido y a la vez incómodo, vas bien.', tr:['tiempo','perdida','posible']},
+  {id:'ceremonias', t:'Ceremonias mínimas', a:'Mercedes Minnicelli · 2013', tipo:'Ensayo', c:'#5c8f86', q:'Si te reconoces en algunas escenas, vas bien.', tr:['otros','posible']},
+  {id:'principito', t:'El Principito', a:'Antoine de Saint-Exupéry · 1943', tipo:'Cuento', c:'#b07b1e', q:'¿Qué dejaste de ver cuando te volviste adulto?', tr:['mirada','nohumano']},
+  {id:'perfect', t:'Perfect Days', a:'Wim Wenders · 2023', tipo:'Película', c:'#22427f', q:'¿Qué repites cada día sin mirarlo?', tr:['tiempo','lugar','animo']}
+];
+const TIPOS = ['Todas','Libro','Película','Serie','Cuento','Ensayo'];
+
+const PENS = [
+  {id:'heidegger', n:'Martin Heidegger', i:'Habitar es el modo de estar en la tierra.', r:0, tr:['lugar','animo']},
+  {id:'ortega', n:'José Ortega y Gasset', i:'Yo soy yo y mi circunstancia.', r:0, tr:['lugar','otros']},
+  {id:'maturana', n:'Humberto Maturana', i:'Todo lo dicho es dicho por un observador.', r:0, tr:['mirada','otros']},
+  {id:'merleau', n:'Maurice Merleau-Ponty', i:'El cuerpo es nuestro anclaje en el mundo.', r:0, tr:['cuerpo','mirada']},
+  {id:'bergson', n:'Henri Bergson', i:'La duración: el tiempo vivido no se corta en pedazos.', r:0, tr:['tiempo','memoria']},
+  {id:'jullien', n:'François Jullien', i:'La propensión: hacia dónde ya se inclina la situación.', r:0, tr:['posible','tiempo']},
+  {id:'alexander', n:'Christopher Alexander', i:'La cualidad sin nombre de los lugares vivos.', r:0, tr:['lugar']},
+  {id:'buber', n:'Martin Buber', i:'Yo-Tú: el encuentro antes que el uso.', r:1, tr:['otros']},
+  {id:'illich', n:'Iván Illich', i:'Herramientas para la convivencialidad.', r:1, tr:['poder','otros']},
+  {id:'bateson', n:'Gregory Bateson', i:'Una diferencia que hace una diferencia.', r:1, tr:['mirada','nohumano']},
+  {id:'rosa', n:'Hartmut Rosa', i:'Resonancia: cuando el mundo responde.', r:1, tr:['animo','tiempo']},
+  {id:'sloterdijk', n:'Peter Sloterdijk', i:'Esferas: vivimos en burbujas compartidas.', r:1, tr:['lugar','otros']},
+  {id:'benjamin', n:'Walter Benjamin', i:'El aura y la memoria de las cosas.', r:1, tr:['memoria','perdida']},
+  {id:'damasio', n:'Antonio Damasio', i:'La emoción empieza en el cuerpo.', r:1, tr:['cuerpo','animo']},
+  {id:'weick', n:'Karl Weick', i:'Dar sentido mientras actuamos.', r:1, tr:['incertidumbre']},
+  {id:'rivera', n:'Silvia Rivera Cusicanqui', i:'Lo ch\'ixi: lo que convive sin fundirse.', r:2, tr:['poder','otros']},
+  {id:'kimmerer', n:'Robin Wall Kimmerer', i:'Reciprocidad con el mundo vivo.', r:2, tr:['nohumano']},
+  {id:'lear', n:'Jonathan Lear', i:'Esperanza radical cuando un mundo termina.', r:2, tr:['perdida','incertidumbre']},
+  {id:'leguin', n:'Ursula K. Le Guin', i:'La bolsa antes que la lanza.', r:2, tr:['posible']},
+  {id:'perec', n:'Georges Perec', i:'Lo infraordinario: lo que pasa cuando no pasa nada.', r:2, tr:['mirada','lugar']}
+];
+const ANILLOS = ['Fundamentos','Expansores','Exploraciones'];
+
+const LIBROS = [
+  {id:'jardinero', t:'El jardinero', a:'Rabindranath Tagore', c:'#5c8f86', h:250, e:'Publicado', d:'85 poemas en español y en inglés, verso a verso. Cada poema que lees florece en el jardín.', url:'https://sguevara.com/lecturas/el-jardinero/', tr:['perdida','posible']},
+  {id:'zhuangzi', t:'Cuentos de Zhuangzi', a:'Chuang Tzu', c:'#b07b1e', h:270, e:'En proceso', d:'36 cuentos en español y en chino. El índice son crisálidas que se vuelven mariposas al leer.', tr:['tiempo','incertidumbre','nohumano']},
+  {id:'compas', t:'Compás Anímico', a:'Sergio Guevara', c:'#a3492a', h:220, e:'Publicado', d:'El pequeño libro de los 20 principios, con su compás que gira.', url:'https://sguevara.com/compas-animico/libro/', tr:['animo','cuerpo']},
+  {id:'basho', t:'Sendas de Oku', a:'Matsuo Bashō', h:240, e:'Candidato', d:'Caminar y escribir: un sendero literal.', tr:['lugar','tiempo']},
+  {id:'kenko', t:'Tsurezuregusa', a:'Yoshida Kenkō', h:210, e:'Candidato', d:'Fragmentos breves sobre lo que pasa y no vuelve.', tr:['incertidumbre','perdida']},
+  {id:'rilke', t:'Cartas a un joven poeta', a:'Rainer M. Rilke', h:260, e:'Candidato', d:'Diez cartas para aprender a mirar desde adentro.', tr:['mirada']},
+  {id:'montaigne', t:'Ensayos', a:'Michel de Montaigne', h:280, e:'Candidato', d:'El ensayo como forma de habitar la propia experiencia.', tr:['memoria','cuerpo']},
+  {id:'chejov', t:'Cuentos', a:'Antón Chéjov', h:230, e:'Candidato', d:'Escenas mínimas donde los otros lo cambian todo.', tr:['otros']},
+  {id:'thoreau', t:'Walden', a:'Henry D. Thoreau', h:250, e:'Candidato', d:'Habitar un lugar a propósito.', tr:['nohumano','lugar']},
+  {id:'machado', t:'Campos de Castilla', a:'Antonio Machado', h:220, e:'Candidato', d:'En español, sin traducir: el camino se hace al andar.', tr:['tiempo','lugar']}
+];
+
+const ABCS = [
+  {n:'Clima', l:[['A','Ánimo y atmósfera'],['B','Base corporal'],['C','Creencias y campo']]},
+  {n:'SVI', l:[['A','Afectación sin primero'],['B','Biografía que opera'],['C','Configuración, no identidad']]},
+  {n:'Tanmayo', l:[['A','Apertura habitable'],['B','Bisagra: continuar o transformar'],['C','Condiciones y andamios']]}
+];
+const CAPA1 = ['Clase 0','Trabajo','Lenguaje','Flujo','Valor'];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- íconos geométricos (familia del ojo) ---------- */
+const G = {
+  mirada:'<path d="M10 50 Q50 14 90 50 Q50 86 10 50Z" fill="var(--ocre)"/><circle cx="50" cy="50" r="17" fill="var(--petro)"/><circle cx="50" cy="50" r="7" fill="var(--tinta)"/>',
+  tiempo:'<circle cx="38" cy="50" r="26" fill="var(--ocre)"/><circle cx="58" cy="50" r="26" fill="var(--petro)" opacity=".85"/><circle cx="70" cy="50" r="6" fill="var(--crema)"/>',
+  memoria:'<circle cx="50" cy="50" r="38" fill="none" stroke="var(--borgo)" stroke-width="7"/><circle cx="50" cy="50" r="24" fill="none" stroke="var(--coral)" stroke-width="7" stroke-dasharray="40 14"/><circle cx="50" cy="50" r="9" fill="var(--crema)"/>',
+  incertidumbre:'<path d="M50 12 A38 38 0 0 0 50 88Z" fill="var(--petro)"/><path d="M58 16 A38 38 0 0 1 58 92Z" fill="var(--ocre)"/>',
+  cuerpo:'<ellipse cx="50" cy="64" rx="22" ry="30" fill="var(--terra)"/><circle cx="50" cy="24" r="13" fill="var(--crema)"/><path d="M28 60 Q50 46 72 60" stroke="var(--tinta)" stroke-width="4" fill="none"/>',
+  animo:'<circle cx="46" cy="52" r="36" fill="var(--coral)" opacity=".75"/><circle cx="62" cy="40" r="20" fill="var(--morado)" opacity=".85"/><circle cx="36" cy="64" r="9" fill="var(--crema)"/>',
+  lugar:'<path d="M20 90 V46 A30 30 0 0 1 80 46 V90Z" fill="var(--petro)"/><path d="M38 90 V56 A12 12 0 0 1 62 56 V90Z" fill="var(--ocre)"/>',
+  otros:'<circle cx="38" cy="50" r="26" fill="var(--terra)" opacity=".9"/><circle cx="62" cy="50" r="26" fill="var(--petro)" opacity=".85"/><path d="M50 28 Q60 50 50 72 Q40 50 50 28Z" fill="var(--crema)"/>',
+  poder:'<rect x="14" y="70" width="72" height="16" fill="var(--borgo)"/><rect x="26" y="52" width="48" height="16" fill="var(--terra)"/><rect x="38" y="34" width="24" height="16" fill="var(--ocre)"/><circle cx="50" cy="22" r="8" fill="var(--crema)"/>',
+  perdida:'<path d="M50 50 L50 12 A38 38 0 1 1 18 30Z" fill="var(--borgo)"/><path d="M50 46 L26 12 A40 40 0 0 1 46 8Z" fill="var(--coral)" transform="translate(-6 -4)"/>',
+  nohumano:'<path d="M18 82 Q20 22 82 18 Q80 78 18 82Z" fill="var(--musgo)"/><path d="M22 78 L72 28" stroke="var(--crema)" stroke-width="3"/><circle cx="74" cy="76" r="8" fill="var(--ocre)"/>',
+  posible:'<path d="M14 66 A36 36 0 0 1 86 66Z" fill="var(--ocre)"/><rect x="10" y="66" width="80" height="5" fill="var(--crema)"/><path d="M50 30 V12 M50 30 L38 20 M50 30 L62 20" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/>'
+};
+const TIEMBLA = new Set(['memoria','nohumano','posible']);
+const gi = (k, extra='') => `<svg viewBox="0 0 100 100" aria-hidden="true" ${extra}><g filter="url(#${TIEMBLA.has(k) ? 'tiembla' : 'borde2'})">${G[k]}</g></svg>`;
+
+/* ---------- umbral: el arco se vuelve ojo ---------- */
+const ARCO = [95,560, 95,300,130,150,195,150, 260,150,295,300,295,560, 295,560,250,560,195,560, 140,560,95,560,95,560];
+const OJO  = [45,330, 85,280,140,230,195,230, 250,230,305,280,345,330, 305,380,250,430,195,430, 140,430,85,380,45,330];
+const dPath = a => `M${a[0]} ${a[1]} C${a[2]} ${a[3]} ${a[4]} ${a[5]} ${a[6]} ${a[7]} C${a[8]} ${a[9]} ${a[10]} ${a[11]} ${a[12]} ${a[13]} C${a[14]} ${a[15]} ${a[16]} ${a[17]} ${a[18]} ${a[19]} C${a[20]} ${a[21]} ${a[22]} ${a[23]} ${a[24]} ${a[25]}Z`;
+const forma = $('#forma'), contorno = $('#contorno'), iris = $('#iris');
+const pintar = t => { const a = ARCO.map((v, i) => v + (OJO[i] - v) * t); const d = dPath(a); forma.setAttribute('d', d); contorno.setAttribute('d', d); iris.setAttribute('r', (t * 46).toFixed(1)); };
+pintar(0);
+let abierto = false;
+$('#cruzar').onclick = () => {
+  const dest = () => document.getElementById('atlas').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  if (abierto || reduce) { pintar(1); abierto = true; dest(); return; }
+  abierto = true; const t0 = performance.now();
+  const paso = now => { const k = Math.min(1, (now - t0) / 1300), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; pintar(e); if (k < 1) requestAnimationFrame(paso); else setTimeout(dest, 450); };
+  requestAnimationFrame(paso);
+};
+
+/* ---------- atlas ---------- */
+const campo = $('#campo');
+campo.insertAdjacentHTML('beforeend', T.map(t => `<button class="ic" data-t="${t.k}" aria-pressed="false">${gi(t.k)}<span>${esc(t.n)}</span></button>`).join(''));
+const fichasDe = k => FICHAS.filter(f => f.tr.includes(k)), pensDe = k => PENS.filter(p => p.tr.includes(k)), librosDe = k => LIBROS.filter(b => b.tr.includes(k));
+function lineas(k){
+  const svg = $('#lineas'), r0 = campo.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
+  const c = el => { const r = el.querySelector('svg').getBoundingClientRect(); return [r.left - r0.left + r.width / 2, r.top - r0.top + r.height / 2]; };
+  const yo = campo.querySelector(`[data-t="${k}"]`); if (!yo) { svg.innerHTML = ''; return; }
+  const [x0, y0] = c(yo);
+  const vec = new Set();
+  [...fichasDe(k), ...pensDe(k), ...librosDe(k)].forEach(p => p.tr.forEach(o => { if (o !== k) vec.add(o); }));
+  svg.innerHTML = [...vec].map(o => { const el = campo.querySelector(`[data-t="${o}"]`); if (!el) return ''; const [x, y] = c(el); return `<path d="M${x0} ${y0} Q${(x0 + x) / 2} ${Math.min(y0, y) - 30} ${x} ${y}" stroke="#D5A04D" stroke-width="1.3" stroke-dasharray="3 5" fill="none" opacity=".7"/>`; }).join('');
+}
+let actual = 'mirada';
+function verT(k){
+  actual = k;
+  const t = T.find(x => x.k === k);
+  campo.querySelectorAll('.ic').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === k));
+  const fs = fichasDe(k), ps = pensDe(k), ls = librosDe(k);
+  $('#constel').innerHTML = `<div>${gi(k, 'style="width:120px;height:120px"')}<h3 style="margin-top:10px">${esc(t.n)}</h3><p class="q">${esc(t.q)}</p>${k === 'mirada' ? '<a class="boton" style="margin-top:16px" href="#mirada">Entrar a la exploración</a>' : '<p class="nota" style="margin-top:14px">Exploración en preparación. La mirada es la primera.</p>'}</div>
+    <div>${fs.length ? `<h4>En el observatorio</h4><div class="chips">${fs.map(f => `<span class="chip">${esc(f.t)} · ${esc(f.tipo.toLowerCase())}</span>`).join('')}</div>` : ''}
+    ${ps.length ? `<h4>Interlocutores</h4><div class="chips">${ps.map(p => `<span class="chip">${esc(p.n)}</span>`).join('')}</div>` : ''}
+    <h4>Principios del compás</h4><div class="chips">${t.p.map(n => `<a class="chip" href="https://sguevara.com/compas-animico/libro/#p-${n}">${n} · ${esc(PRINCIPIOS[n - 1].titulo)}</a>`).join('')}</div>
+    ${ls.length ? `<h4>En la biblioteca</h4><div class="chips">${ls.map(b => `<span class="chip">${esc(b.t)}</span>`).join('')}</div>` : ''}</div>`;
+  lineas(k);
+}
+campo.addEventListener('click', e => { const b = e.target.closest('.ic'); if (b) verT(b.dataset.t); });
+const roA = new ResizeObserver(() => lineas(actual)); roA.observe(campo);
+verT('mirada');
+
+/* ---------- la mirada ---------- */
+const ojo = $('#ojo');
+const ESC = [
+  {n:'una ventana', x:70, y:70, s:'<rect x="40" y="36" width="64" height="74" fill="var(--ocre)"/><path d="M72 36 V110 M40 72 H104" stroke="var(--tinta)" stroke-width="4"/>'},
+  {n:'un pájaro', x:262, y:58, s:'<path d="M240 60 L262 50 L284 60 L262 66Z" fill="var(--crema)"/><path d="M262 50 L270 34 L276 52" fill="var(--crema)"/>'},
+  {n:'una mano', x:206, y:168, s:'<path d="M196 230 V176 L184 160 Q181 154 188 154 L198 164 V138 Q198 132 204 132 Q210 132 210 138 V160 V132 Q210 126 216 126 Q222 126 222 132 V162 V140 Q222 134 228 134 Q234 134 234 140 V196 Q234 214 222 230Z" fill="var(--terra)"/>'},
+  {n:'una casa', x:96, y:196, s:'<path d="M66 240 V196 L96 170 L126 196 V240Z" fill="var(--crema)"/><rect x="88" y="212" width="16" height="28" fill="var(--borgo)"/>'},
+  {n:'una planta', x:312, y:190, s:'<path d="M312 240 V186" stroke="var(--musgo)" stroke-width="5"/><ellipse cx="300" cy="196" rx="14" ry="7" fill="var(--musgo)" transform="rotate(-30 300 196)"/><ellipse cx="324" cy="184" rx="14" ry="7" fill="var(--musgo)" transform="rotate(30 324 184)"/>'},
+  {n:'una escalera', x:150, y:110, s:'<path d="M124 134 h20 v-12 h20 v-12 h20 v-12 h-60Z" fill="var(--coral)"/>'},
+  {n:'una sombra', x:300, y:120, s:'<ellipse cx="300" cy="122" rx="30" ry="12" fill="#000" opacity=".5"/>'}
+];
+const escena = `<rect width="360" height="260" fill="var(--petro)"/><circle cx="182" cy="62" r="34" fill="var(--morado)"/><g filter="url(#borde2)">${ESC.map(e => e.s).join('')}</g>`;
+let E = {cx:150, cy:130, w:92, h:44}, huellas = [];
+const almendra = ({cx, cy, w, h}) => `M${cx - w} ${cy} Q${cx} ${cy - 2 * h} ${cx + w} ${cy} Q${cx} ${cy + 2 * h} ${cx - w} ${cy}Z`;
+function dibOjo(){
+  ojo.innerHTML = `<defs><clipPath id="campoV"><path d="${almendra(E)}"/></clipPath></defs>
+    <g opacity=".16">${escena}</g>
+    <g clip-path="url(#campoV)">${escena}</g>
+    ${huellas.map((hh, i) => `<path d="${almendra(hh)}" fill="none" stroke="var(--ocre)" stroke-width="1.5" stroke-dasharray="4 5" opacity="${.18 + i * .07}"/>`).join('')}
+    <path d="${almendra(E)}" fill="none" stroke="var(--papel)" stroke-width="5"/>
+    <path id="parpado" d="M${E.cx - E.w - 6} ${E.cy} Q${E.cx} ${E.cy - 2 * E.h - 14} ${E.cx + E.w + 6} ${E.cy} Q${E.cx} ${E.cy - 2 * E.h} ${E.cx - E.w - 6} ${E.cy}Z" fill="var(--ocre)" style="cursor:ns-resize"/>
+    <circle id="irisM" cx="${E.cx}" cy="${E.cy}" r="${Math.max(10, E.h * .55)}" fill="none" stroke="var(--crema)" stroke-width="6" style="cursor:grab"/>
+    <circle cx="${E.cx}" cy="${E.cy}" r="4" fill="var(--crema)" pointer-events="none"/>`;
+  const dentro = ESC.filter(e => ((e.x - E.cx) / E.w) ** 2 + ((e.y - E.cy) / E.h) ** 2 < 1).map(e => e.n);
+  const fuera = ESC.length - dentro.length;
+  $('#entra').textContent = dentro.length ? `Ahora entra ${dentro.join(', ')}. Quedan fuera ${fuera} cosas más.` : 'No entra nada todavía. Mueve la mirada.';
+}
+dibOjo();
+let modo = null;
+const pt = e => { const r = ojo.getBoundingClientRect(); return {x:(e.clientX - r.left) * 360 / r.width, y:(e.clientY - r.top) * 260 / r.height}; };
+ojo.addEventListener('pointerdown', e => {
+  const id = e.target.id; if (id !== 'irisM' && id !== 'parpado') { const p = pt(e); if ((((p.x - E.cx) / E.w) ** 2 + ((p.y - E.cy) / E.h) ** 2) < 1) modo = 'iris'; else return; } else modo = id === 'irisM' ? 'iris' : 'parpado';
+  huellas.push({...E}); if (huellas.length > 5) huellas.shift();
+  ojo.setPointerCapture(e.pointerId); e.preventDefault();
+});
+ojo.addEventListener('pointermove', e => {
+  if (!modo) return; const p = pt(e);
+  if (modo === 'iris') { E.cx = Math.max(E.w * .6, Math.min(360 - E.w * .6, p.x)); E.cy = Math.max(30, Math.min(230, p.y)); }
+  else { E.h = Math.max(8, Math.min(80, (E.cy - p.y) / 2)); E.w = 70 + E.h * .6; }
+  dibOjo();
+});
+const soltar = () => { modo = null; };
+ojo.addEventListener('pointerup', soltar); ojo.addEventListener('pointercancel', soltar);
+$('#limpiar').onclick = () => { huellas = []; dibOjo(); };
+
+/* ---------- tronco: interlocutores ---------- */
+const INTER = [
+  ['Aby Warburg','montaje y supervivencia de las imágenes'],['Gesa Lindemann','lo social sin el individuo aislado'],['Giorgio Agamben','potencia y lo no realizado'],['Harun Farocki','imágenes que hacen lo que muestran'],['Paul Ricoeur','reconfigurar el relato'],['Pierre Bourdieu','posiciones y disposiciones'],['François Jullien','transformaciones silenciosas'],['Henri Bergson','duración'],['Humberto Maturana','todo lo dicho lo dice un observador'],['Silvia Rivera Cusicanqui','lo ch’ixi']
+];
+$('#pecera').innerHTML = INTER.map(([n, i]) => `<span class="int"><i>${n.split(' ').map(w => w[0]).filter(c => c === c.toUpperCase()).slice(0, 2).join('')}</i><span><b>${esc(n)}</b><small>${esc(i)}</small></span></span>`).join('');
+
+/* ---------- lugares (ramas) ---------- */
+const RAMAS = [
+  {n:'El observatorio', v:'Mirar', d:'Fichas para ver una película, una serie o leer un cuento sin que nadie te lo cuente.', f:'<rect width="240" height="180" fill="var(--tinta)"/><g filter="url(#borde)"><rect x="24" y="30" width="110" height="80" fill="var(--papel)"/><rect x="24" y="30" width="110" height="80" fill="url(#semitono)"/><circle cx="170" cy="70" r="40" fill="var(--borgo)"/><rect x="120" y="96" width="96" height="60" fill="var(--ocre)" transform="rotate(-5 168 126)"/></g><g filter="url(#borde2)">'+G.mirada.replace(/(\d+(\.\d+)?)/g, m => m)+'</g>'},
+  {n:'La biblioteca', v:'Leer', d:'Lecturas interactivas ordenadas por vecindad: junto al libro que buscas, el que necesitabas.', f:'<rect width="240" height="180" fill="var(--crema)"/><g filter="url(#borde)"><rect x="30" y="40" width="26" height="120" fill="var(--petro)"/><rect x="60" y="56" width="22" height="104" fill="var(--terra)"/><rect x="86" y="30" width="30" height="130" fill="var(--ocre)"/><rect x="120" y="60" width="20" height="100" fill="var(--borgo)"/><path d="M150 160 L190 70 L212 160Z" fill="var(--musgo)"/></g>'},
+  {n:'La pizarra', v:'Practicar', d:'Los ABCs: una letra, una distinción, un ejercicio.', f:'<rect width="240" height="180" fill="#2a332c"/><g fill="none" stroke="var(--crema)" stroke-width="4" stroke-linecap="round" filter="url(#tiembla)"><path d="M40 120 l22 -60 l22 60 m-34 -22 h24"/><path d="M104 60 v60 h18 q18 0 18 -15 q0 -14 -18 -14 h-18 m0 0 h16 q16 0 16 -14 q0 -17 -16 -17 h-16"/><path d="M196 68 q-14 -12 -30 -2 q-18 12 -12 34 q8 22 40 10"/></g>'},
+  {n:'El árbol', v:'Ver el conjunto', d:'Cómo se conecta todo: raíces, tronco, atlas, ramas y hojas. Crece con cada pieza nueva.', f:'<rect width="240" height="180" fill="var(--papel)"/><g filter="url(#tiembla)"><path d="M108 180 Q114 120 110 96 H130 Q126 120 132 180Z" fill="var(--tinta)"/><circle cx="120" cy="80" r="30" fill="var(--petro)"/><path d="M120 80 Q70 70 50 40 M120 80 Q170 70 190 36 M120 80 V24" stroke="var(--tinta)" stroke-width="6" fill="none"/><circle cx="50" cy="40" r="12" fill="var(--terra)"/><circle cx="120" cy="24" r="12" fill="var(--ocre)"/><circle cx="190" cy="36" r="12" fill="var(--coral)"/></g>'},
+  {n:'La ventana', v:'Descubrir', d:'Lo que se va asomando mientras exploramos. Una deriva de cinco pasos al azar.', f:'<rect width="240" height="180" fill="var(--morado)"/><g filter="url(#borde)"><path d="M70 180 V70 A50 50 0 0 1 170 70 V180Z" fill="var(--ocre)"/><path d="M84 180 V74 A36 36 0 0 1 156 74 V180Z" fill="var(--petro)"/><circle cx="132" cy="92" r="12" fill="var(--crema)"/></g>', ult:true}
+];
+const URL_RAMA = {'El observatorio':'/tanmayo/observatorio/', 'La biblioteca':'#lecturas', 'La ventana':'#ventana'};
+$('#ramas').innerHTML = RAMAS.map(r => { const u = URL_RAMA[r.n], tag = u ? 'a' : 'div'; return `<${tag} class="lugar${u ? '' : ' pronto'}"${u ? ` href="${u}"` : ''}><svg class="fig" viewBox="0 0 240 180" aria-hidden="true">${r.f}</svg><span class="verbo">${r.v}</span><h3>${r.n}</h3><p>${r.d}</p></${tag}>`; }).join('');
+
+/* ---------- lecturas ---------- */
+const TAPAS = {
+  jardinero:'<rect width="150" height="200" fill="var(--musgo)"/><g filter="url(#borde)"><circle cx="100" cy="60" r="34" fill="var(--ocre)"/><path d="M20 200 Q40 110 78 120 Q110 128 130 200Z" fill="var(--papel)"/><path d="M60 200 V120 M60 140 Q40 130 34 112 Q52 116 60 134 M60 128 Q78 110 92 116 Q84 132 60 136" stroke="var(--tinta)" stroke-width="4" fill="none"/></g>',
+  zhuangzi:'<rect width="150" height="200" fill="var(--tinta)"/><g filter="url(#borde)"><circle cx="75" cy="90" r="50" fill="none" stroke="var(--petro)" stroke-width="6"/><path d="M75 90 C55 60 30 74 40 94 C50 110 66 100 75 90Z" fill="var(--ocre)"/><path d="M75 90 C95 60 120 74 110 94 C100 110 84 100 75 90Z" fill="var(--coral)"/></g>',
+  compas:'<rect width="150" height="200" fill="var(--terra)"/><g filter="url(#borde)"><circle cx="75" cy="100" r="54" fill="var(--papel)"/><circle cx="75" cy="100" r="24" fill="var(--petro)"/><path d="M75 40 L84 100 L75 160 L66 100Z" fill="var(--tinta)"/></g>'
+};
+const lib = LIBROS.slice(0, 3).concat(LIBROS.filter(b => ['basho','rilke'].includes(b.id)));
+const URL_LIB = {zhuangzi:'/lecturas/zhuangzi/'};
+$('#estante').innerHTML = lib.map(b => { const u = (b.url || URL_LIB[b.id] || '').replace('https://sguevara.com', ''), tag = u ? 'a' : 'div'; return `<${tag} class="libro${TAPAS[b.id] ? '' : ' cand'}"${u ? ` href="${u}"` : ''}><svg class="tapa" viewBox="0 0 150 200" aria-hidden="true">${TAPAS[b.id] || `<rect width="150" height="200" fill="var(--papel)" stroke="var(--tinta)" stroke-dasharray="5 6" stroke-width="2"/><text x="75" y="104" text-anchor="middle" font-family="Gloock, serif" font-size="15" fill="var(--tinta)">próximamente</text>`}</svg><b>${esc(b.t)}</b><span>${esc(b.a)} · ${esc(b.e.toLowerCase())}</span></${tag}>`; }).join('');
+
+/* ---------- cuaderno ---------- */
+const CLAVE = 'tanmayo-cuaderno-v1', ta = $('#resp');
+try { ta.value = localStorage.getItem(CLAVE) || ''; } catch (e) {}
+let tiempo;
+ta.addEventListener('input', () => { clearTimeout(tiempo); tiempo = setTimeout(() => { try { localStorage.setItem(CLAVE, ta.value); $('#guardado').textContent = 'Guardado en este dispositivo.'; } catch (e) { $('#guardado').textContent = 'No se pudo guardar en este navegador.'; } }, 500); });
+
+/* dictado: voz → texto, en el navegador */
+(() => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, b = $('#dictar'), et = b.querySelector('span');
+  if (!SR) { b.onclick = () => { $('#guardado').textContent = 'Este navegador no dicta. Toca el micrófono de tu teclado y habla.'; ta.focus(); }; return; }
+  let rec = null;
+  const parar = () => { if (rec) rec.stop(); };
+  b.onclick = () => {
+    if (rec) return parar();
+    rec = new SR(); rec.lang = (navigator.language || '').startsWith('es') ? navigator.language : 'es-ES'; rec.continuous = true; rec.interimResults = true;
+    const base = ta.value.replace(/\s*$/, ''); let fijo = '';
+    rec.onresult = e => {
+      let prov = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) fijo += r[0].transcript.trim() + ' '; else prov += r[0].transcript; }
+      ta.value = (base ? base + ' ' : '') + fijo + prov; ta.dispatchEvent(new Event('input'));
+    };
+    rec.onerror = e => { $('#guardado').textContent = e.error === 'not-allowed' ? 'Hace falta permitir el micrófono para dictar.' : 'El dictado se detuvo. Puedes volver a intentarlo.'; };
+    rec.onend = () => { rec = null; b.setAttribute('aria-pressed', 'false'); et.textContent = 'Dictar'; };
+    try { rec.start(); b.setAttribute('aria-pressed', 'true'); et.textContent = 'Escuchando… toca para parar'; } catch (e) { rec = null; }
+  };
+})();
+
+/* PDF con imagen de cortesía (página A5, sin librerías) */
+const HEX = {papel:'#EDE1C8',ocre:'#D5A04D',terra:'#C65B39',petro:'#326568',borgo:'#783C48',tinta:'#292720',morado:'#45364E',musgo:'#65765B',coral:'#D47660',crema:'#F0E4CF',carbon:'#211C19'};
+const sinVars = t => t.replace(/var\(--([a-z]+)\)/g, (m, k) => HEX[k] || m);
+function regalo(){
+  const ops = [
+    ...Object.keys(G).map(k => ({vb:'0 0 100 100', fondo:'', f:`<g filter="url(#${TIEMBLA.has(k) ? 'tiembla' : 'borde2'})">${G[k]}</g>`, n:T.find(t => t.k === k).n})),
+    ...Object.entries(TAPAS).map(([id, f]) => ({vb:'0 0 150 200', f, n:(LIBROS.find(b => b.id === id) || {}).t || ''})),
+    ...RAMAS.map(r => ({vb:'0 0 240 180', f:r.f, n:r.n}))
+  ];
+  const o = pick(ops), defs = document.querySelector('svg defs');
+  const [,, vw, vh] = o.vb.split(' ').map(Number);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.vb}" width="${vw * 4}" height="${vh * 4}">${defs ? defs.outerHTML : ''}${o.f}</svg>`;
+  return {n:o.n, vb:o.vb.split(' ').map(Number), src:'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sinVars(svg))};
+}
+const cargar = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
+function partir(ctx, texto, ancho){
+  const out = [];
+  texto.split(/\n/).forEach(par => {
+    if (!par.trim()) { out.push(''); return; }
+    let l = '';
+    par.split(/\s+/).forEach(w => { const p = l ? l + ' ' + w : w; if (ctx.measureText(p).width > ancho && l) { out.push(l); l = w; } else l = p; });
+    out.push(l);
+  });
+  return out;
+}
+async function paginas(){
+  await document.fonts.ready;
+  const W = 1240, H = 1748, M = 120, rg = regalo(), img = await cargar(rg.src).catch(() => null);
+  const fecha = new Date().toLocaleDateString('es', {day:'numeric', month:'long', year:'numeric'});
+  const texto = ta.value.trim() || '(Página en blanco: a veces mirar también es escribir.)';
+  const nueva = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = HEX.papel; x.fillRect(0, 0, W, H); x.fillStyle = HEX.tinta; x.textBaseline = 'alphabetic'; return [c, x]; };
+  const pies = (x, n) => { x.font = '500 22px "Instrument Sans", sans-serif'; x.fillStyle = HEX.tinta; x.globalAlpha = .6; x.fillText('sguevara.com/tanmayo', M, H - 70); x.textAlign = 'right'; x.fillText(n, W - M, H - 70); x.textAlign = 'left'; x.globalAlpha = 1; };
+  const hojas = []; let [c, x] = nueva(); hojas.push(c);
+  x.font = '600 24px "Instrument Sans", sans-serif'; x.fillStyle = HEX.terra; x.fillText('TANMAYO · MI CUADERNO', M, M + 10);
+  x.fillStyle = HEX.tinta; x.globalAlpha = .7; x.font = 'italic 28px "Newsreader", serif'; x.fillText(fecha, M, M + 56); x.globalAlpha = 1;
+  let y = M + 150;
+  x.font = '52px "Gloock", serif';
+  partir(x, $('#pregSem').textContent, W - 2 * M).forEach(l => { x.fillText(l, M, y); y += 64; });
+  y += 30;
+  x.font = '34px "Newsreader", serif';
+  const LH = 52, ls = partir(x, texto, W - 2 * M), tope = H - 360;
+  for (const l of ls) {
+    if (y > tope) { [c, x] = nueva(); hojas.push(c); y = M + 40; x.font = '34px "Newsreader", serif'; }
+    x.fillText(l, M, y); y += LH;
+  }
+  // la imagen de regalo: en la última hoja, abajo a la derecha (o en una hoja propia si no cabe)
+  const ih = 300, iw = Math.round(ih * rg.vb[2] / rg.vb[3]);
+  if (y + ih + 40 > H - 120) { [c, x] = nueva(); hojas.push(c); y = M; }
+  if (img) {
+    const ix = W - M - iw, iy = H - 130 - ih;
+    x.drawImage(img, ix, iy, iw, ih);
+    x.font = 'italic 24px "Newsreader", serif'; x.textAlign = 'right'; x.globalAlpha = .7; x.fillText('Regalo: ' + rg.n, W - M, iy - 16); x.textAlign = 'left'; x.globalAlpha = 1;
+  }
+  hojas.forEach((h, i) => pies(h.getContext('2d'), hojas.length > 1 ? `${i + 1} / ${hojas.length}` : ''));
+  return hojas;
+}
+function armarPDF(jpgs){
+  // PDF mínimo: una imagen JPEG a página completa por hoja (A5: 420 × 595 pt)
+  const enc = new TextEncoder(), partes = [], offs = []; let largo = 0;
+  const add = d => { const b = typeof d === 'string' ? enc.encode(d) : d; partes.push(b); largo += b.length; };
+  const obj = (n, cuerpo) => { offs[n] = largo; add(`${n} 0 obj\n`); cuerpo.forEach(add); add('\nendobj\n'); };
+  const n = jpgs.length, kids = jpgs.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1, ['<< /Type /Catalog /Pages 2 0 R >>']);
+  obj(2, [`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`]);
+  jpgs.forEach(({b, w, h}, i) => {
+    const p = 3 + i * 3, im = p + 1, ct = p + 2, cmd = `q 420 0 0 595 0 0 cm /Im0 Do Q`;
+    obj(p, [`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 420 595] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`]);
+    obj(im, [`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${b.length} >>\nstream\n`, b, '\nendstream']);
+    obj(ct, [`<< /Length ${cmd.length} >>\nstream\n${cmd}\nendstream`]);
+  });
+  const total = 3 + n * 3, xref = largo;
+  add(`xref\n0 ${total}\n0000000000 65535 f \n` + offs.slice(1, total).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
+  add(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(partes, {type:'application/pdf'});
+}
+async function hacerPDF(){
+  const hojas = await paginas();
+  const jpgs = await Promise.all(hojas.map(c => new Promise(ok => c.toBlob(async bl => ok({b:new Uint8Array(await bl.arrayBuffer()), w:c.width, h:c.height}), 'image/jpeg', .9))));
+  return armarPDF(jpgs);
+}
+const nombrePDF = () => `tanmayo-cuaderno-${new Date().toISOString().slice(0, 10)}.pdf`;
+$('#pdf').onclick = async () => {
+  const b = $('#pdf'); b.disabled = true;
+  try {
+    const blob = await hacerPDF(), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = nombrePDF(); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    $('#guardado').textContent = 'Listo: el PDF quedó en tus descargas.';
+  } catch (e) { $('#guardado').textContent = 'No se pudo crear el PDF en este navegador.'; }
+  b.disabled = false;
+};
+try { if (navigator.canShare && navigator.canShare({files:[new File([''], 'x.pdf', {type:'application/pdf'})]})) $('#enviar').hidden = false; } catch (e) {}
+$('#enviar').onclick = async () => {
+  try { const f = new File([await hacerPDF()], nombrePDF(), {type:'application/pdf'}); await navigator.share({files:[f], title:'Mi cuaderno Tanmayo'}); } catch (e) {}
+};
+
+/* ---------- ventana: deriva ---------- */
+let pasos = 0, t0, ultimo;
+const paso = (k, et, ti, su) => `<div class="paso">${gi(k)}<div><small>${et}</small><b>${esc(ti)}</b>${su ? `<div class="fun" style="font-size:15px;opacity:.85">${esc(su)}</div>` : ''}</div></div>`;
+$('#asomar').onclick = () => {
+  const r = $('#rastro');
+  if (pasos === 0) { t0 = pick(T); ultimo = t0.k; r.insertAdjacentHTML('beforeend', paso(t0.k, 'Un territorio', t0.n, t0.q)); }
+  else if (pasos === 1) { const o = pick([...fichasDe(t0.k).map(f => ({t:f.t, s:f.a, tr:f.tr})), ...librosDe(t0.k).map(b => ({t:b.t, s:b.a, tr:b.tr}))].concat([{t:'Una obra por descubrir', s:'', tr:[t0.k]}])); ultimo = pick(o.tr); r.insertAdjacentHTML('beforeend', paso(ultimo, 'Una obra', o.t, o.s)); }
+  else if (pasos === 2) { const ps = pensDe(ultimo); const p = pick(ps.length ? ps : PENS); ultimo = pick(p.tr); r.insertAdjacentHTML('beforeend', paso(ultimo, 'Alguien con quien pensar', p.n, p.i)); }
+  else if (pasos === 3) { const t = T.find(x => x.k === ultimo); $('#final').textContent = t.q; $('#asomar').hidden = true; $('#otra').hidden = false; }
+  pasos++;
+  if (pasos < 4) $('#asomar').textContent = 'Seguir la deriva';
+};
+$('#otra').onclick = () => { pasos = 0; $('#rastro').innerHTML = ''; $('#final').textContent = ''; $('#asomar').hidden = false; $('#asomar').textContent = 'Asomarse'; $('#otra').hidden = true; };
+}
+</script>
+</body>
+</html>

@@ -7,4 +7,5 @@ eleventyExcludeFromCollections: true
 {%- for p in collections.all %}{% if p.url and not p.url.endsWith('.xml') and not p.url.endsWith('.txt') %}
   <url><loc>{{ site.url }}{{ p.url }}</loc><lastmod>{{ p.date | fechaISO }}</lastmod></url>
 {%- endif %}{% endfor %}
+  <url><loc>{{ site.url }}/tanmayo/</loc></url>
 </urlset>
