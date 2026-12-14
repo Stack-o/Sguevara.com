@@ -89,8 +89,22 @@ h3{font-size:28px}
 #entra{font:italic 400 22px/1.3 var(--serif);color:var(--ocre);min-height:2.6em}
 
 /* tronco */
-.pecera{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:26px}
-.int{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:4px 6px 4px 4px;color:inherit;text-align:left}
+.pecera{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px;margin-top:20px}
+@media(max-width:560px){.pecera{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.pecera .int i{width:36px;height:36px;font-size:14px}.pecera .int b{font-size:14px}.pecera .int small{font-size:13px;display:block;line-height:1.25}}
+.int{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:4px 6px 4px 4px;color:inherit;text-align:left;text-decoration:none;min-height:48px}
+a.int:hover b{text-decoration:underline}
+.capa-h{grid-column:1/-1;font:600 14px var(--sans);opacity:.75;margin:14px 0 0;display:flex;gap:10px;align-items:baseline}
+.capa-h span{font:italic 400 15px var(--serif);opacity:.9}
+/* salto: aviso para ir directo */
+.salto{position:fixed;left:50%;bottom:16px;transform:translate(-50%,150%);width:min(560px,calc(100% - 24px));background:var(--crema);color:var(--tinta);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.4);padding:16px 18px;z-index:40;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.salto.ver{transform:translate(-50%,0)}
+.salto svg{width:64px;height:64px;grid-row:span 2}
+.salto h3{font-size:24px;padding-right:40px}
+.salto .q{margin:0;font:italic 400 16px/1.3 var(--serif)}
+.salto .acc{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.salto .acc .boton{min-height:44px;padding:0 18px;font-size:15px}
+.salto .acc .sec{color:var(--tinta)}
+.salto .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;font:500 26px/1 var(--sans);color:var(--tinta);cursor:pointer}
 .int i{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f6ecd6,#d8c7a4);box-shadow:inset 0 0 0 2px var(--tinta);display:grid;place-items:center;font:400 17px var(--display);color:var(--tinta);font-style:normal}
 .int b{font:500 16px/1.2 var(--sans);display:block}
 .int small{font:italic 400 15px/1.25 var(--serif);opacity:.8}
@@ -208,7 +222,7 @@ footer a{font:500 15px var(--sans)}
   <h2>Territorios y constelaciones abiertas</h2>
   <p class="lede">Cada territorio reúne obras, interlocutores, principios y libros. Toca uno y mira con qué se ilumina.</p>
   <div class="campo" id="campo"><svg id="lineas" aria-hidden="true"></svg></div>
-  <div class="constel" id="constel" aria-live="polite"></div>
+  <div class="constel" id="constel" aria-live="polite" style="scroll-margin-top:70px"></div>
 </div>
 </section>
 
@@ -231,7 +245,7 @@ footer a{font:500 15px var(--sans)}
 <div class="in">
   <p class="sup">El tronco · la pecera</p>
   <h2>Con quienes pensamos</h2>
-  <p class="lede">No son autoridades que citar: son sensibilidades que tensionan cada decisión.</p>
+  <p class="lede">La distancia o la muerte/ausencia no impide pensar con ellos.</p>
   <div class="pecera" id="pecera"></div>
   <a class="boton" style="margin-top:22px" href="/tanmayo/pecera/">Entrar a la pecera</a>
 </div>
@@ -445,7 +459,55 @@ $('#cruzar').onclick = () => {
 /* ---------- atlas ---------- */
 const campo = $('#campo');
 campo.insertAdjacentHTML('beforeend', T.map(t => `<button class="ic" data-t="${t.k}" aria-pressed="false">${gi(t.k)}<span>${esc(t.n)}</span></button>`).join(''));
-const fichasDe = k => FICHAS.filter(f => f.tr.includes(k)), pensDe = k => PENS.filter(p => p.tr.includes(k)), librosDe = k => LIBROS.filter(b => b.tr.includes(k));
+const PEC = {
+ "nota": "Fuente única de la pecera (puerta y /tanmayo/pecera/). Capas según la biblioteca Library2018 › 00. TANMAYO: 01 Fundamentos, 02 Bisagras, 03 Expansores. Shalloway y Snowden añadidos por Sergio (14-Dic). Warburg, Agamben, Farocki y Lindemann vienen del handoff de dirección artística. Aportes = borrador para revisar.",
+ "capas": [
+  {"id": "fund", "n": "Fundamentos", "d": "Desde donde pensamos."},
+  {"id": "bis", "n": "Bisagras", "d": "Llevan lo pensado a la acción con otros y otras."},
+  {"id": "exp", "n": "Expansores", "d": "Abren el campo hacia otros territorios."}
+ ],
+ "gente": [
+  {"n": "Heidegger", "full": "Martin Heidegger", "c": "fund", "k": "Ser-en-el-mundo", "a": "Primero habitamos: las cosas se nos dan en el uso, antes que en la teoría."},
+  {"n": "Ortega y Gasset", "full": "José Ortega y Gasset", "c": "fund", "k": "Yo y mi circunstancia", "a": "No hay persona sin la situación que la constituye; salvar la circunstancia es salvarse."},
+  {"n": "Maturana", "full": "Humberto Maturana", "c": "fund", "k": "Conocer es vivir", "a": "Todo lo dicho lo dice un observador; conocer es una forma de convivir."},
+  {"n": "Varela", "full": "Francisco Varela", "c": "fund", "k": "Enacción", "a": "El mundo que percibimos surge de lo que hacemos con el cuerpo."},
+  {"n": "Merleau-Ponty", "full": "Maurice Merleau-Ponty", "c": "fund", "k": "El cuerpo que percibe", "a": "El cuerpo es nuestro modo de tener mundo: percibir ya es participar."},
+  {"n": "Bergson", "full": "Henri Bergson", "c": "fund", "k": "Duración", "a": "El tiempo vivido no se corta en instantes: continúa porque se transforma."},
+  {"n": "Safranski", "full": "Rüdiger Safranski", "c": "fund", "k": "Tiempo vivido", "a": "Cómo el tiempo nos atraviesa, se acelera y aun así se puede habitar."},
+  {"n": "Jullien", "full": "François Jullien", "c": "fund", "k": "Propensión", "a": "Leer hacia dónde ya se inclina una situación en vez de imponerle un plan."},
+  {"n": "Alexander", "full": "Christopher Alexander", "c": "fund", "k": "Patrones vivos", "a": "Los lugares tienen una cualidad viva que se cultiva pieza a pieza."},
+  {"n": "Bourdieu", "full": "Pierre Bourdieu", "c": "fund", "k": "Habitus", "a": "Lo social hecho cuerpo: lo que nos parece natural tiene una historia."},
+  {"n": "Flores", "full": "Fernando y Gloria Flores", "c": "fund", "k": "Actos de habla y ánimos", "a": "Las conversaciones y los estados de ánimo abren o cierran mundos posibles."},
+  {"n": "Ricoeur", "full": "Paul Ricoeur", "c": "fund", "k": "Narrar", "a": "Nos entendemos contando: la identidad se configura en relato."},
+  {"n": "Blumenberg", "full": "Hans Blumenberg", "c": "fund", "k": "Metáfora", "a": "Las imágenes con que pensamos orientan lo que llegamos a poder pensar."},
+  {"n": "Spinoza", "full": "Baruch Spinoza", "c": "fund", "k": "Afectos", "a": "Afectar y ser afectado aumenta o disminuye nuestra potencia de actuar."},
+  {"n": "Peirce", "full": "Charles S. Peirce", "c": "fund", "k": "Signo y hábito", "a": "El sentido se estabiliza en hábitos, y los hábitos pueden cambiar."},
+  {"n": "Shalloway", "full": "Al Shalloway", "c": "fund", "k": "Flujo y sistema", "a": "Mirar el sistema completo y su flujo antes que optimizar las partes."},
+  {"n": "Snowden", "full": "Dave Snowden", "c": "fund", "k": "Complejidad y contexto", "a": "No toda situación pide lo mismo: distinguir lo ordenado de lo complejo antes de actuar."},
+  {"n": "Weick", "full": "Karl Weick", "c": "bis", "k": "Dar sentido", "a": "Actuamos para entender y entendemos actuando, juntos."},
+  {"n": "Hutchins", "full": "Edwin Hutchins", "c": "bis", "k": "Cognición distribuida", "a": "Pensar ocurre entre personas, herramientas y entornos, no solo en una cabeza."},
+  {"n": "Suchman", "full": "Lucy Suchman", "c": "bis", "k": "Acción situada", "a": "Los planes orientan, pero la acción se resuelve en la situación."},
+  {"n": "Bateson", "full": "Gregory Bateson", "c": "exp", "k": "Ecología de la mente", "a": "Una diferencia que hace una diferencia: la mente está en las relaciones."},
+  {"n": "Buber", "full": "Martin Buber", "c": "exp", "k": "Yo-Tú", "a": "La relación es anterior a quienes se relacionan."},
+  {"n": "De Mello", "full": "Anthony de Mello", "c": "exp", "k": "Despierta", "a": "Ver lo que es, sin las etiquetas que le ponemos."},
+  {"n": "Illich", "full": "Iván Illich", "c": "exp", "k": "Convivencialidad", "a": "Herramientas que amplían la autonomía en vez de reemplazarla; el arte de habitar."},
+  {"n": "McGilchrist", "full": "Iain McGilchrist", "c": "exp", "k": "Dos modos de atender", "a": "Cómo atendemos cambia el mundo que aparece."},
+  {"n": "Rosa", "full": "Hartmut Rosa", "c": "exp", "k": "Resonancia", "a": "Una relación viva con el mundo frente a la aceleración."},
+  {"n": "Sloterdijk", "full": "Peter Sloterdijk", "c": "exp", "k": "Esferas", "a": "Vivimos en espacios compartidos que nos sostienen y nos forman."},
+  {"n": "Damasio", "full": "Antonio Damasio", "c": "exp", "k": "Sentir lo que sucede", "a": "La emoción y el cuerpo están en la base de la razón."},
+  {"n": "Thompson", "full": "Evan Thompson", "c": "exp", "k": "Mente en la vida", "a": "La mente es continua con lo vivo: despertar, soñar, ser."},
+  {"n": "Benjamin", "full": "Walter Benjamin", "c": "exp", "k": "Experiencia", "a": "Lo que se pierde cuando vivir se vuelve vivencia sin relato que la teja."},
+  {"n": "Tolja", "full": "Jader Tolja", "c": "exp", "k": "Pensar con el cuerpo", "a": "Cómo se organiza el cuerpo moldea cómo percibimos y nos orientamos."},
+  {"n": "Warburg", "full": "Aby Warburg", "c": "exp", "k": "Montaje", "a": "Las imágenes sobreviven y se reactivan cuando se ponen juntas."},
+  {"n": "Agamben", "full": "Giorgio Agamben", "c": "exp", "k": "Potencia", "a": "Lo que podemos hacer y también lo que podemos no hacer."},
+  {"n": "Farocki", "full": "Harun Farocki", "c": "exp", "k": "Imágenes operativas", "a": "Imágenes que no solo muestran: hacen."},
+  {"n": "Lindemann", "full": "Gesa Lindemann", "c": "exp", "k": "El tercero", "a": "Lo social no empieza en el individuo aislado (en revisión)."}
+ ]
+}
+;
+const PENSV = PENS.filter(p => PEC.gente.some(q => q.full === p.n));
+const enPecera = n => { const q = PEC.gente.find(x => x.full === n); return q ? '/tanmayo/pecera/#' + q.n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : ''; };
+const fichasDe = k => FICHAS.filter(f => f.tr.includes(k)), pensDe = k => PENSV.filter(p => p.tr.includes(k)), librosDe = k => LIBROS.filter(b => b.tr.includes(k));
 function lineas(k){
   const svg = $('#lineas'), r0 = campo.getBoundingClientRect();
   svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
@@ -464,12 +526,20 @@ function verT(k){
   const fs = fichasDe(k), ps = pensDe(k), ls = librosDe(k);
   $('#constel').innerHTML = `<div>${gi(k, 'style="width:120px;height:120px"')}<h3 style="margin-top:10px">${esc(t.n)}</h3><p class="q">${esc(t.q)}</p>${k === 'mirada' ? '<a class="boton" style="margin-top:16px" href="#mirada">Entrar a la exploración</a>' : '<p class="nota" style="margin-top:14px">Exploración en preparación. La mirada es la primera.</p>'}</div>
     <div>${fs.length ? `<h4>En el observatorio</h4><div class="chips">${fs.map(f => `<span class="chip">${esc(f.t)} · ${esc(f.tipo.toLowerCase())}</span>`).join('')}</div>` : ''}
-    ${ps.length ? `<h4>Interlocutores</h4><div class="chips">${ps.map(p => `<span class="chip">${esc(p.n)}</span>`).join('')}</div>` : ''}
+    ${ps.length ? `<h4>Interlocutores</h4><div class="chips">${ps.map(p => `<a class="chip" href="${enPecera(p.n)}">${esc(p.n)}</a>`).join('')}</div>` : ''}
     <h4>Principios del compás</h4><div class="chips">${t.p.map(n => `<a class="chip" href="https://sguevara.com/compas-animico/libro/#p-${n}">${n} · ${esc(PRINCIPIOS[n - 1].titulo)}</a>`).join('')}</div>
-    ${ls.length ? `<h4>En la biblioteca</h4><div class="chips">${ls.map(b => `<span class="chip">${esc(b.t)}</span>`).join('')}</div>` : ''}</div>`;
+    ${ls.length ? `<h4>En la biblioteca</h4><div class="chips">${ls.map(b => b.url ? `<a class="chip" href="${b.url.replace('https://sguevara.com', '')}">${esc(b.t)}</a>` : `<span class="chip">${esc(b.t)}</span>`).join('')}</div>` : ''}</div>`;
   lineas(k);
 }
-campo.addEventListener('click', e => { const b = e.target.closest('.ic'); if (b) verT(b.dataset.t); });
+function salto(k){
+  const t = T.find(x => x.k === k), s = $('#salto');
+  s.innerHTML = `<button class="x" type="button" aria-label="Cerrar">×</button>${gi(k)}<h3>${esc(t.n)}</h3><p class="q">${esc(t.q)}</p><div class="acc">${k === 'mirada' ? '<a class="boton" href="#mirada" data-ir>Ir a la exploración</a>' : '<a class="boton" href="#constel" data-ir>Ver sus conexiones</a>'}<button class="boton sec" type="button" data-deriva>Deriva desde aquí</button></div>`;
+  s.classList.add('ver');
+  s.querySelector('.x').onclick = () => s.classList.remove('ver');
+  s.querySelector('[data-ir]').onclick = () => s.classList.remove('ver');
+  s.querySelector('[data-deriva]').onclick = () => { s.classList.remove('ver'); derivaDesde(k); };
+}
+campo.addEventListener('click', e => { const b = e.target.closest('.ic'); if (b) { verT(b.dataset.t); salto(b.dataset.t); } });
 const roA = new ResizeObserver(() => lineas(actual)); roA.observe(campo);
 verT('mirada');
 
@@ -519,10 +589,10 @@ ojo.addEventListener('pointerup', soltar); ojo.addEventListener('pointercancel',
 $('#limpiar').onclick = () => { huellas = []; dibOjo(); };
 
 /* ---------- tronco: interlocutores ---------- */
-const INTER = [
-  ['Aby Warburg','montaje y supervivencia de las imágenes'],['Gesa Lindemann','lo social sin el individuo aislado'],['Giorgio Agamben','potencia y lo no realizado'],['Harun Farocki','imágenes que hacen lo que muestran'],['Paul Ricoeur','reconfigurar el relato'],['Pierre Bourdieu','posiciones y disposiciones'],['François Jullien','transformaciones silenciosas'],['Henri Bergson','duración'],['Humberto Maturana','todo lo dicho lo dice un observador'],['Silvia Rivera Cusicanqui','lo ch’ixi']
-];
-$('#pecera').innerHTML = INTER.map(([n, i]) => `<span class="int"><i>${n.split(' ').map(w => w[0]).filter(c => c === c.toUpperCase()).slice(0, 2).join('')}</i><span><b>${esc(n)}</b><small>${esc(i)}</small></span></span>`).join('');
+const CAPAS = PEC.capas, GENTE = PEC.gente;
+const slugP = n => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const iniciales = n => n.split(' ').filter(w => /^[A-ZÁÉÍÓÚ]/.test(w)).map(w => w[0]).slice(0, 2).join('');
+$('#pecera').innerHTML = CAPAS.map(c => `<p class="capa-h">${esc(c.n)} <span>${esc(c.d)}</span></p>` + GENTE.filter(p => p.c === c.id).map(p => `<a class="int" href="/tanmayo/pecera/#${slugP(p.n)}"><i>${iniciales(p.full)}</i><span><b>${esc(p.full)}</b><small>${esc(p.k)}</small></span></a>`).join('')).join('');
 
 /* ---------- lugares (ramas) ---------- */
 const RAMAS = [
@@ -676,13 +746,19 @@ $('#asomar').onclick = () => {
   const r = $('#rastro');
   if (pasos === 0) { t0 = pick(T); ultimo = t0.k; r.insertAdjacentHTML('beforeend', paso(t0.k, 'Un territorio', t0.n, t0.q)); }
   else if (pasos === 1) { const o = pick([...fichasDe(t0.k).map(f => ({t:f.t, s:f.a, tr:f.tr})), ...librosDe(t0.k).map(b => ({t:b.t, s:b.a, tr:b.tr}))].concat([{t:'Una obra por descubrir', s:'', tr:[t0.k]}])); ultimo = pick(o.tr); r.insertAdjacentHTML('beforeend', paso(ultimo, 'Una obra', o.t, o.s)); }
-  else if (pasos === 2) { const ps = pensDe(ultimo); const p = pick(ps.length ? ps : PENS); ultimo = pick(p.tr); r.insertAdjacentHTML('beforeend', paso(ultimo, 'Alguien con quien pensar', p.n, p.i)); }
+  else if (pasos === 2) { const ps = pensDe(ultimo); const p = pick(ps.length ? ps : PENSV); ultimo = pick(p.tr); r.insertAdjacentHTML('beforeend', paso(ultimo, 'Alguien con quien pensar', p.n, p.i)); }
   else if (pasos === 3) { const t = T.find(x => x.k === ultimo); $('#final').textContent = t.q; $('#asomar').hidden = true; $('#otra').hidden = false; }
   pasos++;
   if (pasos < 4) $('#asomar').textContent = 'Seguir la deriva';
 };
+function derivaDesde(k){
+  $('#otra').onclick(); t0 = T.find(x => x.k === k); ultimo = k;
+  $('#rastro').insertAdjacentHTML('beforeend', paso(k, 'Un territorio', t0.n, t0.q)); pasos = 1; $('#asomar').textContent = 'Seguir la deriva';
+  $('#ventana').scrollIntoView({behavior:'smooth'});
+}
 $('#otra').onclick = () => { pasos = 0; $('#rastro').innerHTML = ''; $('#final').textContent = ''; $('#asomar').hidden = false; $('#asomar').textContent = 'Asomarse'; $('#otra').hidden = true; };
 }
 </script>
+<div class="salto" id="salto" role="dialog" aria-live="polite" aria-label="Ir al territorio"></div>
 </body>
 </html>
