@@ -15,7 +15,7 @@
 <title>El Pequeño Libro del Compás Anímico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Oswald:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Gloock&family=Oswald:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
 /* Layout: la ilustración y el texto como doble página del libro; el índice es un compás de 20 rumbos. Paleta tomada de las ilustraciones del autor. */
 :root{
@@ -78,22 +78,24 @@ main{padding-block:26px 80px}
 .rosehead h1{font-family:var(--f-hand);font-weight:700;font-size:clamp(2.8rem,8vw,4.4rem);line-height:.9;margin:4px 0 0;color:var(--rust)}
 .rosehead p{margin:6px 0 0;color:var(--muted)}
 .rosewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:18px}
-.rose{width:100%;max-width:560px;aspect-ratio:1;margin:0 auto;display:block}
+.rose{width:100%;max-width:560px;aspect-ratio:500/530;margin:0 auto;display:block;overflow:visible}
 .rose .node{cursor:pointer}
-.rose .node circle.c{fill:var(--paper);stroke:var(--muted);stroke-width:1.2;transition:r .2s}
-.rose .node.visto circle.c{stroke:var(--ink);stroke-width:1.8}
+.rose .node circle.c{fill:var(--paper-2);stroke:var(--muted);stroke-width:.9;transition:r .2s}
+.rose .node.visto circle.c{stroke:var(--ink);stroke-width:2}
 .rose .node.ahora circle.c{fill:var(--rust);stroke:var(--rust)}
-.rose .node.luego circle.c{stroke:var(--ochre);stroke-dasharray:3 2;stroke-width:2}
-.rose .node text{font-family:var(--f-cap);font-size:15px;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.rose .node.luego circle.c{stroke:var(--ochre);stroke-dasharray:3 3;stroke-width:2}
+.rose .node text{font-family:"Gloock",var(--f-body);font-size:17px;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .rose .node.ahora text{fill:var(--paper)}
 .rose .node:hover circle.c,.rose .node:focus circle.c,.rose .node.on circle.c{r:21}
 .rose .node:focus{outline:none}
-.rose .ring{fill:none;stroke:var(--line);stroke-width:1}
-.rose .tick{stroke:var(--line);stroke-width:1}
-.rose #needle{transition:transform 1.6s cubic-bezier(.2,.8,.2,1);transform-origin:250px 250px;transform:rotate(40deg)}
+.rose .ring{fill:none;stroke:var(--ochre);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:0 9;opacity:.75}
+.rose .disco{fill:var(--paper-2)}
+.rose .tick{stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;opacity:.55}
+.rose .tick.card{stroke:var(--ochre);stroke-width:3;opacity:.9}
+.rose #needle{transition:transform 1.6s cubic-bezier(.2,.8,.2,1);transform-origin:250px 262px;transform:rotate(40deg)}
 .rose .fig{cursor:pointer}
-.rose .fig:hover #needle-shape{filter:brightness(1.08)}
-.rose .lbl{font-family:var(--f-body);font-style:italic;font-size:15px;fill:var(--ink);text-anchor:middle}
+.rose .fig:hover{filter:brightness(1.06)}
+.rose .lbl{font-family:var(--f-body);font-style:italic;font-size:17px;fill:var(--ink);text-anchor:middle}
 .rose .center{cursor:pointer}
 .legend{font-family:var(--f-cap);font-size:.85rem;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -220,7 +222,7 @@ main{padding-block:26px 80px}
   </div>
   <div class="rosewrap">
     <div>
-      <svg class="rose" id="rose" viewBox="0 0 500 500" role="group" aria-label="Los 20 principios dispuestos en círculo"></svg>
+      <svg class="rose" id="rose" viewBox="0 0 500 530" role="group" aria-label="Los 20 principios dispuestos en círculo"></svg>
       <div class="legend"><span><i></i>Por leer</span><span><i style="border-color:var(--ink);border-width:2px"></i>Leído</span><span><i style="background:var(--rust);border-color:var(--rust)"></i>Germina ahora</span><span><i style="border-color:var(--ochre);border-style:dashed"></i>Cuando el terreno esté listo</span></div>
     </div>
     <ol class="idx" id="idx"></ol>
@@ -285,27 +287,32 @@ function renderCover(){
 }
 
 /* compás */
-const R=200, C=250;
-function pos(i,r){const a=(i*18-90)*Math.PI/180;return [C+r*Math.cos(a),C+r*Math.sin(a)]}
+const R=206, C=262;
+function pos(i,r){const a=(i*18-90)*Math.PI/180;return [250+r*Math.cos(a),C+r*Math.sin(a)]}
 function buildRose(){
-  let s=`<circle class="ring" cx="${C}" cy="${C}" r="${R}"/><circle class="ring" cx="${C}" cy="${C}" r="${R-48}"/><circle class="ring" cx="${C}" cy="${C}" r="62"/>`;
-  for(let i=0;i<20;i++){const [x1,y1]=pos(i,R-48),[x2,y2]=pos(i,R-24);s+=`<line class="tick" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
-  s+=`<defs>
+  // Collage de papel recortado (Atlas de lo viviente): disco de papel, constelación punteada, figura del Compás con sombra y aguja de dos papeles.
+  let s=`<defs>
     <filter id="grano" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.45 1.22" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter>
-    <clipPath id="cuerpo"><circle cx="250" cy="262" r="90"/></clipPath>
-    <clipPath id="cabeza"><circle cx="250" cy="150" r="36"/></clipPath>
-  </defs>
-  <g class="fig" id="fig" filter="url(#grano)" aria-hidden="true">
-    <circle cx="250" cy="150" r="36" fill="var(--plum)"/>
-    <g clip-path="url(#cabeza)" stroke="var(--plum-2)" stroke-width="6" stroke-linecap="round" fill="none">${[-62,-40,-20,0,20,40,62].map(a=>{const r=a*Math.PI/180;return `<path d="M250 196 Q${250+Math.sin(r)*14} 168 ${250+Math.sin(r)*40} ${196-Math.cos(r)*86}"/>`}).join('')}</g>
-    <circle cx="250" cy="262" r="90" fill="var(--body)"/>
-    <path d="M222 178 Q250 168 278 178 L268 190 Q250 184 232 190Z" fill="var(--plum)" opacity=".85"/>
-    <g clip-path="url(#cuerpo)"><path d="M150 274 H246 Q250 330 290 360 H150Z" fill="var(--forest)"/></g>
-    <path d="M232 296 H318 A43 43 0 0 1 232 296Z" fill="var(--paper)"/>
+    <filter id="papel" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    <filter id="tiembla" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="1" seed="11"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter>
+    <clipPath id="cuerpo"><circle cx="250" cy="274" r="90"/></clipPath>
+    <clipPath id="cabeza"><circle cx="250" cy="162" r="36"/></clipPath>
+  </defs>`;
+  s+=`<circle class="disco" cx="250" cy="${C}" r="164" filter="url(#papel)"/><circle class="ring" cx="250" cy="${C}" r="${R}"/>`;
+  for(let i=0;i<20;i++){const card=i%5===0,[x1,y1]=pos(i,card?168:172),[x2,y2]=pos(i,card?186:182);s+=`<line class="tick${card?' card':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
+  s+=`<g class="fig" id="fig" aria-hidden="true">
+    <g transform="translate(6 7)" fill="#000" opacity=".22" filter="url(#papel)"><circle cx="250" cy="274" r="90"/><circle cx="250" cy="162" r="36"/></g>
+    <g filter="url(#papel)"><g filter="url(#grano)">
+      <circle cx="250" cy="162" r="36" fill="var(--plum)"/>
+      <g clip-path="url(#cabeza)" stroke="var(--plum-2)" stroke-width="6" stroke-linecap="round" fill="none">${[-62,-40,-20,0,20,40,62].map(a=>{const r=a*Math.PI/180;return `<path d="M250 208 Q${250+Math.sin(r)*14} 180 ${250+Math.sin(r)*40} ${208-Math.cos(r)*86}"/>`}).join('')}</g>
+      <circle cx="250" cy="274" r="90" fill="var(--body)"/>
+      <g clip-path="url(#cuerpo)"><path d="M150 286 H246 Q250 342 290 372 H150Z" fill="var(--forest)"/></g>
+      <path d="M232 308 H318 A43 43 0 0 1 232 308Z" fill="#1d1714"/>
+    </g></g>
   </g>
-  <g id="needle"><path id="needle-shape" d="M250 90 Q259 205 263 250 Q259 295 250 410 Q241 295 237 250 Q241 205 250 90Z" fill="var(--needle)" filter="url(#grano)"/><circle cx="250" cy="250" r="8" fill="var(--paper)"/></g>`;
-  s+=`<text class="lbl" id="rlbl" x="250" y="478"></text>`;
-  P.forEach((p,i)=>{const [x,y]=pos(i,R);s+=`<g class="node" tabindex="0" role="link" data-n="${p.n}" aria-label="${p.n}. ${esc(p.t)}"><circle class="c" cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y}">${p.n}</text></g>`});
+  <g id="needle" filter="url(#tiembla)"><path d="M250 100 L265 262 L235 262Z" fill="var(--needle)"/><path d="M235 262 L265 262 L250 424Z" fill="var(--teal)"/><circle cx="250" cy="${C}" r="10" fill="var(--paper)"/><circle cx="250" cy="${C}" r="3.5" fill="var(--ink)"/></g>`;
+  s+=`<text class="lbl" id="rlbl" x="250" y="522"></text>`;
+  P.forEach((p,i)=>{const [x,y]=pos(i,R);s+=`<g class="node" tabindex="0" role="link" data-n="${p.n}" aria-label="${p.n}. ${esc(p.t)}"><circle class="c" cx="${x}" cy="${y}" r="17" filter="url(#papel)"/><text x="${x}" y="${y}">${p.n}</text></g>`});
   $('#rose').innerHTML=s;
   $('#rose').querySelectorAll('.node').forEach(g=>{
     const n=+g.dataset.n;
