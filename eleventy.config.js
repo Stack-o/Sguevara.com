@@ -20,6 +20,9 @@ export default function (eleventyConfig) {
   // El mapa conceptual anterior vive en /tanmayo/mapa/.
   eleventyConfig.addPassthroughCopy({ "src/_tanmayo-puerta/index.html": "tanmayo/index.html" });
   eleventyConfig.ignores.add("src/_tanmayo-puerta/**");
+  // Tanmayo: la pecera de pensadores (página autónoma) → /tanmayo/pecera/
+  eleventyConfig.addPassthroughCopy({ "src/_tanmayo-pecera": "tanmayo/pecera" });
+  eleventyConfig.ignores.add("src/_tanmayo-pecera/**");
 
   // Build-a-verse: Organizar(nos), edición interactiva, capítulo 1 (página autónoma) → /build-a-verse/organizarnos/capitulo-1/
   eleventyConfig.addPassthroughCopy({ "src/_build-a-verse-capitulo-1": "build-a-verse/organizarnos/capitulo-1" });

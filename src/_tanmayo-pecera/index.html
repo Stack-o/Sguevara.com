@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La pecera · Tanmayo — Sergio Guevara</title>
+<meta name="description" content="La pecera de pensadores de Tanmayo: al centro los fundamentos, alrededor los expansores y en la orilla las exploraciones. Toca un rostro para ver lo que nos da.">
+<link rel="canonical" href="https://sguevara.com/tanmayo/pecera/">
+<meta property="og:title" content="La pecera de pensadores · Tanmayo">
+<meta property="og:description" content="La pecera de pensadores de Tanmayo: al centro los fundamentos, alrededor los expansores y en la orilla las exploraciones. Toca un rostro para ver lo que nos da.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sguevara.com/tanmayo/pecera/">
+<meta property="og:image" content="https://sguevara.com/assets/img/compartir.png">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#EDE1C8;--crema:#F0E4CF;--tinta:#292720;--petro:#326568;--ocre:#D5A04D;--terra:#C65B39;--carbon:#211C19}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.55 "Newsreader",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:rgba(33,28,25,.94);color:var(--crema)}
+.barra a{text-decoration:none;font:500 15px "Instrument Sans",system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.barra b{font:400 22px "Gloock",serif}
+.in{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 56px}
+.sup{font:600 13px "Instrument Sans",sans-serif;opacity:.7;margin:0 0 8px}
+h1{font:400 clamp(36px,6vw,60px)/1.05 "Gloock",serif;margin:0}
+.lede{font-style:italic;font-size:19px;max-width:680px;margin:12px 0 0}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:18px;font:500 14px "Instrument Sans",sans-serif}
+.ctrl button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--tinta);background:transparent;color:var(--tinta);font:inherit;cursor:pointer}
+.ctrl button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.agua{position:relative;width:100%;max-width:1000px;aspect-ratio:1/1;margin:18px auto 0}
+.agua::before{content:"";position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(circle,rgba(213,160,77,.22) 0%,rgba(237,225,200,.5) 26%,rgba(50,101,104,.12) 40%,rgba(50,101,104,.08) 60%,rgba(237,225,200,0) 74%)}
+.et{position:absolute;left:50%;transform:translate(-50%,-50%);font:700 clamp(15px,2vw,22px) Caveat,cursive;color:#5f5a52;pointer-events:none}
+.rg{position:absolute;inset:0;pointer-events:none}
+.pos{position:absolute;transform:translate(-50%,-50%)}
+.mv .r2{animation:sp 420s linear infinite}.mv .r3{animation:sp 600s linear infinite reverse}
+.mv .r2 .ct{animation:sp 420s linear infinite reverse}.mv .r3 .ct{animation:sp 600s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.mv .fl{animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.mv .a1{animation-name:a1}.mv .a2{animation-name:a2}.mv .b1{animation-name:b1}.mv .b2{animation-name:b2}.mv .c1{animation-name:c1}.mv .c2{animation-name:c2}
+@keyframes a1{33%{transform:translate(4px,-5px)}66%{transform:translate(-3px,3px)}}@keyframes a2{33%{transform:translate(-5px,3px)}66%{transform:translate(3px,-4px)}}
+@keyframes b1{33%{transform:translate(8px,-7px)}66%{transform:translate(-6px,6px)}}@keyframes b2{33%{transform:translate(-7px,8px)}66%{transform:translate(7px,-5px)}}
+@keyframes c1{33%{transform:translate(11px,-10px)}66%{transform:translate(-9px,9px)}}@keyframes c2{33%{transform:translate(-10px,11px)}66%{transform:translate(9px,-8px)}}
+.agua:hover .rg,.agua:hover .ct,.agua:hover .fl,.quieta .rg,.quieta .ct,.quieta .fl{animation-play-state:paused}
+.nd{all:unset;pointer-events:auto;position:relative;display:block;width:100%;cursor:pointer;transition:transform .6s ease}
+.nd img{display:block;width:100%;height:auto;aspect-ratio:1;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(circle at 50% 46%,#000 55%,transparent 71%);mask-image:radial-gradient(circle at 50% 46%,#000 55%,transparent 71%)}
+.nd:hover,.nd:focus-visible,.nd.on{transform:scale(1.18);z-index:5}
+.nd:focus-visible{outline:2px dashed var(--tinta);outline-offset:4px;border-radius:50%}
+.nd.on img{filter:drop-shadow(0 0 0 var(--ocre))}
+.nm{display:block;text-align:center;font:700 clamp(12px,1.6vw,20px)/1 Caveat,cursive;margin-top:-4px;white-space:nowrap}
+.c1,.c2{opacity:.75}
+.ficha{max-width:620px;margin:8px auto 0;min-height:118px;text-align:center}
+.ficha small{font:600 13px "Instrument Sans",sans-serif;opacity:.7}
+.ficha b{display:block;font:400 30px/1.1 "Gloock",serif;margin-top:4px}
+.ficha p{margin:6px 0 0;font-style:italic;font-size:19px}
+.volver{display:flex;justify-content:center;margin-top:28px}
+.volver a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ocre);color:var(--tinta);font:600 16px "Instrument Sans",sans-serif;text-decoration:none}
+.nota{font:400 14px "Instrument Sans",sans-serif;opacity:.7;text-align:center;margin:18px auto 0;max-width:620px}
+@media (max-width:640px){.agua{width:108%;margin-left:-4%}.nd{transform:scale(1.4)}.nd:hover,.nd:focus-visible,.nd.on{transform:scale(1.7)}.et{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.mv *{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a href="/tanmayo/#tronco" aria-label="Volver a Tanmayo">← <b>Tanmayo</b></a>
+  <a href="/tanmayo/#atlas">Atlas</a>
+</header>
+<main class="in">
+  <p class="sup">El tronco · la pecera</p>
+  <h1>Con quienes pensamos</h1>
+  <p class="lede">Al centro flotan los fundamentos. Alrededor, sin bordes, los expansores. En la orilla, las exploraciones. Toca un rostro para ver lo que nos da.</p>
+  <div class="ctrl" role="group" aria-label="Movimiento">Movimiento <button type="button" id="suave" aria-pressed="true">Suave</button><button type="button" id="quieto" aria-pressed="false">Quieto</button></div>
+  <div class="agua mv" id="agua">
+    <span class="et" style="top:50%">fundamentos</span>
+    <span class="et" style="top:26.5%">expansores</span>
+    <span class="et" style="top:12.6%">exploraciones</span>
+    <div class="rg r3"><div class="pos" style="left:73.90%;top:13.38%;width:6.5%"><div class="ct"><div class="fl c2" style="animation-duration:22.7s;animation-delay:-0.5s"><button type="button" class="nd" data-n="Rivera Cusicanqui" data-k="Lo ch&#x27;ixi" data-c="Exploración" aria-label="Rivera Cusicanqui: Lo ch&#x27;ixi"><img src="/assets/img/pecera/rivera-cusicanqui.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Rivera Cusicanqui</span></button></div></div></div><div class="pos" style="left:92.53%;top:62.28%;width:6.5%"><div class="ct"><div class="fl c2" style="animation-duration:20.9s;animation-delay:-4.4s"><button type="button" class="nd" data-n="Kimmerer" data-k="Mundos no humanos" data-c="Exploración" aria-label="Kimmerer: Mundos no humanos"><img src="/assets/img/pecera/kimmerer.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Kimmerer</span></button></div></div></div><div class="pos" style="left:53.78%;top:93.23%;width:6.5%"><div class="ct"><div class="fl c1" style="animation-duration:19.9s;animation-delay:-17.4s"><button type="button" class="nd" data-n="Lear" data-k="Esperanza radical" data-c="Exploración" aria-label="Lear: Esperanza radical"><img src="/assets/img/pecera/lear.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Lear</span></button></div></div></div><div class="pos" style="left:9.56%;top:66.74%;width:6.5%"><div class="ct"><div class="fl c2" style="animation-duration:18.8s;animation-delay:-2.7s"><button type="button" class="nd" data-n="Le Guin" data-k="Futuros posibles" data-c="Exploración" aria-label="Le Guin: Futuros posibles"><img src="/assets/img/pecera/le-guin.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Le Guin</span></button></div></div></div><div class="pos" style="left:27.68%;top:12.70%;width:6.5%"><div class="ct"><div class="fl c2" style="animation-duration:20.2s;animation-delay:-7.2s"><button type="button" class="nd" data-n="Perec" data-k="Especies de espacios" data-c="Exploración" aria-label="Perec: Especies de espacios"><img src="/assets/img/pecera/perec.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Perec</span></button></div></div></div></div>
+    <div class="rg r2"><div class="pos" style="left:56.58%;top:19.93%;width:8%"><div class="ct"><div class="fl b2" style="animation-duration:21.0s;animation-delay:-10.6s"><button type="button" class="nd" data-n="Bateson" data-k="Ecología de la mente" data-c="Expansor" aria-label="Bateson: Ecología de la mente"><img src="/assets/img/pecera/bateson.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Bateson</span></button></div></div></div><div class="pos" style="left:76.12%;top:32.37%;width:8%"><div class="ct"><div class="fl b1" style="animation-duration:19.6s;animation-delay:-5.0s"><button type="button" class="nd" data-n="Buber" data-k="Yo-Tú" data-c="Expansor" aria-label="Buber: Yo-Tú"><img src="/assets/img/pecera/buber.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Buber</span></button></div></div></div><div class="pos" style="left:78.97%;top:57.33%;width:8%"><div class="ct"><div class="fl b2" style="animation-duration:21.7s;animation-delay:-10.5s"><button type="button" class="nd" data-n="Illich" data-k="Convivencialidad" data-c="Expansor" aria-label="Illich: Convivencialidad"><img src="/assets/img/pecera/illich.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Illich</span></button></div></div></div><div class="pos" style="left:65.17%;top:75.87%;width:8%"><div class="ct"><div class="fl b2" style="animation-duration:25.8s;animation-delay:-2.4s"><button type="button" class="nd" data-n="Rosa" data-k="Resonancia" data-c="Expansor" aria-label="Rosa: Resonancia"><img src="/assets/img/pecera/rosa.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Rosa</span></button></div></div></div><div class="pos" style="left:46.41%;top:79.91%;width:8%"><div class="ct"><div class="fl b1" style="animation-duration:25.3s;animation-delay:-8.4s"><button type="button" class="nd" data-n="Sloterdijk" data-k="Esferas" data-c="Expansor" aria-label="Sloterdijk: Esferas"><img src="/assets/img/pecera/sloterdijk.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Sloterdijk</span></button></div></div></div><div class="pos" style="left:23.41%;top:65.29%;width:8%"><div class="ct"><div class="fl b2" style="animation-duration:24.8s;animation-delay:-6.3s"><button type="button" class="nd" data-n="Damasio" data-k="Sentir lo que sucede" data-c="Expansor" aria-label="Damasio: Sentir lo que sucede"><img src="/assets/img/pecera/damasio.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Damasio</span></button></div></div></div><div class="pos" style="left:20.07%;top:43.22%;width:8%"><div class="ct"><div class="fl b2" style="animation-duration:20.6s;animation-delay:-16.8s"><button type="button" class="nd" data-n="Benjamin" data-k="Experiencia" data-c="Expansor" aria-label="Benjamin: Experiencia"><img src="/assets/img/pecera/benjamin.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Benjamin</span></button></div></div></div><div class="pos" style="left:32.77%;top:24.36%;width:8%"><div class="ct"><div class="fl b2" style="animation-duration:16.6s;animation-delay:-14.0s"><button type="button" class="nd" data-n="Weick" data-k="Dar sentido" data-c="Expansor" aria-label="Weick: Dar sentido"><img src="/assets/img/pecera/weick.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Weick</span></button></div></div></div></div>
+    <div class="rg r1"><div class="pos" style="left:55.81%;top:36.54%;width:10%"><div class="ct"><div class="fl a1" style="animation-duration:22.5s;animation-delay:-1.4s"><button type="button" class="nd" data-n="Heidegger" data-k="Ser-en-el-mundo" data-c="Fundamento" aria-label="Heidegger: Ser-en-el-mundo"><img src="/assets/img/pecera/heidegger.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Heidegger</span></button></div></div></div><div class="pos" style="left:63.97%;top:46.35%;width:10%"><div class="ct"><div class="fl a2" style="animation-duration:21.1s;animation-delay:-0.7s"><button type="button" class="nd" data-n="Ortega y Gasset" data-k="Yo y mi circunstancia" data-c="Fundamento" aria-label="Ortega y Gasset: Yo y mi circunstancia"><img src="/assets/img/pecera/ortega-y-gasset.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Ortega y Gasset</span></button></div></div></div><div class="pos" style="left:61.80%;top:59.06%;width:10%"><div class="ct"><div class="fl a1" style="animation-duration:21.5s;animation-delay:-1.2s"><button type="button" class="nd" data-n="Maturana" data-k="Conocer es vivir" data-c="Fundamento" aria-label="Maturana: Conocer es vivir"><img src="/assets/img/pecera/maturana.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Maturana</span></button></div></div></div><div class="pos" style="left:48.29%;top:65.72%;width:10%"><div class="ct"><div class="fl a2" style="animation-duration:21.8s;animation-delay:-1.2s"><button type="button" class="nd" data-n="Merleau-Ponty" data-k="El cuerpo que percibe" data-c="Fundamento" aria-label="Merleau-Ponty: El cuerpo que percibe"><img src="/assets/img/pecera/merleau-ponty.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Merleau-Ponty</span></button></div></div></div><div class="pos" style="left:39.46%;top:60.43%;width:10%"><div class="ct"><div class="fl a2" style="animation-duration:21.6s;animation-delay:-2.7s"><button type="button" class="nd" data-n="Bergson" data-k="Duración" data-c="Fundamento" aria-label="Bergson: Duración"><img src="/assets/img/pecera/bergson.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Bergson</span></button></div></div></div><div class="pos" style="left:35.56%;top:47.96%;width:10%"><div class="ct"><div class="fl a1" style="animation-duration:19.1s;animation-delay:-16.3s"><button type="button" class="nd" data-n="Jullien" data-k="Propensión" data-c="Fundamento" aria-label="Jullien: Propensión"><img src="/assets/img/pecera/jullien.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Jullien</span></button></div></div></div><div class="pos" style="left:41.90%;top:36.58%;width:10%"><div class="ct"><div class="fl a1" style="animation-duration:17.9s;animation-delay:-1.9s"><button type="button" class="nd" data-n="Alexander" data-k="Patrones vivos" data-c="Fundamento" aria-label="Alexander: Patrones vivos"><img src="/assets/img/pecera/alexander.svg" alt="" loading="lazy" width="200" height="200"><span class="nm">Alexander</span></button></div></div></div></div>
+  </div>
+  <div class="ficha" id="ficha" aria-live="polite"><p>Una muestra de veinte. La pecera crece con cada lectura.</p></div>
+  <div class="volver"><a href="/tanmayo/#tronco">← Volver a la puerta de Tanmayo</a></div>
+  <p class="nota">Los retratos son evocaciones a tinta, no parecidos.</p>
+</main>
+<script>
+const agua = document.getElementById('agua'), ficha = document.getElementById('ficha');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+agua.addEventListener('pointerdown', e => { if (e.target.closest('.nd')) agua.classList.add('quieta'); });
+agua.addEventListener('click', e => {
+  const b = e.target.closest('.nd'); if (!b) return;
+  agua.querySelectorAll('.nd.on').forEach(x => x !== b && x.classList.remove('on'));
+  const on = b.classList.toggle('on');
+  agua.classList.toggle('quieta', on);
+  ficha.innerHTML = on ? `<small>${esc(b.dataset.c)}</small><b>${esc(b.dataset.n)}</b><p>${esc(b.dataset.k)}</p>` : '<p>Una muestra de veinte. La pecera crece con cada lectura.</p>';
+});
+const mov = on => { agua.classList.toggle('mv', on); document.getElementById('suave').setAttribute('aria-pressed', on); document.getElementById('quieto').setAttribute('aria-pressed', !on); };
+document.getElementById('suave').onclick = () => mov(true);
+document.getElementById('quieto').onclick = () => mov(false);
+</script>
+</body>
+</html>
