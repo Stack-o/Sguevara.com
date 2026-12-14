@@ -15,6 +15,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/_lecturas-zhuangzi": "lecturas/zhuangzi" });
   eleventyConfig.ignores.add("src/_lecturas-zhuangzi/**");
 
+  // Tanmayo: la puerta «Atlas de lo viviente» (página autónoma) → /tanmayo/
+  // Se genera desde project-files projects/tanmayo/outputs/taller-puerta/fuente (build.py <repo>).
+  // El mapa conceptual anterior vive en /tanmayo/mapa/.
+  eleventyConfig.addPassthroughCopy({ "src/_tanmayo-puerta/index.html": "tanmayo/index.html" });
+  eleventyConfig.ignores.add("src/_tanmayo-puerta/**");
+
   // Build-a-verse: Organizar(nos), edición interactiva, capítulo 1 (página autónoma) → /build-a-verse/organizarnos/capitulo-1/
   eleventyConfig.addPassthroughCopy({ "src/_build-a-verse-capitulo-1": "build-a-verse/organizarnos/capitulo-1" });
   eleventyConfig.ignores.add("src/_build-a-verse-capitulo-1/**");

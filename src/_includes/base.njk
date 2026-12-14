@@ -31,13 +31,12 @@
       {% set claseMarca = "marca-nav" %}{% include "marca.njk" %}
       <span>Sergio Guevara Guitián</span>
     </a>
-    {% set enInicio = page.url == "/tanmayo/" %}
     {% set enArq = page.url == "/tanmayo/tres-preguntas/" %}
     {% set enObs = page.url.startsWith("/tanmayo/observatorio") %}
     {% set enLibros = page.url.startsWith("/anotaciones") or page.url.startsWith("/compas-animico") %}
     <nav class="menu" aria-label="Principal">
-      <a href="{{ '' if enInicio else '/tanmayo/' }}#arquitectura" data-seccion="arquitectura"{% if enArq %} aria-current="true"{% endif %}>Atlas</a>
-      <a href="{{ '' if enInicio else '/tanmayo/' }}#libros" data-seccion="libros"{% if enLibros %} aria-current="true"{% endif %}>Libros</a>
+      <a href="/tanmayo/#atlas"{% if enArq %} aria-current="true"{% endif %}>Atlas</a>
+      <a href="/tanmayo/#lecturas"{% if enLibros %} aria-current="true"{% endif %}>Libros</a>
       <a href="/tanmayo/observatorio/"{% if enObs %} aria-current="page"{% endif %}>Observatorio</a>
     </nav>
   </header>
