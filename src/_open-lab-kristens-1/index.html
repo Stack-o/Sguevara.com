@@ -75,6 +75,19 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 .s3{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(23,20,42,.1);border-radius:13px;padding:4px}.s3 button,.seg button{line-height:1.1;padding:3px 5px}.s3 button{min-height:48px;border-radius:10px;font-weight:700;font-size:15px}.s3 [aria-pressed=true]{background:var(--T);color:#fff}.osc .seg,.vio .seg,.vio .s3{background:rgba(255,255,255,.18)}.osc .seg [aria-pressed=true],.vio .seg [aria-pressed=true],.vio .s3 [aria-pressed=true]{background:#fff;color:var(--T)}
 .pasos{padding:0;display:grid;gap:0}.pasos li{display:grid;grid-template-columns:1fr 78px 78px;gap:6px;align-items:center;list-style:none;padding:7px 0;border-bottom:1.5px solid rgba(23,20,42,.16);font-weight:700;font-size:15px;line-height:1.15}.pasos small{display:block;font-weight:500;font-size:13px;color:var(--G);margin-top:2px}.pasos button{min-height:44px;border:2.5px solid var(--T);border-radius:10px;font-weight:700;font-size:13px;background:#fff}.pasos .e[aria-pressed=true]{background:var(--Y)}.pasos .c[aria-pressed=true]{background:var(--M);color:#fff}
 .pil{display:grid;gap:8px}.pil div{background:#fff;border:2.5px solid var(--T);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.3}.pil small{display:block;font-weight:700;font-size:13px;color:var(--V)}
+/* el caso de un vistazo: una ruta, sin deslizar */
+.ruta{list-style:none;padding:12px 14px;background:#fff;color:var(--T);border-radius:16px;display:grid}.ruta li{display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:center;padding:8px 0;position:relative;font-size:15px;line-height:1.25}.ruta li+li:before{content:"";position:absolute;left:23px;top:-9px;height:18px;border-left:4px solid var(--T)}.ruta b{display:block;font-size:17px;line-height:1.15;letter-spacing:-.02em}.ruta svg{width:50px;height:50px;display:block;position:relative}.ruta .es svg>circle{stroke-dasharray:5 4}
+.ruta.nu li{grid-template-columns:78px 1fr}.ruta.nu li+li:before{display:none}.ruta.nu li+li{border-top:1.5px solid rgba(23,20,42,.16)}.ruta.nu em{font-style:normal;font-weight:900;font-size:25px;letter-spacing:-.04em;color:var(--V);white-space:nowrap}
+.fte summary{font-size:14px;font-weight:700;min-height:32px;display:flex;align-items:center;text-decoration:underline;cursor:pointer;list-style:none}.fte summary::-webkit-details-marker{display:none}
+/* barras de una línea */
+.oj.fi{gap:7px}.fi .br{grid-template-columns:86px 1fr auto;gap:9px;align-items:center;font-size:15px;line-height:1.1}.fi .br>div:first-child{display:contents}.fi .br span+span{order:3;min-width:58px;text-align:right}.fi .bb{height:26px;order:2}
+.mando{background:#fff;color:var(--T);border-radius:14px;padding:12px 14px 4px;display:grid}.mando .nota{color:var(--G)!important;margin-top:3px}
+/* cambia de silla: una persona a la vez */
+.sil{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sil button{aspect-ratio:1;max-height:64px;border-radius:14px;border:3px solid transparent;display:grid;place-items:center;position:relative}.sil svg{width:72%;display:block}.sil [aria-selected=true]{border-color:var(--T);box-shadow:0 4px 0 var(--T)}.sil .ya:after{content:"";position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--M);border:2.5px solid #fff}
+.act.una{display:block;margin:0;padding:0;overflow:visible}.act.una>div{width:100%;padding:14px;border-radius:14px;gap:9px}.act.una .nt textarea{min-height:42px;margin-top:4px}
+/* teléfonos con poca altura útil */
+@media(max-height:640px){.sc{padding-top:calc(16px + var(--st));padding-bottom:calc(76px + var(--sb));gap:10px}.sc h2{font-size:23px}.st{min-height:0}.nt{padding:11px 13px;font-size:16px}.nt textarea{min-height:44px;margin-top:4px;font-size:16px}.big{font-size:25px}.tri .zn{min-height:56px}.cd{min-height:0;font-size:16px}.hs>*{padding:16px}.vd{font-size:19px;padding:14px}.ab{min-height:110px}.co input{height:44px}.co{padding-bottom:7px}.esp.tr div,.esp.tr div:first-child{min-height:72px;padding:12px}.ruta li{padding:6px 0}.caja{padding:11px;gap:7px}}
+@media(max-width:350px){.tri .zn{font-size:13.5px;padding:6px 2px;letter-spacing:-.02em}}
 </style></head><body>
 <style>.ped{display:grid;gap:8px}.ped button{display:grid;grid-template-columns:34px 1fr;gap:2px 10px;align-items:center;text-align:left;min-height:62px;border:2.5px solid var(--T);border-radius:12px;padding:8px 12px;background:#fff;font-weight:700;font-size:16px;line-height:1.15}.ped button i{grid-row:1/3;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--T);display:grid;place-items:center;font-style:normal}.ped small{font-weight:500;font-size:14px;color:var(--G)}.ped button:disabled{border-style:dashed;background:none;cursor:default}.mk{display:flex;justify-content:space-between;align-items:center;gap:10px}#gk svg,#nch svg{width:100%;display:block}.hr{display:grid;gap:3px;font-size:13px;font-weight:700}</style>
 <div id="app"><main id="feed" tabindex="-1">
@@ -89,12 +102,14 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 <label class="nt">Porque…<textarea data-k="iniPor" placeholder="Tu primera impresión"></textarea></label></section>
 
 <section class="sc vio" data-n="La cocina"><span class="t">El caso</span><h2>Galletas por pedido, recién hechas, de noche</h2>
-<div class="st"><div class="hs" tabindex="0" aria-label="El caso en cuatro tarjetas. Desliza de lado">
-<div class="cd"><b>La noche</b>Dos compañeros abren de 18:00 a 22:00. La cocina empieza vacía. A las 22:00 todo tiene que estar entregado y cobrado.</div>
-<div class="cd"><b>Kristen</b>Mezcla en 6 minutos. Llena la charola en 2.</div>
-<div class="cd"><b>Su compañero</b>Carga el horno en 1 minuto. Después empaca en 2 y cobra en 1.</div>
-<div class="cd"><b>El horno</b>Recibe una charola a la vez. Hornea en 9 minutos, más el de la carga. Las galletas se enfrían 5 minutos afuera.</div></div></div>
-<p class="nota">Resumen del caso «Kristen's Cookie Company», Jacobs y Chase. Aquí cada pedido es de una docena y lleva su propia mezcla.</p></section>
+<p class="nota">De 18:00 a 22:00. Empiezan con la cocina vacía y cierran con todo entregado y cobrado.</p>
+<ol class="ruta">
+<li><span data-ic="tazon" data-co="#F7DF4F"></span><span><b>Kristen</b>Mezcla en 6 minutos y llena la charola en 2.</span></li>
+<li><span data-ic="horno" data-co="#9FE3EF"></span><span><b>El horno</b>Una charola a la vez: 1 minuto de carga y 9 de horno.</span></li>
+<li class=es><span data-ic="frio" data-co="#fff"></span><span><b>Afuera</b>Las galletas se enfrían 5 minutos.</span></li>
+<li><span data-ic="caja" data-co="#CDB9F5"></span><span><b>Su compañero</b>Carga el horno en 1. Al final empaca en 2 y cobra en 1.</span></li>
+</ol>
+<details class="fte"><summary>De dónde sale el caso</summary><p class="nota">«Kristen's Cookie Company», Jacobs y Chase. Aquí cada pedido es de una docena y lleva su propia mezcla.</p></details></section>
 
 <section class="sc" data-n="La primera docena"><span class="t">Apuesta</span><h2>Llega el primer cliente. ¿En qué minuto recibe sus galletas?</h2>
 <p class="big" id="a1V"></p><input type="range" id="a1" min="5" max="60" step="1" aria-label="Minuto en que recibe el primer cliente"><button class="btn" id="a1B">Comprobar</button>
@@ -114,7 +129,7 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 <label class="co"><span><b>Kristen</b>Mezcla 6, llena 2</span><input inputmode="decimal" autocomplete="off" data-c="k" placeholder="0"></label>
 <label class="co"><span><b>Su compañero</b>Carga 1, empaca 2, cobra 1</span><input inputmode="decimal" autocomplete="off" data-c="c" placeholder="0"></label>
 <label class="co"><span><b>El horno</b>Carga 1, hornea 9</span><input inputmode="decimal" autocomplete="off" data-c="h" placeholder="0"></label>
-<div id="cuB" class="oj"></div><p class="say">¿Quién decide cada cuánto sale un pedido?</p><div class="tri" data-e="lim"></div>
+<div id="cuB" class="oj fi"></div><p class="say">¿Quién decide cada cuánto sale un pedido?</p><div class="tri" data-e="lim"></div>
 <label class="nt">Lo veo en que…<textarea data-k="limP"></textarea></label></section>
 
 <section class="sc vio" data-n="El primero y los demás"><span class="t">Un andamio</span><h2>«Un café tarda 5 minutos, así que en una hora entregamos 12». ¿Por qué salen más?</h2>
@@ -130,14 +145,14 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 <label class="nt" style="background:#fff">El número que lo sostiene…<textarea data-k="dat"></textarea></label><label class="nt" style="background:#fff">Esa persona haría…<textarea data-k="har"></textarea></label><label class="nt" style="background:#fff">Convendría contratar si…<textarea data-k="con"></textarea></label></section>
 
 <section class="sc osc" data-n="Hasta dónde se sostiene"><span class="t">Pon a prueba tu decisión</span><h2>¿Y si la receta fuera más difícil de mezclar?</h2>
-<p class="big" id="mzV"></p><input type="range" id="mz" min="2" max="16" step="1" aria-label="Minutos para mezclar"><p class="nota">Hoy: 6 minutos.</p><div id="mzB" class="oj"></div><p class="say" style="margin-top:4px">Pedidos en la noche</p><div id="mzC" class="oj"></div>
+<div class="mando"><p class="big" id="mzV"></p><input type="range" id="mz" min="2" max="16" step="1" aria-label="Minutos para mezclar"><p class="nota">Hoy: 6 minutos.</p></div><div id="mzB" class="oj fi"></div><p class="say">Pedidos en la noche</p><div class="kp" id="mzC" aria-live="polite"></div>
 <p class="nota">La tercera persona también mezcla y llena, con su propio tazón. Si cobrara $10 por hora, la noche costaría $40. Cifra ilustrativa.</p>
 <label class="nt">Cambiaría de decisión si…<textarea data-k="cam"></textarea></label></section>
 
 <section class="sc lil" data-n="Un dato nuevo" data-g="Plenaria"><span class="t">En la plenaria</span><h2>Ya decidiste. Ahora llega un dato nuevo.</h2>
 <button class="ab" id="rev">Abrir el dato</button>
 <div id="dato" hidden><p class="vd">Esta noche el compañero no viene. Kristen hace todo.</p><p class="say">¿Quién limita ahora?</p><div class="tri dos" data-e="sol"></div>
-<div id="solR" hidden style="display:grid;gap:14px"><div id="solB" class="oj"></div><div class="kp"><p><b>18</b>pedidos en la noche, si Kristen organiza bien sus vueltas</p><p><b>36 min</b>espera cada cliente por su docena</p></div></div>
+<div id="solR" hidden style="display:grid;gap:14px"><div id="solB" class="oj fi"></div><div class="kp"><p><b>18</b>pedidos en la noche, si Kristen organiza bien sus vueltas</p><p><b>36 min</b>espera cada cliente por su docena</p></div></div>
 <label class="nt" style="background:#fff">Una persona más y una persona menos no valen lo mismo porque…<textarea data-k="mas"></textarea></label></div></section>
 
 <section class="sc cia" data-n="Quien espera"><span class="t">Cambia de silla</span><h2>Eres el segundo cliente. Ves a dos personas libres y no hay galletas.</h2>
@@ -229,6 +244,13 @@ $$('[data-t2]').forEach(e=>{const h=+e.dataset.t2,pt=(L,c)=>L.map(([x,y])=>`<cir
 e.innerHTML=`<svg class="mt" viewBox="0 0 340 96" role="img" aria-label="Un tubo ancho, un paso angosto y una salida"><path d="M4 8H112V34H168V16H286V2L336 48L286 94V80H168V62H112V88H4z" fill="#fff" stroke="#17142A" stroke-width="3"/><path d="M112 34H168V62H112z" fill="#6A35C2"/>${pt([[22,26],[40,60],[52,32],[66,74],[74,48],[92,26],[96,68],[26,74]],'#F7DF4F')}${pt([[126,48],[152,48]],'#F7DF4F')}${pt([[190,48],[216,48],[242,48],[268,48],[294,48]],'#19B8D2')}</svg><div class="ap dos3" style="border-top:2.5px solid #17142A">${[['El flujo','Ver',[6]],['La promesa','Calcular',[7,8]],['Lo que llega bien','Cuidar',[9,10]]].map(([a,b,n])=>`<div><b>${a}</b><small>${b}</small><p>${n.map(i=>`<button data-i="${i}" class="${i===h?'hoy':i<h?'ya':''}" aria-label="${i}. ${T2[i][0]}">${i}</button>`).join('')}</p></div>`).join('')}</div><p class="say" aria-live="polite"></p>`;
 const q=i=>{$('.say',e).textContent=`${i} · ${T2[i][0]}: ${T2[i][1]}`;$$('button',e).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};$$('button',e).forEach(b=>b.onclick=()=>q(+b.dataset.i));q(h)});
 const limpia=()=>{d={};RG.forEach(f=>f())};
+/* dibujos pequeños: ruta del caso y sillas */
+const IC={cubo:'<path d="M10 15H30L27 32H13z" fill="#6A35C2"/><path d="M12 15q8-9 16 0" fill="#F7DF4F"/>',llave:'<rect x="11" y="18" width="18" height="13" rx="2" fill="#F7DF4F"/><path d="M15 18v-4a5 5 0 0 1 10 0v4" fill="none"/>',peso:'<path d="M9 31H31M20 31V13M11 13H29" fill="none"/><path d="M7 21l4-8 4 8zM25 21l4-8 4 8z" fill="#19B8D2"/>',firma:'<rect x="11" y="8" width="18" height="24" rx="2" fill="#fff"/><path d="M15 21l4 4 7-9" fill="none" stroke="#E2197C"/>',corbata:'<path d="M17 9h6l-1 5 4 12-6 7-6-7 4-12z" fill="#E2197C"/>',escudo:'<path d="M20 7l11 4v8q0 9-11 14Q9 28 9 19v-8z" fill="#fff"/>',lupa:'<circle cx="18" cy="17" r="8" fill="#fff"/><path d="M24 23l8 8" fill="none"/>',tazon:'<path d="M8 18H32q0 13-12 13T8 18z" fill="#6A35C2"/><path d="M22 18l6-10" fill="none"/>',caja:'<path d="M9 15H31V31H9zM9 15l3-6h16l3 6M20 9v6" fill="#fff"/>',galleta:'<circle cx="20" cy="20" r="11" fill="#F7DF4F"/><path d="M16 17v.1M24 16v.1M22 24v.1M15 24v.1" fill="none" stroke-width="4"/>',horno:'<rect x="9" y="8" width="22" height="24" rx="2" fill="#6A35C2"/><rect x="13" y="17" width="14" height="10" fill="#F7DF4F"/><path d="M14 12.5H26" fill="none" stroke="#fff"/>',frio:'<circle cx="20" cy="20" r="11" fill="#fff"/><path d="M20 13v7l5 3" fill="none"/>',duda:'<path d="M14 15a6 6 0 1 1 8 6q-2 1-2 4M20 30v.1" fill="none" stroke-width="4"/>'};
+const ic=(n,m)=>`<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#17142A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${m?`<circle cx="20" cy="20" r="18.5" fill="${m}"/><g transform="translate(5.2 5.2) scale(.74)">${IC[n]}</g>`:IC[n]}</svg>`;
+$$('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',ic(e.dataset.ic,e.dataset.co||'#EDE6FB')));
+const sillas=()=>$$('.act').forEach(a=>{const H=[...a.children],n=document.createElement('div');a.classList.remove('hs');a.classList.add('una');a.removeAttribute('tabindex');n.className='sil';n.setAttribute('role','tablist');n.innerHTML=H.map(h=>`<button role="tab" style="background:${h.style.background}" aria-label="${$('h3',h).firstChild.textContent}">${ic(h.dataset.si)}</button>`).join('');a.before(n);const B=$$('button',n),q=i=>{H.forEach((h,j)=>h.hidden=i!==j);B.forEach((b,j)=>b.setAttribute('aria-selected',i===j))},y=()=>B.forEach((b,j)=>b.classList.toggle('ya',$$('textarea',H[j]).some(t=>t.value.trim())));B.forEach((b,i)=>b.onclick=()=>q(i));a.addEventListener('input',y);$('#bor').addEventListener('click',()=>setTimeout(y,0));dlg.addEventListener('close',y);q(0);y()});sillas();
+/* la barra más larga manda; las demás quedan en gris */
+const manda=(q,F)=>{const m=Math.max(...F.map(f=>f[1]));barras(q,F.map(([n,v,t])=>[n,v,t,v===m?'var(--M)':'#8F88A6']),F.mx)};
 
 E.ini=['Sí','No','Depende'];E.fin=['Sí','No','Solo si…'];E.lim=['Kristen','Su compañero','El horno'];E.sol=['Kristen','El horno'];elige();
 
@@ -270,8 +292,8 @@ const pinta=()=>{
  barras('#cuB',[['Kristen','k','var(--Y)'],['Su compañero','c','var(--C)'],['El horno','h','var(--M)']].map(([n,k,x])=>[n,C(k)||0,C(k)==null?'—':`${f0(C(k))} min`,x]));
  {const t=cf(),n=Math.floor((t-5)/3)+1;$('#cfV').textContent=`Minuto ${t}`;$('#cfC').innerHTML='<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 7h15v11q0 5-5 5H9q-5 0-5-5z" fill="#F7DF4F" stroke="#17142A" stroke-width="2.5"/><path d="M19 10h3q3 0 3 3.5t-3 3.5h-3" fill="none" stroke="#17142A" stroke-width="2.5"/></svg>'.repeat(n);$('#cfT').textContent=`${n} ${n===1?'café entregado':'cafés entregados'}.`}
  {const i=sN();if(i<0){$('#nch').innerHTML='';$('#nT').textContent='Toca un resultado y mira cómo imagina la noche.'}else{const [f,n,x]=NO[i];$('#nch').innerHTML=`<svg viewBox="0 0 346 176" font-family="Arial" font-weight="700" font-size="14" role="img" aria-label="${n} entregas en cuatro horas">${[0,1,2,3].map(r=>`<text x="0" y="${r*44+26}">${18+r}:00</text><rect x="50" y="${r*44+4}" width="294" height="34" fill="#ECEAF1"/>`).join('')}${[...Array(n)].map((_,j)=>{const m=f(j)-.01,r=Math.floor(m/60),x=50+(m%60)/60*294;return `<circle cx="${Math.min(334,Math.max(60,x-8))}" cy="${r*44+21}" r="9" fill="#F7DF4F" stroke="#17142A" stroke-width="2"/>`}).join('')}</svg>`;$('#nT').textContent=`${x}.`}}
- {const x=mz(),k=x+2;$('#mzV').textContent=`Mezclar toma ${x} min`;barras('#mzB',[['Kristen, por pedido',k,`${k} min`,'var(--Y)'],['El horno, por pedido',10,'10 min','var(--M)']],18);const a=noche(k,x),b=noche(k/2,x);barras('#mzC',[['Dos personas',a,a,'var(--C)'],['Con una tercera',b,b,'var(--V)']],24)}
- {const s=d.sol!=null;$('#solR').hidden=!s;if(s)barras('#solB',[['Kristen, por pedido',12,'8 + 4 = 12 min','var(--Y)'],['El horno, por pedido',10,'10 min','var(--M)']])}
+ {const x=mz(),k=x+2;$('#mzV').textContent=`Mezclar toma ${x} min`;{const F=[['Kristen',k,`${k} min`],['El horno',10,'10 min']];F.mx=18;manda('#mzB',F)}const a=noche(k,x),b=noche(k/2,x);$('#mzC').innerHTML=`<p><b>${a}</b>con dos personas</p><p><b>${b}</b>con una tercera</p>`}
+ {const s=d.sol!=null;$('#solR').hidden=!s;if(s)manda('#solB',[['Kristen',12,'8 + 4 = 12'],['El horno',10,'10 min']])}
  $('#v0').textContent=P('ini');$('#v1').textContent=P('fin');$('#v2').textContent=P('lim');$('#vp').textContent=d.iniPor?`Escribiste: «${d.iniPor}»`:'';
  $('#res').textContent=`KRISTEN'S I · MI POSICIÓN
 
