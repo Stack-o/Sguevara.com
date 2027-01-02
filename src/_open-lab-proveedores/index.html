@@ -47,7 +47,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .big{font-weight:900;font-size:30px;letter-spacing:-.03em;line-height:1}
 .esp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.esp div{border-radius:14px;padding:16px;min-height:120px;background:rgba(255,255,255,.16);display:flex;flex-direction:column;justify-content:space-between;font-size:14px;font-weight:700}.esp b{font-size:23px;line-height:1.08;letter-spacing:-.03em}.esp div+div{background:var(--Y);color:var(--T)}
 #res{background:#fff;border:2.5px solid var(--T);padding:16px;white-space:pre-wrap;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
-#bar{position:absolute;left:0;right:0;bottom:0;padding:6px 12px calc(6px + var(--sb));background:#fff;color:var(--T);border-top:1px solid #D5CFE0;display:flex;align-items:center;gap:12px}#bar button{min-width:48px;min-height:44px;font-weight:700;font-size:15px}#pg{flex:1;height:5px;border-radius:5px;background:#E3DEEC}#pg i{display:block;height:100%;border-radius:5px;background:var(--M);transition:width .25s}#bar svg{width:22px;height:22px;display:block;margin:auto}
+#bar{position:absolute;left:0;right:0;bottom:0;padding:6px 12px calc(6px + var(--sb));background:#fff;color:var(--T);border-top:1px solid #D5CFE0;display:flex;align-items:center;gap:12px}#bar button{min-width:48px;min-height:44px;font-weight:700;font-size:15px}#pg{position:absolute;left:0;right:0;top:-1px;height:5px;background:#E3DEEC}#pg i{display:block;height:100%;background:var(--M);transition:width .25s}#bar svg{width:22px;height:22px;display:block;margin:auto}
 dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto auto 0;border-radius:20px 20px 0 0;background:#fff;color:var(--T)}dialog::backdrop{background:rgba(23,20,42,.6)}
 .dl{padding:20px 22px calc(24px + var(--sb));display:flex;flex-direction:column;gap:13px}.dl .hs>*{background:var(--L);width:88%}.dl .x{align-self:flex-end;min-height:44px;font-weight:700;padding:0 6px}
 .pz{display:flex;flex-direction:column;gap:9px;font-size:16px}.pz b{font-size:19px;line-height:1.15}.pz .r{font-weight:900;font-size:26px}.pz small{font-size:13px;font-weight:700;color:var(--V)}
@@ -56,6 +56,9 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 #bar a,.lk{font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center;min-height:44px;white-space:nowrap}#bar a:before{content:"‹";font-size:26px;line-height:1;margin-right:5px;transform:translateY(-2px)}a.btn{display:grid;place-items:center;text-decoration:none}
 @media(max-width:350px){#bar{gap:6px;padding-left:8px;padding-right:8px}#bar button{min-width:44px}}
 [hidden]{display:none!important}
+#bar{padding-top:11px}#bar #ib{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:30px;background:var(--L);padding:0 12px;white-space:nowrap}#bar #ib svg{width:18px;height:18px;margin:0;flex:none}#ib small{font-size:13px;font-weight:500;color:var(--G)}
+#idx button{display:flex;align-items:center;gap:10px}#idx i{font-style:normal;font-size:13px;color:var(--G);width:20px;flex:none}#idx [aria-current]{background:var(--L)}
+.qres{align-self:flex-start;font-size:15px;font-weight:700;padding:5px 12px;border-radius:30px;margin-bottom:4px}.qres.sl{background:var(--C)}.qres.tp{background:var(--Y)}.cd:has(.qres){justify-content:flex-start}
 </style></head><body>
 <style>.of{display:grid;gap:9px}.of div{display:flex;justify-content:space-between;align-items:baseline;background:#fff;color:var(--T);border-radius:12px;padding:13px 16px;font-weight:700}.of b{font-size:25px;letter-spacing:-.03em}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri .zn{min-height:78px;font-size:16px;padding:8px 4px}.zn small{display:block;font-size:14px;margin-top:5px}
@@ -74,11 +77,11 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 <label class="nt">Lo elegí porque…<textarea data-k="iniPor" placeholder="Tu primera impresión"></textarea></label></section>
 
 <section class="sc vio" data-n="Dos restaurantes"><span class="t">El caso</span><h2>Dos restaurantes, dos promesas</h2>
-<div class="st"><div class="hs" tabindex="0" aria-label="El caso en cuatro tarjetas. Desliza de lado">
-<div class="cd"><b>Santa Lucía · pollo para llevar</b>Sus clientes esperan su pedido 25 minutos como máximo. Compra 100 pollos al día, de 2 kg cada uno.</div>
-<div class="cd"><b>Su mañana</b>Necesita los pollos a las 9:00. Si llegan tarde pierde 60 ventas, y cada una le deja Bs 40. A veces un pedido de empresa, confirmado 24 horas antes, sube el día a 110 pollos.</div>
-<div class="cd"><b>Tío Pepe · almuerzo de domingo</b>Abre solo los domingos y las familias van a pasar un buen rato. Su pedido habitual es de 80 pollos de 2 kg.</div>
-<div class="cd"><b>Sus domingos fuertes</b>Con reservas y eventos puede vender hasta 160. Lo sabe el viernes al mediodía y recibe el sábado al mediodía. Cada pollo vendido le deja Bs 80 antes de pagar el pollo.</div></div></div>
+<div class="st"><div class="hs" tabindex="0" aria-label="El caso en cuatro tarjetas: dos de Santa Lucía y dos de Tío Pepe. Desliza de lado">
+<div class="cd"><span class="qres sl">Santa Lucía</span><b>Pollo para llevar</b>Sus clientes esperan su pedido 25 minutos como máximo. Compra 100 pollos al día, de 2 kg cada uno.</div>
+<div class="cd"><span class="qres sl">Santa Lucía</span><b>Su mañana</b>Necesita los pollos a las 9:00. Si llegan tarde pierde 60 ventas, y cada una le deja Bs 40. A veces un pedido de empresa, confirmado 24 horas antes, sube el día a 110 pollos.</div>
+<div class="cd"><span class="qres tp">Tío Pepe</span><b>Almuerzo de domingo</b>Abre solo los domingos y las familias van a pasar un buen rato. Su pedido habitual es de 80 pollos de 2 kg.</div>
+<div class="cd"><span class="qres tp">Tío Pepe</span><b>Sus domingos fuertes</b>Con reservas y eventos puede vender hasta 160. Lo sabe el viernes al mediodía y recibe el sábado al mediodía. Cada pollo vendido le deja Bs 80 antes de pagar el pollo.</div></div></div>
 <p class="nota">Datos ilustrativos.</p><p><a href="https://miro.com/app/board/uXjVEAQBYEI=/?moveToWidget=3458764694179263643" target="_blank" rel="noopener">Abrir la lectura en Miro</a></p></section>
 
 <section class="sc" data-n="La promesa de Santa Lucía"><span class="t">La promesa · Santa Lucía</span><h2>¿Qué compra quien pasa a buscar su almuerzo?</h2>
@@ -131,7 +134,7 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 <div id="res"></div><button class="btn" id="cop">Copiar mi resumen</button><p class="nota" id="cm" aria-live="polite">Copia el resumen antes de cambiar de teléfono o borrar el navegador.</p>
 <a class="btn" style="background:var(--V)" href="/open-lab/gpo-2/timbuk2/">Seguir con Timbuk2</a><a class="btn" href="/open-lab/gpo-2/">Volver a los casos</a><button class="sub" id="bor">Borrar lo que escribí</button></section>
 </main>
-<nav id="bar" aria-label="Recorrido"><a href="/open-lab/gpo-2/" aria-label="Volver a los casos de GPO II">GPO II</a><button id="ib">Índice</button><div id="pg"><i></i></div><button id="up" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button id="dn" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></nav>
+<nav id="bar" aria-label="Recorrido"><a href="/open-lab/gpo-2/" aria-label="Volver a todos los casos">Casos</a><button id="ib" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>Menú</span><small id="nPant"></small></button><div id="pg"><i></i></div><button id="up" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button id="dn" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></nav>
 <dialog id="dlg"><div class="dl" id="dc"></div></dialog></div>
 <script>
 {
@@ -151,9 +154,9 @@ dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 /* recorrido */
 const fe=$('#feed'),S=$$('.sc');let ac=0;
 const ve=i=>{const s=S[Math.max(0,Math.min(S.length-1,i))];fe.scrollTo({top:s.offsetTop,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-const mira=()=>{const y=fe.scrollTop+fe.clientHeight*.4;ac=S.reduce((a,s,i)=>s.offsetTop<=y?i:a,0);$('#pg i').style.width=ac/(S.length-1)*100+'%'};fe.onscroll=mira;
+const mira=()=>{const y=fe.scrollTop+fe.clientHeight*.4;ac=S.reduce((a,s,i)=>s.offsetTop<=y?i:a,0);$('#pg i').style.width=ac/(S.length-1)*100+'%';$('#nPant').textContent=`${ac+1} de ${S.length}`};fe.onscroll=mira;
 $('#up').onclick=()=>ve(ac-1);$('#dn').onclick=()=>ve(ac+1);
-$('#ib').onclick=()=>{abre(`<h2>Recorrido</h2><div id="idx">${S.map((s,i)=>`<button data-i="${i}" ${i===ac?'aria-current="true"':''}>${s.dataset.n}</button>`).join('')}</div>`);$$('#idx button').forEach(b=>b.onclick=()=>{dlg.close();ve(+b.dataset.i)})};
+$('#ib').onclick=()=>{abre(`<h2>¿A dónde quieres ir?</h2><button class="btn" id="irIni">↑ Ir al principio</button><div id="idx">${S.map((s,i)=>`<button data-i="${i}" ${i===ac?'aria-current="true"':''}><i>${i+1}</i>${s.dataset.n}</button>`).join('')}</div>`);$('#irIni').onclick=()=>{dlg.close();ve(0)};$$('#idx button').forEach(b=>b.onclick=()=>{dlg.close();ve(+b.dataset.i)})};
 $('#cop').onclick=async()=>{const t=$('#res').textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const r=document.createRange();r.selectNodeContents($('#res'));const g=getSelection();g.removeAllRanges();g.addRange(r);try{ok=document.execCommand('copy')}catch(e){}}$('#cm').textContent=ok?'Copiado. Pégalo en el chat de tu grupo.':'No se pudo copiar. El texto quedó seleccionado: cópialo a mano.'};
 $('#bor').onclick=()=>{abre('<h2>¿Borrar lo que escribiste?</h2><p>Se borra lo de este caso y las frases de tu emprendimiento en este teléfono. No se puede recuperar.</p><button class="btn" id="si">Sí, borrar</button>');$('#si').onclick=()=>{try{localStorage.removeItem(K);localStorage.removeItem(KP)}catch(e){}p={};$$('textarea,[data-c]').forEach(a=>{a.value='';if(a.tagName==='TEXTAREA')a.style.height=''});alBorrar();dlg.close();$('#cm').textContent='Listo, se borró.'}};
 
