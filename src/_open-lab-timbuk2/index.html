@@ -64,6 +64,7 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 .mi{display:grid;gap:8px}.mi p{background:#fff;color:var(--T);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.3}.mi p+p{background:var(--Y);font-weight:700}.mi small{display:block;font-size:13px;font-weight:700;color:var(--G)}.mi p+p small{color:var(--T)}
 #dato{display:grid;gap:14px}.ab{min-height:150px;border:3px dashed currentColor;border-radius:16px;font-weight:900;font-size:22px;padding:16px;width:100%}.vd{background:#fff;color:var(--T);border-radius:20px 20px 20px 4px;padding:18px;font-weight:900;font-size:23px;line-height:1.15;letter-spacing:-.02em}
 #dato .sub{justify-self:start}
+#clave-pf{display:grid;gap:8px;background:#fff;border:3px solid var(--T);border-radius:16px;padding:16px}#clave-pf label{font-weight:700}#clave-pf div{display:grid;grid-template-columns:1fr auto;gap:8px}#clave-pf input{width:100%;height:50px;border:2.5px solid var(--T);border-radius:12px;padding:0 12px;font-size:18px;font-weight:700;background:#fff}#clave-pf .say:empty{display:none}#clave-pn{display:grid;gap:12px}#clave-pn .sub{justify-self:start}.esp.tr div:has(+[hidden]){grid-column:1/-1}
 </style></head><body>
 <style>.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri .zn{min-height:78px;font-size:16px;padding:8px 4px}.esp.tr div:first-child{grid-column:1/-1;min-height:84px}.esp.tr div:last-child{background:#fff}.esp.tr b{font-size:20px}.ama .zn[aria-pressed=true]{background:var(--T);color:#fff;border-color:var(--T)}.cia .co span{color:var(--T)}.dd .nt{padding:12px;font-size:16px}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bag" viewBox="0 0 200 170"><path d="M38 62C40 4 160 4 162 62" fill="none" stroke="#17142A" stroke-width="9"/><rect x="18" y="58" width="164" height="100" rx="12" fill="#6A35C2" stroke="#17142A" stroke-width="6"/><path d="M18 66q0-8 8-8h46v62H30q-12 0-12-12z" fill="#19B8D2"/><path d="M72 58h56v62H72z" fill="#F7DF4F"/><path d="M128 58h46q8 0 8 8v42q0 12-12 12h-42z" fill="#E2197C"/><path d="M18 108q0 12 12 12h140q12 0 12-12V66q0-8-8-8H26q-8 0-8 8z" fill="none" stroke="#17142A" stroke-width="6"/><path d="M52 104v30M148 104v30" stroke="#17142A" stroke-width="11"/></symbol></svg>
@@ -133,7 +134,7 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 <label class="nt">Le responderías…<textarea data-k="clienta"></textarea></label><p class="nota">Situación imaginada a partir de la inquietud que cuenta el caso. Tu respuesta tiene que servir para lo que decidiste.</p></section>
 
 <section class="sc vio" data-n="Al volver a mirar" data-g="Conectar"><span class="t">Al volver a mirar</span><h2 id="vh"></h2>
-<div class="esp tr"><div><span>Línea nueva, al mirar</span><b id="v1"></b></div><div><span>Línea nueva, ahora</span><b id="v2"></b></div><div><span>A medida</span><b id="v3"></b></div></div><p class="nota" id="vp"></p>
+<div class="esp tr"><div><span>Línea nueva, al mirar</span><b id="v1"></b></div><div><span>Línea nueva, ahora</span><b id="v2"></b></div><div data-dn><span>A medida</span><b id="v3"></b></div></div><p class="nota" id="vp"></p>
 <div class="st"><label class="nt">¿Qué ves ahora que al principio no veías?<textarea data-k="veo"></textarea></label></div></section>
 
 <section class="sc lil" data-n="El tablero maestro"><span class="t">Tablero maestro · bloque 1</span><h2>La promesa configura la operación.</h2>
@@ -190,8 +191,16 @@ $$('[data-tm]').forEach(e=>{const h=+e.dataset.tm;e.innerHTML=`<div class="pr">L
 const q=i=>{$('.say',e).textContent=`${i} · ${TM[i-1][0]}: ${TM[i-1][1]}`;$$('button',e).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};$$('button',e).forEach(b=>b.onclick=()=>q(+b.dataset.i));q(h)});
 
 /* plenaria: la variable del día queda cerrada hasta que alguien la abre */
-const dato=()=>{$('#dato').hidden=!d.rev;$('#rev').hidden=!!d.rev};
-$('#rev').onclick=()=>{d.rev=1;gu();pinta()};
+/* el dato lo abre quien da la clase: una sola palabra para todos los casos, que el teléfono recuerda. Es una puerta, no un secreto */
+const KW='ops2-palabra',HW='1893961830',hu=t=>String([...t.toLowerCase().replace(/[^a-z]/g,'')].reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,5381));
+let pal=false;try{pal=localStorage.getItem(KW)===HW}catch(e){}
+const abierto=()=>!!d.rev&&pal,sd=t=>abierto()?t+'\n\n':'';
+$('#rev').insertAdjacentHTML('afterend',`<form id="clave-pf" hidden><label for="clave-pw">Palabra para abrir</label><div><input id="clave-pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn">Abrir</button></div><p class="say" id="clave-pm" role="alert"></p></form><div id="clave-pn"><p class="nota">Este dato lo abre quien da la clase. Puedes seguir y repasar sin él.</p><button class="sub" id="clave-ps">Seguir sin el dato</button></div>`);
+const dato=()=>{const a=abierto();$('#dato').hidden=!a;if(a)$('#clave-pf').hidden=true;$('#rev').hidden=a||!$('#clave-pf').hidden;$('#clave-pn').hidden=a;$$('[data-dn]').forEach(e=>e.hidden=!a)};
+const abreDato=()=>{d.rev=1;gu();pinta()};
+$('#rev').onclick=()=>{if(pal)return abreDato();$('#clave-pf').hidden=false;$('#rev').hidden=true;$('#clave-pw').focus()};
+$('#clave-pf').onsubmit=e=>{e.preventDefault();if(hu($('#clave-pw').value)!==HW){$('#clave-pm').textContent='Esa no es la palabra.';return}pal=true;try{localStorage.setItem(KW,HW)}catch(x){}$('#clave-pw').value='';$('#clave-pm').textContent='';abreDato()};
+$('#clave-ps').onclick=()=>ve(S.indexOf($('#rev').closest('.sc'))+1);
 
 /* elegir lugar */
 const bol=$('#bolsa');
@@ -272,11 +281,9 @@ Línea nueva: califica ${o(d.nCal)} · gana ${o(d.nGana)}
 El pedido entra, a medida: ${pd('m')}
 El pedido entra, línea nueva: ${pd('n')}
 
-Con el dato nuevo
+${sd(`Con el dato nuevo
 A medida se hace en: ${o(d.med)}
-Porque: ${o(d.nuM)}
-
-La promesa configura la operación
+Porque: ${o(d.nuM)}`)}La promesa configura la operación
 Lo que queda del ahorro: ${o(d.tmq)}
 Lo que ahora veo: ${o(d.veo)}
 
