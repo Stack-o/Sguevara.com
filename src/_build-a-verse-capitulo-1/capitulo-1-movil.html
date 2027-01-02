@@ -52,7 +52,7 @@ h2{font-size:clamp(21px,6.1vw,27px);letter-spacing:-.03em;line-height:1.08}
 .up svg{width:26px;height:26px;animation:up 1.5s ease-in-out infinite}@keyframes up{50%{transform:translateY(-7px)}}
 /* configurar */
 .num{display:flex;align-items:center;gap:12px;font-weight:800}.num b{width:38px;height:38px;border-radius:5px;background:#F80677;color:#fff;display:grid;place-items:center;font-weight:900;font-size:26px}
-#configurar h1{font-size:clamp(42px,13.4vw,58px)}#configurar .q{font-weight:800;font-size:18px;line-height:1.15;color:var(--V)}
+#configurar h1{display:flex;align-items:center;gap:.15em;font-size:clamp(42px,14.6vw,64px)}#configurar h1 b{flex:none;width:.76em;height:.76em;border-radius:.08em;background:#F80677;color:#fff;display:grid;place-items:center;font-size:1em;line-height:1}#configurar h1 i{font-style:normal;font-size:.62em;letter-spacing:0}#configurar .baja{text-wrap:balance;font-weight:600;font-size:18px;line-height:1.2}#configurar .q{font-weight:800;font-size:18px;line-height:1.15;color:var(--V)}
 #configurar .st{touch-action:pan-y;cursor:ew-resize}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:none;touch-action:pan-y;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--T),var(--V) 50%,var(--C))}
@@ -179,8 +179,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:0;backg
 </section>
 
 <section class="sc" id="configurar">
- <div class="num"><b>1</b>La organización más allá de su estructura</div>
- <h1>Configurar</h1><p class="q">¿Cómo se configura lo que es posible hacer?</p>
+ <h1><b><i>1</i></b>Configurar</h1><p class="baja">Cómo toma forma lo que podemos hacer juntos</p><p class="q">¿Cómo nos organiza lo que organizamos?</p>
  <div class="st" id="mst"><svg id="morf" viewBox="385 668 625 575" aria-hidden="true"></svg></div>
  <input type="range" id="suelta" min="0" max="1000" value="0" aria-label="Suelta los enlaces del organigrama">
  <p class="say" id="csay">Desliza y suelta los enlaces.</p>
