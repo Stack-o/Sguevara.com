@@ -30,6 +30,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/_build-a-verse-capitulo-1": "build-a-verse/organizarnos/capitulo-1" });
   eleventyConfig.ignores.add("src/_build-a-verse-capitulo-1/**");
 
+  // Material de clase (página autónoma, cifrada y sin enlazar) → /clase/s06-s08/
+  eleventyConfig.addPassthroughCopy({ "src/_clase-s06-s08": "clase/s06-s08" });
+  eleventyConfig.ignores.add("src/_clase-s06-s08/**");
+
   // Feed RSS/Atom de Anotaciones → /feed.xml
   eleventyConfig.addPlugin(feedPlugin, {
     type: "atom",
