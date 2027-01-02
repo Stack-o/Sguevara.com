@@ -1,5 +1,5 @@
 {
-  "_nota": "Menú de GPO II. Un caso con «enlace» se puede abrir; sin enlace aparece como «Pronto». «clave» es la de localStorage del caso, para mostrar «Seguir». «recursos» es opcional en cada bloque: un PDF y enlaces.",
+  "_nota": "Menú de GPO II. Un caso con «enlace» se puede abrir; sin enlace aparece como «Pronto». «clave» es la de localStorage del caso, para mostrar «Seguir». «recursos» es opcional en cada bloque: enlaces y, si existe, un PDF.",
   "bloques": [
     { "n": 1, "pregunta": "¿Por qué nos elige el cliente?", "casos": [
       { "n": 1, "nombre": "Proveedores", "pregunta": "¿En qué decidimos competir?", "enlace": "/open-lab/gpo-2/proveedores/", "clave": "ops2-b1-proveedores" },
@@ -19,7 +19,14 @@
           { "caso": "Producto y proceso", "nombre": "La fábrica de Toyota (en inglés)", "enlace": "https://www.youtube.com/watch?v=r3AOUfdMe_8" },
           { "caso": "Producto y proceso", "nombre": "La misma comida, otra cocina (McDonald’s)", "enlace": "https://www.youtube.com/watch?v=jTageuhPfAM" } ] } },
     { "n": 2, "pregunta": "¿Cuánto podemos entregar bien?", "casos": [
-      { "n": 6, "nombre": "Casino" }, { "n": 7, "nombre": "Kristen's I" }, { "n": 8, "nombre": "Kristen's II" }, { "n": 9, "nombre": "Tesla" }, { "n": 10, "nombre": "Hank Kolb" } ] },
+      { "n": 6, "nombre": "Casino", "pregunta": "¿Dónde controlar sin frenar el flujo?", "enlace": "/open-lab/gpo-2/casino/", "clave": "ops2-b2-casino" },
+      { "n": 7, "nombre": "Kristen's I", "pregunta": "¿Quién limita, y qué puedo prometer?", "enlace": "/open-lab/gpo-2/kristens-1/", "clave": "ops2-b2-kristens-1" },
+      { "n": 8, "nombre": "Kristen's II", "pregunta": "¿Qué puedo prometer esta noche?", "enlace": "/open-lab/gpo-2/kristens-2/", "clave": "ops2-b2-kristens-2" },
+      { "n": 9, "nombre": "Tesla" }, { "n": 10, "nombre": "Hank Kolb" } ],
+      "recursos": {
+        "enlaces": [
+          { "caso": "Casino", "nombre": "Lucy en la fábrica de chocolates (en inglés)", "enlace": "https://www.youtube.com/watch?v=A2x8N4DjxnE" },
+          { "caso": "Kristen's I y II", "nombre": "Cómo se hacen las donas de Krispy Kreme (en inglés)", "enlace": "https://www.youtube.com/watch?v=ChqXsD5L8Ac" } ] } },
     { "n": 3, "pregunta": "¿Qué necesita cambiar en toda la cadena?", "casos": [
       { "n": 12, "nombre": "Diagnóstico Lean" }, { "n": 13, "nombre": "Mapa de flujo de valor" }, { "n": 14, "nombre": "Cambio rápido de formato" }, { "n": 15, "nombre": "Inversión en el flujo" }, { "n": 16, "nombre": "Toyota y Kaizen" }, { "n": 17, "nombre": "Efecto látigo" }, { "n": 18, "nombre": "Fabricar o comprar" }, { "n": 19, "nombre": "Riesgo y continuidad" } ] }
   ]
