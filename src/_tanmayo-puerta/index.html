@@ -462,48 +462,464 @@ $('#cruzar').onclick = () => {
 const campo = $('#campo');
 campo.insertAdjacentHTML('beforeend', T.map(t => `<button class="ic" data-t="${t.k}" aria-pressed="false">${gi(t.k)}<span>${esc(t.n)}</span></button>`).join(''));
 const PEC = {
- "nota": "Fuente única de la pecera (puerta y /tanmayo/pecera/). Capas según la biblioteca Library2018 › 00. TANMAYO: 01 Fundamentos, 02 Bisagras, 03 Expansores. Shalloway y Snowden añadidos por Sergio (14-Dic). Warburg, Agamben, Farocki y Lindemann vienen del handoff de dirección artística. Aportes = borrador para revisar.",
+ "nota": "Fuente única de la pecera (puerta y /tanmayo/pecera/). Capas según la biblioteca Library2018 › 00. TANMAYO: 01 Fundamentos, 02 Bisagras, 03 Expansores. Shalloway y Snowden añadidos por Sergio (14-Dic). Warburg, Agamben, Farocki y Lindemann vienen del handoff de dirección artística. Aportes = borrador para revisar. 2-Ene-2027: capas Desplazamientos y Descubrimientos, 23 pensadores nuevos y 8 cambios de capa. d = lleva ◇.",
  "capas": [
-  {"id": "fund", "n": "Fundamentos", "d": "Desde donde pensamos."},
-  {"id": "bis", "n": "Bisagras", "d": "Llevan lo pensado a la acción con otros y otras."},
-  {"id": "exp", "n": "Expansores", "d": "Abren el campo hacia otros territorios."}
+  {
+   "id": "fund",
+   "n": "Fundamentos",
+   "d": "Desde donde pensamos."
+  },
+  {
+   "id": "bis",
+   "n": "Bisagras",
+   "d": "Llevan lo pensado a la acción con otros y otras."
+  },
+  {
+   "id": "exp",
+   "n": "Expansores",
+   "d": "Abren el campo hacia otros territorios."
+  },
+  {
+   "id": "desp",
+   "n": "Desplazamientos",
+   "d": "Mueven el suelo desde donde pensábamos."
+  },
+  {
+   "id": "desc",
+   "n": "◇ Descubrimientos",
+   "d": "Todavía estamos viendo hasta dónde nos mueven."
+  }
  ],
  "gente": [
-  {"n": "Heidegger", "full": "Martin Heidegger", "c": "fund", "k": "Ser-en-el-mundo", "a": "Primero habitamos: las cosas se nos dan en el uso, antes que en la teoría."},
-  {"n": "Ortega y Gasset", "full": "José Ortega y Gasset", "c": "fund", "k": "Yo y mi circunstancia", "a": "No hay persona sin la situación que la constituye; salvar la circunstancia es salvarse."},
-  {"n": "Maturana", "full": "Humberto Maturana", "c": "fund", "k": "Conocer es vivir", "a": "Todo lo dicho lo dice un observador; conocer es una forma de convivir."},
-  {"n": "Varela", "full": "Francisco Varela", "c": "fund", "k": "Enacción", "a": "El mundo que percibimos surge de lo que hacemos con el cuerpo."},
-  {"n": "Merleau-Ponty", "full": "Maurice Merleau-Ponty", "c": "fund", "k": "El cuerpo que percibe", "a": "El cuerpo es nuestro modo de tener mundo: percibir ya es participar."},
-  {"n": "Bergson", "full": "Henri Bergson", "c": "fund", "k": "Duración", "a": "El tiempo vivido no se corta en instantes: continúa porque se transforma."},
-  {"n": "Safranski", "full": "Rüdiger Safranski", "c": "fund", "k": "Tiempo vivido", "a": "Cómo el tiempo nos atraviesa, se acelera y aun así se puede habitar."},
-  {"n": "Jullien", "full": "François Jullien", "c": "fund", "k": "Propensión", "a": "Leer hacia dónde ya se inclina una situación en vez de imponerle un plan."},
-  {"n": "Alexander", "full": "Christopher Alexander", "c": "fund", "k": "Patrones vivos", "a": "Los lugares tienen una cualidad viva que se cultiva pieza a pieza."},
-  {"n": "Bourdieu", "full": "Pierre Bourdieu", "c": "fund", "k": "Habitus", "a": "Lo social hecho cuerpo: lo que nos parece natural tiene una historia."},
-  {"n": "Flores", "full": "Fernando y Gloria Flores", "c": "fund", "k": "Actos de habla y ánimos", "a": "Las conversaciones y los estados de ánimo abren o cierran mundos posibles."},
-  {"n": "Ricoeur", "full": "Paul Ricoeur", "c": "fund", "k": "Narrar", "a": "Nos entendemos contando: la identidad se configura en relato."},
-  {"n": "Blumenberg", "full": "Hans Blumenberg", "c": "fund", "k": "Metáfora", "a": "Las imágenes con que pensamos orientan lo que llegamos a poder pensar."},
-  {"n": "Spinoza", "full": "Baruch Spinoza", "c": "fund", "k": "Afectos", "a": "Afectar y ser afectado aumenta o disminuye nuestra potencia de actuar."},
-  {"n": "Peirce", "full": "Charles S. Peirce", "c": "fund", "k": "Signo y hábito", "a": "El sentido se estabiliza en hábitos, y los hábitos pueden cambiar."},
-  {"n": "Shalloway", "full": "Al Shalloway", "c": "fund", "k": "Flujo y sistema", "a": "Mirar el sistema completo y su flujo antes que optimizar las partes."},
-  {"n": "Snowden", "full": "Dave Snowden", "c": "fund", "k": "Complejidad y contexto", "a": "No toda situación pide lo mismo: distinguir lo ordenado de lo complejo antes de actuar."},
-  {"n": "Weick", "full": "Karl Weick", "c": "bis", "k": "Dar sentido", "a": "Actuamos para entender y entendemos actuando, juntos."},
-  {"n": "Hutchins", "full": "Edwin Hutchins", "c": "bis", "k": "Cognición distribuida", "a": "Pensar ocurre entre personas, herramientas y entornos, no solo en una cabeza."},
-  {"n": "Suchman", "full": "Lucy Suchman", "c": "bis", "k": "Acción situada", "a": "Los planes orientan, pero la acción se resuelve en la situación."},
-  {"n": "Bateson", "full": "Gregory Bateson", "c": "exp", "k": "Ecología de la mente", "a": "Una diferencia que hace una diferencia: la mente está en las relaciones."},
-  {"n": "Buber", "full": "Martin Buber", "c": "exp", "k": "Yo-Tú", "a": "La relación es anterior a quienes se relacionan."},
-  {"n": "De Mello", "full": "Anthony de Mello", "c": "exp", "k": "Despierta", "a": "Ver lo que es, sin las etiquetas que le ponemos."},
-  {"n": "Illich", "full": "Iván Illich", "c": "exp", "k": "Convivencialidad", "a": "Herramientas que amplían la autonomía en vez de reemplazarla; el arte de habitar."},
-  {"n": "McGilchrist", "full": "Iain McGilchrist", "c": "exp", "k": "Dos modos de atender", "a": "Cómo atendemos cambia el mundo que aparece."},
-  {"n": "Rosa", "full": "Hartmut Rosa", "c": "exp", "k": "Resonancia", "a": "Una relación viva con el mundo frente a la aceleración."},
-  {"n": "Sloterdijk", "full": "Peter Sloterdijk", "c": "exp", "k": "Esferas", "a": "Vivimos en espacios compartidos que nos sostienen y nos forman."},
-  {"n": "Damasio", "full": "Antonio Damasio", "c": "exp", "k": "Sentir lo que sucede", "a": "La emoción y el cuerpo están en la base de la razón."},
-  {"n": "Thompson", "full": "Evan Thompson", "c": "exp", "k": "Mente en la vida", "a": "La mente es continua con lo vivo: despertar, soñar, ser."},
-  {"n": "Benjamin", "full": "Walter Benjamin", "c": "exp", "k": "Experiencia", "a": "Lo que se pierde cuando vivir se vuelve vivencia sin relato que la teja."},
-  {"n": "Tolja", "full": "Jader Tolja", "c": "exp", "k": "Pensar con el cuerpo", "a": "Cómo se organiza el cuerpo moldea cómo percibimos y nos orientamos."},
-  {"n": "Warburg", "full": "Aby Warburg", "c": "exp", "k": "Montaje", "a": "Las imágenes sobreviven y se reactivan cuando se ponen juntas."},
-  {"n": "Agamben", "full": "Giorgio Agamben", "c": "exp", "k": "Potencia", "a": "Lo que podemos hacer y también lo que podemos no hacer."},
-  {"n": "Farocki", "full": "Harun Farocki", "c": "exp", "k": "Imágenes operativas", "a": "Imágenes que no solo muestran: hacen."},
-  {"n": "Lindemann", "full": "Gesa Lindemann", "c": "exp", "k": "El tercero", "a": "Lo social no empieza en el individuo aislado (en revisión)."}
+  {
+   "n": "Heidegger",
+   "full": "Martin Heidegger",
+   "c": "fund",
+   "k": "Ser-en-el-mundo",
+   "a": "Primero habitamos: las cosas se nos dan en el uso, antes que en la teoría."
+  },
+  {
+   "n": "Ortega y Gasset",
+   "full": "José Ortega y Gasset",
+   "c": "fund",
+   "k": "Yo y mi circunstancia",
+   "a": "No hay persona sin la situación que la constituye; salvar la circunstancia es salvarse."
+  },
+  {
+   "n": "Maturana",
+   "full": "Humberto Maturana",
+   "c": "fund",
+   "k": "Conocer es vivir",
+   "a": "Todo lo dicho lo dice un observador; conocer es una forma de convivir."
+  },
+  {
+   "n": "Varela",
+   "full": "Francisco Varela",
+   "c": "fund",
+   "k": "Enacción",
+   "a": "El mundo que percibimos surge de lo que hacemos con el cuerpo."
+  },
+  {
+   "n": "Merleau-Ponty",
+   "full": "Maurice Merleau-Ponty",
+   "c": "fund",
+   "k": "El cuerpo que percibe",
+   "a": "El cuerpo es nuestro modo de tener mundo: percibir ya es participar."
+  },
+  {
+   "n": "Bergson",
+   "full": "Henri Bergson",
+   "c": "fund",
+   "k": "Duración",
+   "a": "El tiempo vivido no se corta en instantes: continúa porque se transforma."
+  },
+  {
+   "n": "Safranski",
+   "full": "Rüdiger Safranski",
+   "c": "fund",
+   "k": "Tiempo vivido",
+   "a": "Cómo el tiempo nos atraviesa, se acelera y aun así se puede habitar."
+  },
+  {
+   "n": "Jullien",
+   "full": "François Jullien",
+   "c": "fund",
+   "k": "Propensión",
+   "a": "Leer hacia dónde ya se inclina una situación en vez de imponerle un plan."
+  },
+  {
+   "n": "Alexander",
+   "full": "Christopher Alexander",
+   "c": "fund",
+   "k": "Patrones vivos",
+   "a": "Los lugares tienen una cualidad viva que se cultiva pieza a pieza."
+  },
+  {
+   "n": "Bourdieu",
+   "full": "Pierre Bourdieu",
+   "c": "fund",
+   "k": "Habitus",
+   "a": "Lo social hecho cuerpo: lo que nos parece natural tiene una historia."
+  },
+  {
+   "n": "Flores",
+   "full": "Fernando y Gloria Flores",
+   "c": "fund",
+   "k": "Actos de habla y ánimos",
+   "a": "Las conversaciones y los estados de ánimo abren o cierran mundos posibles."
+  },
+  {
+   "n": "Ricoeur",
+   "full": "Paul Ricoeur",
+   "c": "fund",
+   "k": "Narrar",
+   "a": "Nos entendemos contando: la identidad se configura en relato."
+  },
+  {
+   "n": "Blumenberg",
+   "full": "Hans Blumenberg",
+   "c": "fund",
+   "k": "Metáfora",
+   "a": "Las imágenes con que pensamos orientan lo que llegamos a poder pensar."
+  },
+  {
+   "n": "Spinoza",
+   "full": "Baruch Spinoza",
+   "c": "fund",
+   "k": "Afectos",
+   "a": "Afectar y ser afectado aumenta o disminuye nuestra potencia de actuar."
+  },
+  {
+   "n": "Peirce",
+   "full": "Charles S. Peirce",
+   "c": "fund",
+   "k": "Signo y hábito",
+   "a": "El sentido se estabiliza en hábitos, y los hábitos pueden cambiar."
+  },
+  {
+   "n": "Shalloway",
+   "full": "Al Shalloway",
+   "c": "bis",
+   "k": "Flujo y sistema",
+   "a": "Mirar el sistema completo y su flujo antes que optimizar las partes."
+  },
+  {
+   "n": "Snowden",
+   "full": "Dave Snowden",
+   "c": "bis",
+   "k": "Complejidad y contexto",
+   "a": "No toda situación pide lo mismo: distinguir lo ordenado de lo complejo antes de actuar."
+  },
+  {
+   "n": "Weick",
+   "full": "Karl Weick",
+   "c": "bis",
+   "k": "Dar sentido",
+   "a": "Actuamos para entender y entendemos actuando, juntos."
+  },
+  {
+   "n": "Hutchins",
+   "full": "Edwin Hutchins",
+   "c": "bis",
+   "k": "Cognición distribuida",
+   "a": "Pensar ocurre entre personas, herramientas y entornos, no solo en una cabeza."
+  },
+  {
+   "n": "Suchman",
+   "full": "Lucy Suchman",
+   "c": "bis",
+   "k": "Acción situada",
+   "a": "Los planes orientan, pero la acción se resuelve en la situación."
+  },
+  {
+   "n": "Bateson",
+   "full": "Gregory Bateson",
+   "c": "fund",
+   "k": "Ecología de la mente",
+   "a": "Una diferencia que hace una diferencia: la mente está en las relaciones."
+  },
+  {
+   "n": "Buber",
+   "full": "Martin Buber",
+   "c": "exp",
+   "k": "Yo-Tú",
+   "a": "La relación es anterior a quienes se relacionan."
+  },
+  {
+   "n": "De Mello",
+   "full": "Anthony de Mello",
+   "c": "exp",
+   "k": "Despierta",
+   "a": "Ver lo que es, sin las etiquetas que le ponemos."
+  },
+  {
+   "n": "Illich",
+   "full": "Iván Illich",
+   "c": "exp",
+   "k": "Convivencialidad",
+   "a": "Herramientas que amplían la autonomía en vez de reemplazarla; el arte de habitar."
+  },
+  {
+   "n": "McGilchrist",
+   "full": "Iain McGilchrist",
+   "c": "exp",
+   "k": "Dos modos de atender",
+   "a": "Cómo atendemos cambia el mundo que aparece."
+  },
+  {
+   "n": "Rosa",
+   "full": "Hartmut Rosa",
+   "c": "bis",
+   "k": "Resonancia",
+   "a": "Una relación viva con el mundo frente a la aceleración."
+  },
+  {
+   "n": "Sloterdijk",
+   "full": "Peter Sloterdijk",
+   "c": "exp",
+   "k": "Esferas",
+   "a": "Vivimos en espacios compartidos que nos sostienen y nos forman."
+  },
+  {
+   "n": "Damasio",
+   "full": "Antonio Damasio",
+   "c": "exp",
+   "k": "Sentir lo que sucede",
+   "a": "La emoción y el cuerpo están en la base de la razón."
+  },
+  {
+   "n": "Thompson",
+   "full": "Evan Thompson",
+   "c": "exp",
+   "k": "Mente en la vida",
+   "a": "La mente es continua con lo vivo: despertar, soñar, ser."
+  },
+  {
+   "n": "Benjamin",
+   "full": "Walter Benjamin",
+   "c": "exp",
+   "k": "Experiencia",
+   "a": "Lo que se pierde cuando vivir se vuelve vivencia sin relato que la teja."
+  },
+  {
+   "n": "Tolja",
+   "full": "Jader Tolja",
+   "c": "exp",
+   "k": "Pensar con el cuerpo",
+   "a": "Cómo se organiza el cuerpo moldea cómo percibimos y nos orientamos."
+  },
+  {
+   "n": "Warburg",
+   "full": "Aby Warburg",
+   "c": "bis",
+   "k": "Montaje",
+   "a": "Las imágenes sobreviven y se reactivan cuando se ponen juntas."
+  },
+  {
+   "n": "Agamben",
+   "full": "Giorgio Agamben",
+   "c": "desc",
+   "k": "Potencia",
+   "a": "Lo que podemos hacer y también lo que podemos no hacer.",
+   "d": 1
+  },
+  {
+   "n": "Farocki",
+   "full": "Harun Farocki",
+   "c": "desc",
+   "k": "Imágenes operativas",
+   "a": "Imágenes que no solo muestran: hacen.",
+   "d": 1
+  },
+  {
+   "n": "Lindemann",
+   "full": "Gesa Lindemann",
+   "c": "bis",
+   "k": "El tercero",
+   "a": "Lo social no empieza en el individuo aislado, ni en dos: siempre hay un tercero que le da validez."
+  },
+  {
+   "n": "Dreyfus",
+   "full": "Hubert Dreyfus",
+   "c": "fund",
+   "k": "Actuar absorto",
+   "a": "Cuando sabemos hacer algo, no lo pensamos: el mundo se vuelve visible cuando algo falla.",
+   "d": 1
+  },
+  {
+   "n": "Plessner",
+   "full": "Helmuth Plessner",
+   "c": "fund",
+   "k": "Vivir el propio límite",
+   "a": "Somos cuerpo y a la vez podemos tomar distancia de él: nunca estamos del todo en nuestro centro.",
+   "d": 1
+  },
+  {
+   "n": "Uexküll",
+   "full": "Jakob von Uexküll",
+   "c": "fund",
+   "k": "Umwelt",
+   "a": "Cada ser vive en su propio mundo: el recorte de lo que puede percibir y de lo que puede hacer.",
+   "d": 1
+  },
+  {
+   "n": "Simondon",
+   "full": "Gilbert Simondon",
+   "c": "desp",
+   "k": "Individuación",
+   "a": "Antes de preguntar qué es algo, preguntar cómo llega a ser, y con qué tensiones sigue abierto.",
+   "d": 1
+  },
+  {
+   "n": "Whitehead",
+   "full": "Alfred North Whitehead",
+   "c": "desp",
+   "k": "Proceso",
+   "a": "Lo real no son cosas que cambian, sino cambios que por un tiempo se sostienen juntos.",
+   "d": 1
+  },
+  {
+   "n": "Patočka",
+   "full": "Jan Patočka",
+   "c": "desp",
+   "k": "Campo de aparición",
+   "a": "Lo que aparece no es el contenido de un yo: hay un campo donde todo, también yo, aparece.",
+   "d": 1
+  },
+  {
+   "n": "Rivera Cusicanqui",
+   "full": "Silvia Rivera Cusicanqui",
+   "c": "desp",
+   "k": "Lo ch’ixi",
+   "a": "Lo que convive sin fundirse: los contrarios siguen vivos uno junto al otro.",
+   "d": 1
+  },
+  {
+   "n": "Ahmed",
+   "full": "Sara Ahmed",
+   "c": "desp",
+   "k": "Orientación",
+   "a": "El espacio no está abierto igual para todos: a unos cuerpos los acompaña, a otros los desvía.",
+   "d": 1
+  },
+  {
+   "n": "James",
+   "full": "William James",
+   "c": "fund",
+   "k": "Experiencia pura",
+   "a": "La conciencia fluye: la experiencia es continua antes de que la partamos en cosas.",
+   "d": 1
+  },
+  {
+   "n": "Husserl",
+   "full": "Edmund Husserl",
+   "c": "fund",
+   "k": "Mundo de la vida",
+   "a": "Toda conciencia es conciencia de algo, y el ahora todavía guarda lo que acaba de pasar.",
+   "d": 1
+  },
+  {
+   "n": "Vaz Ferreira",
+   "full": "Carlos Vaz Ferreira",
+   "c": "bis",
+   "k": "Pensamiento vivo",
+   "a": "Muchas discusiones oponen cosas que no se oponen: pensar es aprender a notarlo."
+  },
+  {
+   "n": "Star y Griesemer",
+   "full": "Susan Leigh Star y James R. Griesemer",
+   "c": "bis",
+   "k": "Objetos frontera",
+   "a": "Un mismo objeto puede unir mundos sociales distintos sin obligarlos a ponerse de acuerdo en todo.",
+   "d": 1
+  },
+  {
+   "n": "Dewey",
+   "full": "John Dewey",
+   "c": "bis",
+   "k": "Experiencia e investigación",
+   "a": "Aprendemos al investigar una situación que nos descoloca, y al transformarla.",
+   "d": 1
+  },
+  {
+   "n": "Ashby",
+   "full": "W. Ross Ashby",
+   "c": "bis",
+   "k": "Variedad",
+   "a": "Para regular algo hace falta tanta variedad como la que ese algo puede mostrar.",
+   "d": 1
+  },
+  {
+   "n": "Didi-Huberman",
+   "full": "Georges Didi-Huberman",
+   "c": "bis",
+   "k": "Montaje e imaginación",
+   "a": "Las imágenes sobreviven a su tiempo, y al montarlas juntas vuelven a dar que pensar.",
+   "d": 1
+  },
+  {
+   "n": "Gallagher",
+   "full": "Shaun Gallagher",
+   "c": "bis",
+   "k": "Cognición corporizada",
+   "a": "Nos entendemos en la interacción, con el cuerpo, antes de adivinar lo que piensa el otro.",
+   "d": 1
+  },
+  {
+   "n": "Shklovski",
+   "full": "Víktor Shklovski",
+   "c": "exp",
+   "k": "Extrañamiento",
+   "a": "Volver extraño lo conocido, para percibirlo otra vez."
+  },
+  {
+   "n": "Zambrano",
+   "full": "María Zambrano",
+   "c": "exp",
+   "k": "Razón poética",
+   "a": "Hay un saber que no captura lo que busca: lo acompaña hasta que aparece.",
+   "d": 1
+  },
+  {
+   "n": "Wolff",
+   "full": "Kurt H. Wolff",
+   "c": "exp",
+   "k": "Entrega y captación",
+   "a": "Entregarse a lo que sucede y recién después ver qué se alcanzó a captar.",
+   "d": 1
+  },
+  {
+   "n": "Knorr Cetina",
+   "full": "Karin Knorr Cetina",
+   "c": "exp",
+   "k": "Culturas epistémicas",
+   "a": "Cada comunidad tiene su propia maquinaria para producir lo que llama conocimiento.",
+   "d": 1
+  },
+  {
+   "n": "Fink",
+   "full": "Eugen Fink",
+   "c": "exp",
+   "k": "Juego y mundo",
+   "a": "Jugar no es evadirse: en el juego se deja ver el mundo.",
+   "d": 1
+  },
+  {
+   "n": "Scheler",
+   "full": "Max Scheler",
+   "c": "exp",
+   "k": "Afectividad y valores",
+   "a": "Lo que vale se siente antes de explicarse: la emoción también conoce.",
+   "d": 1
+  },
+  {
+   "n": "Axelos",
+   "full": "Kostas Axelos",
+   "c": "exp",
+   "k": "Pensamiento planetario",
+   "a": "El mundo como un juego abierto, que nadie juega desde afuera.",
+   "d": 1
+  }
  ]
 }
 ;
@@ -594,7 +1010,7 @@ $('#limpiar').onclick = () => { huellas = []; dibOjo(); };
 const CAPAS = PEC.capas, GENTE = PEC.gente;
 const slugP = n => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const iniciales = n => n.split(' ').filter(w => /^[A-ZÁÉÍÓÚ]/.test(w)).map(w => w[0]).slice(0, 2).join('');
-$('#pecera').innerHTML = CAPAS.map(c => `<p class="capa-h">${esc(c.n)} <span>${esc(c.d)}</span></p>` + GENTE.filter(p => p.c === c.id).map(p => `<a class="int" href="/tanmayo/pecera/#${slugP(p.n)}"><i>${iniciales(p.full)}</i><span><b>${esc(p.full)}</b><small>${esc(p.k)}</small></span></a>`).join('')).join('');
+$('#pecera').innerHTML = CAPAS.map(c => `<p class="capa-h">${esc(c.n)} <span>${esc(c.d)}</span></p>` + GENTE.filter(p => p.c === c.id).map(p => `<a class="int" href="/tanmayo/pecera/#${slugP(p.n)}"><i>${iniciales(p.full)}</i><span><b>${p.d ? '◇ ' : ''}${esc(p.full)}</b><small>${esc(p.k)}</small></span></a>`).join('')).join('');
 
 /* ---------- lugares (ramas) ---------- */
 const RAMAS = [
