@@ -1,12 +1,23 @@
 {
-  "_nota": "Menú de GPO II. Un caso con «enlace» se puede abrir; sin enlace aparece como «Pronto». «clave» es la de localStorage del caso, para mostrar «Seguir».",
+  "_nota": "Menú de GPO II. Un caso con «enlace» se puede abrir; sin enlace aparece como «Pronto». «clave» es la de localStorage del caso, para mostrar «Seguir». «recursos» es opcional en cada bloque: un PDF y enlaces.",
   "bloques": [
     { "n": 1, "pregunta": "¿Por qué nos elige el cliente?", "casos": [
       { "n": 1, "nombre": "Proveedores", "pregunta": "¿En qué decidimos competir?", "enlace": "/open-lab/gpo-2/proveedores/", "clave": "ops2-b1-proveedores" },
       { "n": 2, "nombre": "Timbuk2", "pregunta": "¿Qué operación necesita nuestra promesa?", "enlace": "/open-lab/gpo-2/timbuk2/", "clave": "ops2-b1-timbuk2" },
       { "n": 3, "nombre": "IKEA", "pregunta": "¿Cómo hacemos económicamente viable esa promesa?", "enlace": "/open-lab/gpo-2/ikea/", "clave": "ops2-b1-ikea" },
       { "n": 4, "nombre": "Pizza USA", "pregunta": "¿Cómo convertimos la promesa en desempeño?", "enlace": "/open-lab/gpo-2/pizza-usa/", "clave": "ops2-b1-pizza-usa" },
-      { "n": 5, "nombre": "Producto y proceso", "pregunta": "¿Qué proceso puede sostener ese desempeño?", "enlace": "/open-lab/gpo-2/producto-proceso/", "clave": "ops2-b1-producto-proceso" } ] },
+      { "n": 5, "nombre": "Producto y proceso", "pregunta": "¿Qué proceso puede sostener ese desempeño?", "enlace": "/open-lab/gpo-2/producto-proceso/", "clave": "ops2-b1-producto-proceso" } ],
+      "recursos": {
+        "pdf": { "nombre": "El bloque 1 en cinco páginas", "texto": "Los casos, los conceptos, el tablero maestro y lo que viene.", "enlace": "/assets/pdf/gpo-2-bloque-1.pdf" },
+        "enlaces": [
+          { "caso": "Timbuk2", "nombre": "Cómo se hace un bolso", "enlace": "https://www.youtube.com/watch?v=7FxPiriIcOg" },
+          { "caso": "IKEA", "nombre": "La revolución IKEA, el poder del diseño", "enlace": "https://www.youtube.com/watch?v=We7h7WfaLrU" },
+          { "caso": "IKEA", "nombre": "¿Qué es el costeo objetivo?", "enlace": "https://www.youtube.com/watch?v=mjlXlOnmOAE" },
+          { "caso": "IKEA", "nombre": "La taza Bang, en el museo de IKEA (en inglés)", "enlace": "https://ikeamuseum.com/en/explore/product-stories/bang-mug-1996/" },
+          { "caso": "Pizza USA", "nombre": "Cómo hacer un blueprint", "enlace": "https://www.youtube.com/watch?v=IhWczILuVQE" },
+          { "caso": "Producto y proceso", "nombre": "La fábrica de Morgan (en inglés)", "enlace": "https://www.youtube.com/watch?v=xWLxtiiPmQc" },
+          { "caso": "Producto y proceso", "nombre": "La fábrica de Toyota (en inglés)", "enlace": "https://www.youtube.com/watch?v=r3AOUfdMe_8" },
+          { "caso": "Producto y proceso", "nombre": "La misma comida, otra cocina (McDonald’s)", "enlace": "https://www.youtube.com/watch?v=jTageuhPfAM" } ] } },
     { "n": 2, "pregunta": "¿Cuánto podemos entregar bien?", "casos": [
       { "n": 6, "nombre": "Casino" }, { "n": 7, "nombre": "Kristen's I" }, { "n": 8, "nombre": "Kristen's II" }, { "n": 9, "nombre": "Tesla" }, { "n": 10, "nombre": "Hank Kolb" } ] },
     { "n": 3, "pregunta": "¿Qué necesita cambiar en toda la cadena?", "casos": [

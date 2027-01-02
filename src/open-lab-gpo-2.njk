@@ -39,6 +39,15 @@ descripcion: Casos de Gerencia de Producción y Operaciones II para tomar posici
         {% if c.enlace %}</a>{% else %}</div>{% endif %}</li>
       {%- endfor %}
       </ol>
+      {%- if b.recursos %}
+      <div class="rec"><h3>Recursos</h3>
+        <a class="pdf" href="{{ b.recursos.pdf.enlace }}" download><span class="tx"><b>{{ b.recursos.pdf.nombre }}</b><span>{{ b.recursos.pdf.texto }}</span></span><span class="est">Descargar PDF</span></a>
+        <details><summary>Videos y lecturas de los casos</summary><ul>
+        {%- for r in b.recursos.enlaces %}
+          <li><a href="{{ r.enlace }}" target="_blank" rel="noopener">{{ r.nombre }}</a> <span>{{ r.caso }}</span></li>
+        {%- endfor %}
+        </ul></details></div>
+      {%- endif %}
     </section>
     {%- endfor %}
   </main>
