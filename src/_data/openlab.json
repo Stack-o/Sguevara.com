@@ -2,14 +2,14 @@
   "_nota": "Open Lab. estado: entra (tiene enlace), mesa (en marcha, sin enlace todavía) o pronto. Las huellas van de la más nueva a la más vieja.",
   "ensayos": [
     { "nombre": "Multisocial", "estado": "mesa", "dibujo": "social", "pregunta": "¿Quién cuenta como alguien, y ante quién?", "texto": "Leemos a la socióloga Gesa Lindemann y volvemos a mirar lo cotidiano: un saludo, una regla, una herramienta. Cada idea se dibuja antes de darla por entendida.", "donde": "En una lectura que se va dibujando" },
-    { "nombre": "GPO II", "estado": "entra", "dibujo": "bolso", "pregunta": "¿Por qué nos elige el cliente?", "texto": "Gerencia de Producción y Operaciones. Casos para tomar posición desde el celular y ponerla a prueba con otros.", "donde": "En un aula de maestría", "enlace": "/open-lab/gpo-2/timbuk2/", "accion": "Entrar al caso Timbuk2" },
+    { "nombre": "GPO II", "estado": "entra", "dibujo": "bolso", "pregunta": "¿Por qué nos elige el cliente?", "texto": "Gerencia de Producción y Operaciones. Casos para tomar posición desde el celular y ponerla a prueba con otros.", "donde": "En un aula de maestría", "enlace": "/open-lab/gpo-2/", "accion": "Ver los casos" },
     { "nombre": "Gestión de cambio", "estado": "pronto", "pregunta": "¿Y si el cambio empezó antes del plan?" },
     { "nombre": "Equipos ágiles", "estado": "pronto", "pregunta": "¿Qué sostiene a un equipo cuando cambia la prioridad?" },
     { "nombre": "Cultura y agilidad", "estado": "pronto", "pregunta": "¿Qué costumbre nuestra nadie decidió?" },
     { "nombre": "Estrategia emergente", "estado": "pronto", "pregunta": "¿Cuándo una serie de decisiones se vuelve rumbo?" }
   ],
   "huellas": [
-    { "fecha": "2 ene 2027", "texto": "Timbuk2 ya se recorre desde el celular.", "de": "GPO II" },
+    { "fecha": "2 ene 2027", "texto": "Dos casos ya se recorren desde el celular.", "de": "GPO II" },
     { "fecha": "30 dic 2026", "texto": "Dos ideas del libro pasaron a láminas.", "de": "Multisocial" },
     { "fecha": "28 dic 2026", "texto": "Cerramos la lectura del segundo bloque.", "de": "Multisocial" }
   ]

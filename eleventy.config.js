@@ -34,10 +34,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/_clase-s06-s08": "clase/s06-s08" });
   eleventyConfig.ignores.add("src/_clase-s06-s08/**");
 
-  // Open Lab · GPO II: Timbuk2, capítulo para celular (página autónoma) → /open-lab/gpo-2/timbuk2/
-  // Fuente: actualizacion-clases/ops2-estrategia/2-preparacion-docente/semana-1/capitulo-movil/
-  eleventyConfig.addPassthroughCopy({ "src/_open-lab-timbuk2": "open-lab/gpo-2/timbuk2" });
-  eleventyConfig.ignores.add("src/_open-lab-timbuk2/**");
+  // Open Lab · GPO II: casos para celular (páginas autónomas) → /open-lab/gpo-2/<caso>/. El menú es src/open-lab-gpo-2.njk
+  // Fuente: actualizacion-clases/ops2-estrategia/2-preparacion-docente/semana-1/capitulo-movil/fuente (gen.py <repo>)
+  for (const caso of ["proveedores", "timbuk2"]) {
+    eleventyConfig.addPassthroughCopy({ [`src/_open-lab-${caso}`]: `open-lab/gpo-2/${caso}` });
+    eleventyConfig.ignores.add(`src/_open-lab-${caso}/**`);
+  }
 
   // Feed RSS/Atom de Anotaciones → /feed.xml
   eleventyConfig.addPlugin(feedPlugin, {

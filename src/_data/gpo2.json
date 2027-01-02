@@ -1,0 +1,15 @@
+{
+  "_nota": "Menú de GPO II. Un caso con «enlace» se puede abrir; sin enlace aparece como «Pronto». «clave» es la de localStorage del caso, para mostrar «Seguir».",
+  "bloques": [
+    { "n": 1, "pregunta": "¿Por qué nos elige el cliente?", "casos": [
+      { "n": 1, "nombre": "Proveedores", "pregunta": "¿En qué decidimos competir?", "enlace": "/open-lab/gpo-2/proveedores/", "clave": "ops2-b1-proveedores" },
+      { "n": 2, "nombre": "Timbuk2", "pregunta": "¿Qué operación necesita nuestra promesa?", "enlace": "/open-lab/gpo-2/timbuk2/", "clave": "ops2-b1-timbuk2" },
+      { "n": 3, "nombre": "IKEA", "pregunta": "¿Cómo hacemos económicamente viable esa promesa?" },
+      { "n": 4, "nombre": "Pizza USA", "pregunta": "¿Cómo convertimos la promesa en desempeño?" },
+      { "n": 5, "nombre": "Producto y proceso", "pregunta": "¿Qué proceso puede sostener ese desempeño?" } ] },
+    { "n": 2, "pregunta": "¿Cuánto podemos entregar bien?", "casos": [
+      { "n": 6, "nombre": "Casino" }, { "n": 7, "nombre": "Kristen's I" }, { "n": 8, "nombre": "Kristen's II" }, { "n": 9, "nombre": "Tesla" }, { "n": 10, "nombre": "Hank Kolb" } ] },
+    { "n": 3, "pregunta": "¿Qué necesita cambiar en toda la cadena?", "casos": [
+      { "n": 12, "nombre": "Diagnóstico Lean" }, { "n": 13, "nombre": "Mapa de flujo de valor" }, { "n": 14, "nombre": "Cambio rápido de formato" }, { "n": 15, "nombre": "Inversión en el flujo" }, { "n": 16, "nombre": "Toyota y Kaizen" }, { "n": 17, "nombre": "Efecto látigo" }, { "n": 18, "nombre": "Fabricar o comprar" }, { "n": 19, "nombre": "Riesgo y continuidad" } ] }
+  ]
+}
