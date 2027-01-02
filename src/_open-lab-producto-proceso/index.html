@@ -64,6 +64,7 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 .mi{display:grid;gap:8px}.mi p{background:#fff;color:var(--T);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.3}.mi p+p{background:var(--Y);font-weight:700}.mi small{display:block;font-size:13px;font-weight:700;color:var(--G)}.mi p+p small{color:var(--T)}
 #dato{display:grid;gap:14px}.ab{min-height:150px;border:3px dashed currentColor;border-radius:16px;font-weight:900;font-size:22px;padding:16px;width:100%}.vd{background:#fff;color:var(--T);border-radius:20px 20px 20px 4px;padding:18px;font-weight:900;font-size:23px;line-height:1.15;letter-spacing:-.02em}
 #dato .sub{justify-self:start}
+#clave-pf{display:grid;gap:8px;background:#fff;border:3px solid var(--T);border-radius:16px;padding:16px}#clave-pf label{font-weight:700}#clave-pf div{display:grid;grid-template-columns:1fr auto;gap:8px}#clave-pf input{width:100%;height:50px;border:2.5px solid var(--T);border-radius:12px;padding:0 12px;font-size:18px;font-weight:700;background:#fff}#clave-pf .say:empty{display:none}#clave-pn{display:grid;gap:12px}#clave-pn .sub{justify-self:start}.esp.tr div:has(+[hidden]){grid-column:1/-1}
 </style></head><body>
 <style>.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri .zn{min-height:72px;font-size:16px;padding:8px 4px}.esp.tr div:first-child{grid-column:1/-1;min-height:84px}.esp.tr div:last-child{background:#fff}.esp.tr b{font-size:20px}.dd .nt{padding:12px;font-size:16px}
 .fb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fb>div{background:#fff;color:var(--T);border-radius:14px;padding:14px;display:grid;gap:6px;font-size:14px;align-content:start}.fb h3{font-size:21px}.fb b{display:block;font-size:22px;letter-spacing:-.03em}.fb a{min-height:44px;display:flex;align-items:center}
@@ -183,8 +184,16 @@ $$('[data-tm]').forEach(e=>{const h=+e.dataset.tm;e.innerHTML=`<div class="pr">L
 const q=i=>{$('.say',e).textContent=`${i} · ${TM[i-1][0]}: ${TM[i-1][1]}`;$$('button',e).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};$$('button',e).forEach(b=>b.onclick=()=>q(+b.dataset.i));q(h)});
 
 /* plenaria: la variable del día queda cerrada hasta que alguien la abre */
-const dato=()=>{$('#dato').hidden=!d.rev;$('#rev').hidden=!!d.rev};
-$('#rev').onclick=()=>{d.rev=1;gu();pinta()};
+/* el dato lo abre quien da la clase: una sola palabra para todos los casos, que el teléfono recuerda. Es una puerta, no un secreto */
+const KW='ops2-palabra',HW='1893961830',hu=t=>String([...t.toLowerCase().replace(/[^a-z]/g,'')].reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,5381));
+let pal=false;try{pal=localStorage.getItem(KW)===HW}catch(e){}
+const abierto=()=>!!d.rev&&pal,sd=t=>abierto()?t+'\n\n':'';
+$('#rev').insertAdjacentHTML('afterend',`<form id="clave-pf" hidden><label for="clave-pw">Palabra para abrir</label><div><input id="clave-pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn">Abrir</button></div><p class="say" id="clave-pm" role="alert"></p></form><div id="clave-pn"><p class="nota">Este dato lo abre quien da la clase. Puedes seguir y repasar sin él.</p><button class="sub" id="clave-ps">Seguir sin el dato</button></div>`);
+const dato=()=>{const a=abierto();$('#dato').hidden=!a;if(a)$('#clave-pf').hidden=true;$('#rev').hidden=a||!$('#clave-pf').hidden;$('#clave-pn').hidden=a;$$('[data-dn]').forEach(e=>e.hidden=!a)};
+const abreDato=()=>{d.rev=1;gu();pinta()};
+$('#rev').onclick=()=>{if(pal)return abreDato();$('#clave-pf').hidden=false;$('#rev').hidden=true;$('#clave-pw').focus()};
+$('#clave-pf').onsubmit=e=>{e.preventDefault();if(hu($('#clave-pw').value)!==HW){$('#clave-pm').textContent='Esa no es la palabra.';return}pal=true;try{localStorage.setItem(KW,HW)}catch(x){}$('#clave-pw').value='';$('#clave-pm').textContent='';abreDato()};
+$('#clave-ps').onclick=()=>ve(S.indexOf($('#rev').closest('.sc'))+1);
 
 const E={ini:['Sí','No','Depende']};
 $$('[data-e]').forEach(c=>{const k=c.dataset.e;c.innerHTML=E[k].map((n,i)=>`<button class="zn" data-i="${i}">${n}</button>`).join('');$$('button',c).forEach(b=>b.onclick=()=>{d[k]=+b.dataset.i;gu();pinta()})});
@@ -248,11 +257,9 @@ Mi eslabón débil: ${L(d.deb)}
 El dato que lo muestra: ${o(d.debD)}
 Pregunta para el grupo: ${o(d.debG)}
 
-Si me piden diez veces más
+${sd(`Si me piden diez veces más
 Se rompe: ${L(d.rom)}
-Porque: ${o(d.romP)}
-
-Corregí: ${L(d.cor)}
+Porque: ${o(d.romP)}`)}Corregí: ${L(d.cor)}
 Voy a buscar: ${o(d.bus)}
 
 El proceso debe responder a lo que vendemos
