@@ -85,11 +85,17 @@ p, h1, h2 { margin: 0; }
   .puertas { flex-direction: column; }
   .puertas:hover .puerta, .puertas .puerta:hover { flex: 1; }
   .puerta { min-height: 88vh; padding-bottom: 6vh; }
-  .libro { top: 7%; width: 30%; }
-  .circ { width: 15vh; height: 15vh; }
-  .c1 { top: 8%; } .c2 { top: 15%; } .c3 { top: 22%; }
-  .postit { width: 70px; height: 70px; font-size: 10px; }
-  .pi1 { top: 10%; left: 36%; } .pi2 { top: 28%; left: 30%; } .pi3 { top: 18%; left: 52%; } .pi4 { top: 34%; left: 50%; }
-  .umbral, .onda { top: 7%; width: 60%; }
-  .hilo { inset: auto 0 auto 0; top: 0; height: 52%; }
+  /* En celular el dibujo ocupa su propio lugar y el texto va debajo: nunca se enciman, sea cual sea el alto */
+  .rotulo { margin-top: auto; }
+  .escena { position: relative; inset: auto; flex: none; height: 340px; margin: 0 -5vw 20px; }
+  .libro { top: 24px; width: 30%; max-width: 130px; }
+  .circ { width: 124px; height: 124px; }
+  .c1 { top: 24px; } .c2 { top: 92px; } .c3 { top: 160px; }
+  .postit { width: 74px; height: 74px; padding: 8px; font-size: 11px; }
+  .pi1 { top: 36px; left: 40%; } .pi2 { top: 214px; left: 22%; } .pi3 { top: 122px; left: 50%; } .pi4 { top: 234px; left: 50%; }
+  .hilo { height: 100%; }
+  .p-tanmayo { padding-top: 44px; }
+  .umbral { position: relative; flex: none; top: auto; left: auto; transform: none; align-self: center; width: min(60%, 260px); margin-bottom: 40px; }
+  .p-tanmayo:hover .umbral { transform: none; }
+  .onda { top: 44px; width: min(54%, 234px); }
 }

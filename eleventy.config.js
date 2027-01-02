@@ -34,6 +34,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/_clase-s06-s08": "clase/s06-s08" });
   eleventyConfig.ignores.add("src/_clase-s06-s08/**");
 
+  // Open Lab · GPO II: Timbuk2, capítulo para celular (página autónoma) → /open-lab/gpo-2/timbuk2/
+  // Fuente: actualizacion-clases/ops2-estrategia/2-preparacion-docente/semana-1/capitulo-movil/
+  eleventyConfig.addPassthroughCopy({ "src/_open-lab-timbuk2": "open-lab/gpo-2/timbuk2" });
+  eleventyConfig.ignores.add("src/_open-lab-timbuk2/**");
+
   // Feed RSS/Atom de Anotaciones → /feed.xml
   eleventyConfig.addPlugin(feedPlugin, {
     type: "atom",
