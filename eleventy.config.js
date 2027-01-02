@@ -29,6 +29,10 @@ export default function (eleventyConfig) {
   // Build-a-verse: Organizar(nos), edición interactiva, capítulo 1 (página autónoma) → /build-a-verse/organizarnos/capitulo-1/
   eleventyConfig.addPassthroughCopy({ "src/_build-a-verse-capitulo-1": "build-a-verse/organizarnos/capitulo-1" });
   eleventyConfig.ignores.add("src/_build-a-verse-capitulo-1/**");
+  // Build-a-verse: Organizar(nos), versión instalable (PWA, sin enlazar) → /build-a-verse/organizarnos/app/
+  // Fuente: agilidad-organizacional/post-it-world/app/instalable (gen_instalable.py)
+  eleventyConfig.addPassthroughCopy({ "src/_build-a-verse-app": "build-a-verse/organizarnos/app" });
+  eleventyConfig.ignores.add("src/_build-a-verse-app/**");
 
   // Material de clase (página autónoma, cifrada y sin enlazar) → /clase/s06-s08/
   eleventyConfig.addPassthroughCopy({ "src/_clase-s06-s08": "clase/s06-s08" });
