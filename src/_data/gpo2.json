@@ -22,11 +22,13 @@
       { "n": 6, "nombre": "Casino", "pregunta": "¿Dónde controlar sin frenar el flujo?", "enlace": "/open-lab/gpo-2/casino/", "clave": "ops2-b2-casino" },
       { "n": 7, "nombre": "Kristen's I", "pregunta": "¿Quién limita, y qué puedo prometer?", "enlace": "/open-lab/gpo-2/kristens-1/", "clave": "ops2-b2-kristens-1" },
       { "n": 8, "nombre": "Kristen's II", "pregunta": "¿Qué puedo prometer esta noche?", "enlace": "/open-lab/gpo-2/kristens-2/", "clave": "ops2-b2-kristens-2" },
-      { "n": 9, "nombre": "Tesla" }, { "n": 10, "nombre": "Hank Kolb" } ],
+      { "n": 9, "nombre": "Tesla", "pregunta": "¿Dónde conviene invertir en calidad?", "enlace": "/open-lab/gpo-2/tesla/", "clave": "ops2-b2-tesla" },
+      { "n": 10, "nombre": "Hank Kolb" } ],
       "recursos": {
         "enlaces": [
           { "caso": "Casino", "nombre": "Lucy en la fábrica de chocolates (en inglés)", "enlace": "https://www.youtube.com/watch?v=A2x8N4DjxnE" },
-          { "caso": "Kristen's I y II", "nombre": "Cómo se hacen las donas de Krispy Kreme (en inglés)", "enlace": "https://www.youtube.com/watch?v=ChqXsD5L8Ac" } ] } },
+          { "caso": "Kristen's I y II", "nombre": "Cómo se hacen las donas de Krispy Kreme (en inglés)", "enlace": "https://www.youtube.com/watch?v=ChqXsD5L8Ac" },
+          { "caso": "Tesla", "nombre": "Pruebas de choque del IIHS (en inglés)", "enlace": "https://www.youtube.com/watch?v=G8elevprV5A" } ] } },
     { "n": 3, "pregunta": "¿Qué necesita cambiar en toda la cadena?", "casos": [
       { "n": 12, "nombre": "Diagnóstico Lean" }, { "n": 13, "nombre": "Mapa de flujo de valor" }, { "n": 14, "nombre": "Cambio rápido de formato" }, { "n": 15, "nombre": "Inversión en el flujo" }, { "n": 16, "nombre": "Toyota y Kaizen" }, { "n": 17, "nombre": "Efecto látigo" }, { "n": 18, "nombre": "Fabricar o comprar" }, { "n": 19, "nombre": "Riesgo y continuidad" } ] }
   ]
