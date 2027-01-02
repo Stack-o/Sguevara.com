@@ -59,14 +59,20 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 #bar{padding-top:11px}#bar #ib{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:30px;background:var(--L);padding:0 12px;white-space:nowrap}#bar #ib svg{width:18px;height:18px;margin:0;flex:none}#ib small{font-size:13px;font-weight:500;color:var(--G)}
 #idx button{display:flex;align-items:center;gap:10px}#idx i{font-style:normal;font-size:13px;color:var(--G);width:20px;flex:none}#idx [aria-current]{background:var(--L)}
 .qres{align-self:flex-start;font-size:15px;font-weight:700;padding:5px 12px;border-radius:30px;margin-bottom:4px}.qres.sl{background:var(--C)}.qres.tp{background:var(--Y)}.cd:has(.qres){justify-content:flex-start}
+#idx h3{font-size:14px;color:var(--V);margin:16px 0 2px}#idx h3:first-child{margin-top:0}
+.tm .pr{background:var(--T);color:#fff;font-weight:900;text-align:center;padding:11px;font-size:18px}.tm .ap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tm .ap>div{background:#fff;border:2.5px solid var(--T);border-top:0;padding:10px 4px 12px;text-align:center}.tm .ap b{display:block;font-size:14px}.tm small{font-size:13px;color:var(--G)}.tm .ap p{display:flex;justify-content:center;gap:4px;margin-top:8px}.tm button{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--T);font-weight:900}.tm .ya{background:var(--C)}.tm .hoy{background:var(--Y);box-shadow:0 0 0 4px var(--V)}.tm [aria-pressed=true]{text-decoration:underline}.tm .say{margin-top:12px}
+.mi{display:grid;gap:8px}.mi p{background:#fff;color:var(--T);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.3}.mi p+p{background:var(--Y);font-weight:700}.mi small{display:block;font-size:13px;font-weight:700;color:var(--G)}.mi p+p small{color:var(--T)}
+#dato{display:grid;gap:14px}.ab{min-height:150px;border:3px dashed currentColor;border-radius:16px;font-weight:900;font-size:22px;padding:16px;width:100%}.vd{background:#fff;color:var(--T);border-radius:20px 20px 20px 4px;padding:18px;font-weight:900;font-size:23px;line-height:1.15;letter-spacing:-.02em}
+#dato .sub{justify-self:start}
 </style></head><body>
+<style>.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri .zn{min-height:78px;font-size:16px;padding:8px 4px}.esp.tr div:first-child{grid-column:1/-1;min-height:84px}.esp.tr div:last-child{background:#fff}.esp.tr b{font-size:20px}.ama .zn[aria-pressed=true]{background:var(--T);color:#fff;border-color:var(--T)}.cia .co span{color:var(--T)}.dd .nt{padding:12px;font-size:16px}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bag" viewBox="0 0 200 170"><path d="M38 62C40 4 160 4 162 62" fill="none" stroke="#17142A" stroke-width="9"/><rect x="18" y="58" width="164" height="100" rx="12" fill="#6A35C2" stroke="#17142A" stroke-width="6"/><path d="M18 66q0-8 8-8h46v62H30q-12 0-12-12z" fill="#19B8D2"/><path d="M72 58h56v62H72z" fill="#F7DF4F"/><path d="M128 58h46q8 0 8 8v42q0 12-12 12h-42z" fill="#E2197C"/><path d="M18 108q0 12 12 12h140q12 0 12-12V66q0-8-8-8H26q-8 0-8 8z" fill="none" stroke="#17142A" stroke-width="6"/><path d="M52 104v30M148 104v30" stroke="#17142A" stroke-width="11"/></symbol></svg>
 <div id="app"><main id="feed" tabindex="-1">
 
-<section class="sc" data-n="Timbuk2"><span class="t">Bloque 1 · ¿Por qué nos elige el cliente?</span>
+<section class="sc" data-n="Timbuk2" data-g="Preparar"><span class="t">Bloque 1 · ¿Por qué nos elige el cliente?</span>
 <h1>Timbuk2</h1><p class="say" style="font-size:20px">La promesa busca su operación</p>
 <div class="st"><svg class="bag" style="max-width:270px;margin:auto" role="img" aria-label="Un bolso mensajero de tres colores"><use href="#bag"/></svg></div>
-<p class="say" style="color:var(--V)">¿Qué operación necesita lo que prometemos?</p><p class="nota">Sube con el pulgar. Lo que escribes se guarda solo en este teléfono.</p></section>
+<p class="say" style="color:var(--V)">¿Qué operación necesita lo que prometemos?</p><p class="nota" id="trae" hidden></p><p class="nota">Sube con el pulgar. Lo que escribes se guarda solo en este teléfono.</p></section>
 
 <section class="sc cia" data-n="Al mirar"><span class="t">Al mirar</span><h2>Timbuk2 prepara una línea nueva de bolsos para tiendas. ¿Dónde la harías?</h2>
 <p>Todavía sin números. Lleva el bolso a un lado.</p>
@@ -82,18 +88,14 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 <div class="cd"><b>Una fábrica elegida</b>Timbuk2 revisó una decena de fábricas en China antes de elegir una. La visita cada cuatro a ocho semanas.</div>
 <div class="cd"><b>Una inquietud</b>A algunos clientes antiguos les preocupa que haya bolsos hechos en China. La demanda de los bolsos a medida sigue sólida.</div></div></div>
 <p class="nota">Resumen del caso «El tao de Timbuk2», Jacobs y Chase, cap. 2. Léelo completo antes de seguir.</p>
-<p><a href="https://miro.com/app/board/uXjVEAQBYEI=/?moveToWidget=3458764694489595680" target="_blank" rel="noopener">Abrir el caso y la lectura en Miro</a></p>
 <p><a href="https://www.youtube.com/watch?v=7FxPiriIcOg" target="_blank" rel="noopener">Ver cómo se hace un bolso</a></p></section>
 
-<section class="sc" data-n="La promesa a medida"><span class="t">La promesa · línea a medida</span><h2>¿Qué compra quien diseña su propio bolso?</h2>
-<div class="st" style="gap:14px"><label class="nt">Elige Timbuk2 por…<textarea data-k="mGana"></textarea></label><label class="nt b">Ni lo consideraría si…<textarea data-k="mCal"></textarea></label></div>
-<p class="nota">Apóyate en una frase del caso.</p><button class="sub" data-a="pan" data-i="0">¿Te trabas?</button></section>
+<section class="sc" data-n="Dos promesas"><span class="t">Calificar y ganar</span><h2>¿Es el mismo cliente? ¿Es la misma promesa?</h2>
+<p class="say">Quien diseña su propio bolso</p><div class="two dd"><label class="nt b">Ni lo mira si…<textarea data-k="mCal"></textarea></label><label class="nt">Lo elige por…<textarea data-k="mGana"></textarea></label></div>
+<p class="say">Quien toma uno ya hecho en una tienda</p><div class="two dd"><label class="nt b">Ni lo mira si…<textarea data-k="nCal"></textarea></label><label class="nt">Lo elige por…<textarea data-k="nGana"></textarea></label></div>
+<button class="sub" data-a="caf">¿Te trabas?</button></section>
 
-<section class="sc" data-n="La promesa de la línea nueva"><span class="t">La promesa · línea nueva</span><h2>¿Y quien toma un bolso ya hecho en una tienda?</h2>
-<div class="st" style="gap:14px"><label class="nt">Elige Timbuk2 por…<textarea data-k="nGana"></textarea></label><label class="nt b">Ni lo consideraría si…<textarea data-k="nCal"></textarea></label></div>
-<p class="say">¿Es el mismo cliente? ¿Es la misma promesa?</p><button class="sub" data-a="pan" data-i="0">¿Te trabas?</button></section>
-
-<section class="sc lil" data-n="Dónde entra el pedido"><span class="t">La operación</span><h2>¿En qué momento se sabe para quién es el bolso?</h2>
+<section class="sc lil" data-n="Dónde entra el pedido"><span class="t">El flujo</span><h2>¿En qué momento se sabe para quién es el bolso?</h2>
 <div class="seg" id="lin1"><button data-l="m">A medida</button><button data-l="n">Línea nueva</button></div>
 <p id="cadT" class="say">Toca un espacio entre dos pasos y pon ahí el pedido.</p><div id="cad"></div>
 <div class="ley"><span><i style="background:var(--Y)"></i>Se hace sin saber quién compra</span><span><i style="background:var(--C)"></i>Se hace para alguien con nombre</span></div>
@@ -104,41 +106,46 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 <p class="nota"><b style="color:#B8105F">●</b> A medida &nbsp; <b style="color:var(--V)">●</b> Línea nueva. El caso no trae estos datos: son tu inferencia.</p>
 <label class="nt d">Si las dos compartieran una sola fábrica, ¿qué pasaría?<textarea data-k="una"></textarea></label><button class="sub" data-a="pan" data-i="2">¿Te trabas?</button></section>
 
-<section class="sc ama" data-n="El dato que falta"><span class="t">La evidencia</span><h2>La promesa también tiene que poder pagarse.</h2>
-<div class="st" style="gap:14px"><p class="say" style="font-size:21px">12.000 bolsos al año, durante 50 semanas.</p><p>Son bolsos estandarizados para tiendas. Los costos llegan por hora, por año, por viaje o en porcentaje. Llévalos todos a dólares por bolso.</p><p>El teléfono solo suma lo que tú escribes. No te dirá si está bien: compáralo con tu grupo.</p></div>
-<p class="nota">Simulación con cifras ilustrativas. El caso original no publica costos.</p></section>
+<section class="sc" data-n="Hacerla en San Francisco"><span class="t">US$ por bolso</span><h2>Hacerla en San Francisco</h2><p>12.000 bolsos al año, durante 50 semanas. Lleva todo a dólares por bolso.</p><div id="cS" style="display:grid;gap:11px"></div><p class="tot"><span>Tu total</span><b id="tS"></b></p><p class="nota">Cifras ilustrativas: el caso no publica costos. El teléfono solo suma lo que escribes.</p><button class="sub" data-a="moc" data-i="0">¿Te trabas?</button></section>
 
-<section class="sc" data-n="Hacerla en San Francisco"><span class="t">US$ por bolso</span><h2>Hacerla en San Francisco</h2><div id="cS" style="display:grid;gap:11px"></div><p class="tot"><span>Tu total</span><b id="tS"></b></p><button class="sub" data-a="moc" data-i="0">¿Te trabas?</button></section>
+<section class="sc" data-n="Comprarla a China"><span class="t">US$ por bolso</span><h2>Comprarla a la fábrica de China</h2><p>Los mismos 12.000 bolsos, durante 50 semanas.</p><div id="cN" style="display:grid;gap:11px"></div><p class="tot"><span>Tu total</span><b id="tN"></b></p><button class="sub" data-a="moc" data-i="3">¿Te trabas?</button></section>
 
-<section class="sc" data-n="Comprarla a China"><span class="t">US$ por bolso</span><h2>Comprarla a la fábrica de China</h2><div id="cN" style="display:grid;gap:11px"></div><p class="tot"><span>Tu total</span><b id="tN"></b></p><button class="sub" data-a="moc" data-i="3">¿Te trabas?</button></section>
+<section class="sc ama" data-n="Decide"><span class="t">Decide con lo que sabes hoy</span><h2>La línea nueva se hace en…</h2>
+<div class="two" id="fin"><button class="zn" data-v="San Francisco">San Francisco</button><button class="zn" data-v="China">China</button></div>
+<div id="b1" style="display:grid;gap:12px"></div><div class="ley"><span><i style="background:var(--C)"></i>Fabricar el bolso</span><span><i style="background:var(--T)"></i>Lo demás, hasta que se vende</span></div><p class="say" id="dif"></p>
+<label class="nt" style="background:#fff">La promesa de esta línea necesita…<textarea data-k="dPor"></textarea></label><label class="nt" style="background:#fff">Lo sostengo con este número…<textarea data-k="dNum"></textarea></label><label class="nt" style="background:#fff">Pesa, pero no aparece en las barras…<textarea data-k="fuera"></textarea></label></section>
 
-<section class="sc" data-n="Tus dos totales"><span class="t">La evidencia</span><h2>¿Qué estás pagando en cada lugar?</h2>
-<div class="st" style="gap:16px"><div id="b1" style="display:grid;gap:16px"></div><div class="ley"><span><i style="background:var(--C)"></i>Fabricar el bolso</span><span><i style="background:var(--T)"></i>Lo demás, hasta que se vende</span></div><p class="say" id="dif"></p></div>
-<label class="nt c">¿Qué pesa en esta decisión y no aparece en las barras?<textarea data-k="fuera"></textarea></label></section>
-
-<section class="sc osc" data-n="Qué tendría que cambiar"><span class="t">Pon a prueba tu cuenta</span><h2>¿Qué tendría que pasar para que cambies de lugar?</h2>
+<section class="sc osc" data-n="Hasta dónde se sostiene"><span class="t">Pon a prueba tu decisión</span><h2>¿Hasta dónde se sostiene?</h2>
 <div class="chs" id="sup"></div><div><p class="big" id="sv"></p><input type="range" id="sr" min="0" max="100" aria-label="Valor del supuesto"><p class="nota" id="sh"></p></div>
 <div id="b2" style="display:grid;gap:12px"></div><p class="say" id="sm" aria-live="polite"></p>
-<label class="nt">¿Qué tan probable te parece? ¿Por qué?<textarea data-k="prob"></textarea></label></section>
+<label class="nt">Cambiaría de decisión si…<textarea data-k="dCam"></textarea></label></section>
 
-<section class="sc cia" data-n="Una clienta antigua"><span class="t">De vuelta a la promesa</span><h2>Una clienta de hace diez años ve la línea nueva y pregunta:</h2>
+<section class="sc lil" data-n="Un dato nuevo" data-g="Plenaria"><span class="t">En la plenaria</span><h2>Ya decidiste. Ahora llega un dato nuevo.</h2>
+<button class="ab" id="rev">Abrir el dato</button>
+<div id="dato" hidden><p class="vd">La fábrica china ofrece hacer también los bolsos a medida: 40 % más baratos de fabricar, en 5 semanas.</p><p>Cada bolso a medida se vende a US$ 120.</p>
+<b>San Francisco</b><label class="co"><span><b>Costo total</b>US$ 48 de fabricar y 10 de envío</span><input inputmode="decimal" autocomplete="off" data-c="v_s" placeholder="0,00"></label><b>China</b><label class="co"><span><b>Fabricar</b>40 % menos que US$ 48</span><input inputmode="decimal" autocomplete="off" data-c="v_f" placeholder="0,00"></label><label class="co"><span><b>Arancel</b>8 % sobre lo que cuesta fabricar en China</span><input inputmode="decimal" autocomplete="off" data-c="v_a" placeholder="0,00"></label><label class="co"><span><b>Lo demás</b>US$ 14 de envío, 1,50 de control y 1,71 de devoluciones</span><input inputmode="decimal" autocomplete="off" data-c="v_o" placeholder="0,00"></label>
+<p class="say" id="vt"></p><div><p>¿Y si no todos aceptan el cambio?</p><p class="big" id="cv"></p><input type="range" id="cr" min="0" max="40" step="0.5" aria-label="Clientes que se irían, de cada cien"></div><div id="b3" style="display:grid;gap:10px"></div><p class="say" id="cm2" aria-live="polite"></p>
+<p class="say">Los bolsos a medida se hacen en…</p><div class="tri" id="med"><button class="zn" data-v="San Francisco">San Francisco</button><button class="zn" data-v="China">China</button><button class="zn" data-v="Una prueba pequeña">Primero, una prueba</button></div>
+<label class="nt">Mantengo o cambio porque…<textarea data-k="nuM"></textarea></label></div></section>
+
+<section class="sc cia" data-n="Una clienta antigua"><span class="t">De vuelta a la promesa</span><h2>Una clienta de hace diez años se entera y pregunta:</h2>
 <div class="st"><p style="background:#fff;border-radius:20px 20px 20px 4px;padding:18px;font-weight:900;font-size:25px;line-height:1.12;letter-spacing:-.02em">—¿Esto sigue siendo un Timbuk2?</p></div>
-<label class="nt">Le responderías…<textarea data-k="clienta"></textarea></label><p class="nota">Situación imaginada a partir de la inquietud que cuenta el caso. Tu respuesta tiene que servir para el lugar que elijas.</p></section>
+<label class="nt">Le responderías…<textarea data-k="clienta"></textarea></label><p class="nota">Situación imaginada a partir de la inquietud que cuenta el caso. Tu respuesta tiene que servir para lo que decidiste.</p></section>
 
-<section class="sc" data-n="Decide"><span class="t">Decide</span><h2>La línea nueva se hace en…</h2>
-<div class="two" id="fin"><button class="zn" data-v="San Francisco">San Francisco</button><button class="zn" data-v="China">China</button></div>
-<label class="nt">Porque la promesa de esta línea necesita…<textarea data-k="dPor"></textarea></label><label class="nt b">El número que la sostiene<textarea data-k="dNum"></textarea></label><label class="nt c">Mi supuesto clave<textarea data-k="dSup"></textarea></label><label class="nt d">Cambiaría de decisión si…<textarea data-k="dCam"></textarea></label></section>
-
-<section class="sc vio" data-n="Al volver a mirar"><span class="t">Al volver a mirar</span><h2 id="vh"></h2>
-<div class="esp"><div><span>Al mirar</span><b id="v1"></b></div><div><span>Ahora</span><b id="v2"></b></div></div><p class="nota" id="vp"></p>
+<section class="sc vio" data-n="Al volver a mirar" data-g="Conectar"><span class="t">Al volver a mirar</span><h2 id="vh"></h2>
+<div class="esp tr"><div><span>Línea nueva, al mirar</span><b id="v1"></b></div><div><span>Línea nueva, ahora</span><b id="v2"></b></div><div><span>A medida</span><b id="v3"></b></div></div><p class="nota" id="vp"></p>
 <div class="st"><label class="nt">¿Qué ves ahora que al principio no veías?<textarea data-k="veo"></textarea></label></div></section>
+
+<section class="sc lil" data-n="El tablero maestro"><span class="t">Tablero maestro · bloque 1</span><h2>La promesa configura la operación.</h2>
+<div class="tm" data-tm="2"></div><div class="mi"><p><small>Lo que confundíamos</small>Una fábrica para todo, y fabricar donde sale más barato</p><p><small>Costo de fabricar ≠ costo total</small>Una configuración por promesa, medida con su costo total</p></div>
+<label class="nt" style="background:#fff">¿Cuánto de lo que se ahorra al fabricar queda cuando el bolso llega al cliente?<span id="aho" style="display:block;font-weight:500;font-size:16px;margin-top:6px"></span><textarea data-k="tmq"></textarea></label></section>
 
 <section class="sc ama" data-n="Tu emprendimiento"><span class="t">Tu emprendimiento</span><h2>Tu promesa también busca su operación.</h2>
 <div class="st" style="gap:14px"><label class="nt" style="background:#fff">Me eligen por…<textarea data-p="elige"></textarea></label><label class="nt" style="background:#fff">Por eso renuncio a…<textarea data-p="renuncia"></textarea></label><label class="nt" style="background:#fff">Y necesito una operación que…<textarea data-p="opera"></textarea></label></div>
-<p class="nota">Guarda estas frases: las necesitarás para armar la cadena de tu emprendimiento, al final del bloque.</p></section>
+</section>
 
-<section class="sc" data-n="Para la plenaria"><span class="t">Para la plenaria</span><h2>Compáralo con tu grupo y lleguen con una posición.</h2>
-<div id="res"></div><button class="btn" id="cop">Copiar mi resumen</button><p class="nota" id="cm" aria-live="polite">Copia el resumen antes de cambiar de teléfono o borrar el navegador.</p>
+<section class="sc" data-n="Lo que te llevas"><span class="t">Lo que te llevas</span><h2>El costo salió de la operación. ¿Y si el precio se fija antes que el producto?</h2>
+<p class="nota">Esa pregunta abre IKEA. Las dos líneas de Timbuk2 vuelven en Producto y proceso.</p><div id="res"></div><button class="btn" id="cop">Copiar mi resumen</button><p class="nota" id="cm" aria-live="polite">Copia el resumen antes de cambiar de teléfono o borrar el navegador.</p>
 <a class="btn" href="/open-lab/gpo-2/">Volver a los casos</a><button class="sub" id="bor">Borrar lo que escribí</button></section>
 </main>
 <nav id="bar" aria-label="Recorrido"><a href="/open-lab/gpo-2/" aria-label="Volver a todos los casos">Casos</a><button id="ib" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>Menú</span><small id="nPant"></small></button><div id="pg"><i></i></div><button id="up" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button id="dn" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></nav>
@@ -163,14 +170,29 @@ const fe=$('#feed'),S=$$('.sc');let ac=0;
 const ve=i=>{const s=S[Math.max(0,Math.min(S.length-1,i))];fe.scrollTo({top:s.offsetTop,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const mira=()=>{const y=fe.scrollTop+fe.clientHeight*.4;ac=S.reduce((a,s,i)=>s.offsetTop<=y?i:a,0);$('#pg i').style.width=ac/(S.length-1)*100+'%';$('#nPant').textContent=`${ac+1} de ${S.length}`};fe.onscroll=mira;
 $('#up').onclick=()=>ve(ac-1);$('#dn').onclick=()=>ve(ac+1);
-$('#ib').onclick=()=>{abre(`<h2>¿A dónde quieres ir?</h2><button class="btn" id="irIni">↑ Ir al principio</button><div id="idx">${S.map((s,i)=>`<button data-i="${i}" ${i===ac?'aria-current="true"':''}><i>${i+1}</i>${s.dataset.n}</button>`).join('')}</div>`);$('#irIni').onclick=()=>{dlg.close();ve(0)};$$('#idx button').forEach(b=>b.onclick=()=>{dlg.close();ve(+b.dataset.i)})};
+$('#ib').onclick=()=>{abre(`<h2>¿A dónde quieres ir?</h2><button class="btn" id="irIni">↑ Ir al principio</button><div id="idx">${S.map((s,i)=>`${s.dataset.g?`<h3>${s.dataset.g}</h3>`:''}<button data-i="${i}" ${i===ac?'aria-current="true"':''}><i>${i+1}</i>${s.dataset.n}</button>`).join('')}</div>`);$('#irIni').onclick=()=>{dlg.close();ve(0)};$$('#idx button').forEach(b=>b.onclick=()=>{dlg.close();ve(+b.dataset.i)})};
 $('#cop').onclick=async()=>{const t=$('#res').textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const r=document.createRange();r.selectNodeContents($('#res'));const g=getSelection();g.removeAllRanges();g.addRange(r);try{ok=document.execCommand('copy')}catch(e){}}$('#cm').textContent=ok?'Copiado. Pégalo en el chat de tu grupo.':'No se pudo copiar. El texto quedó seleccionado: cópialo a mano.'};
 $('#bor').onclick=()=>{abre('<h2>¿Borrar lo que escribiste?</h2><p>Se borra lo de este caso y las frases de tu emprendimiento en este teléfono. No se puede recuperar.</p><button class="btn" id="si">Sí, borrar</button>');$('#si').onclick=()=>{try{localStorage.removeItem(K);localStorage.removeItem(KP)}catch(e){}p={};$$('textarea,[data-c]').forEach(a=>{a.value='';if(a.tagName==='TEXTAREA')a.style.height=''});alBorrar();dlg.close();$('#cm').textContent='Listo, se borró.'}};
+
+/* andamio 1 · calificar y ganar (mismo texto que _generadores/andamios/contenido.py, and01) */
+const CAF=[['Ponte de cliente','Cerca de tu oficina hay tres cafeterías. Las tres son limpias, abren temprano y cobran parecido.','¿Cuál eliges?'],['Lo que te deja en la lista','Si una está sucia, ni la miras. Pero estar limpia no hace que la elijas: las tres lo están.','¿Qué te hace elegir?'],['Lo que inclina la elección','Tienes diez minutos y una de ellas entrega en dos. Vas a esa.','¿Todos eligen igual?'],['Otro cliente, otra razón','Quien va a reunirse una hora busca mesa y silencio. Que entreguen en dos minutos le da igual.','¿Se puede ganar con los dos?'],['Elegir es renunciar','Entregar en dos minutos pide menú corto y pocas mesas. Lo mismo que gana a un cliente pierde al otro.','']];
+const caf=k=>`<div class="hs" tabindex="0" aria-label="Cinco tarjetas. Desliza de lado">${CAF.map(([t,x,q])=>`<div class="${k}"><b>${t}</b><span>${x}</span>${q?`<span style="color:var(--V);font-weight:700">${q}</span>`:''}</div>`).join('')}</div>`;
+$$('[data-caf]').forEach(e=>e.innerHTML=caf('cd'));
+const cafe=()=>`<h2>La cafetería</h2>${caf('pz')}<p class="say">Calificar te deja en la lista. Ganar hace que te elijan.</p>`;
+
+/* tablero maestro del bloque 1: la promesa sobre tres apoyos (_generadores/tablero-maestro/gen_bloque1.py) */
+const TM=[['Proveedores','¿En qué decidimos competir?'],['Timbuk2','¿Qué operación necesita nuestra promesa?'],['IKEA','¿Cómo hacemos económicamente viable esa promesa?'],['Pizza USA','¿Cómo convertimos la promesa en desempeño?'],['Producto y proceso','¿Qué proceso puede sostener ese desempeño?']];
+$$('[data-tm]').forEach(e=>{const h=+e.dataset.tm;e.innerHTML=`<div class="pr">La promesa al mercado</div><div class="ap">${[['Competitiva','Elegir',[1]],['Viable','Diseñar',[2,3]],['Realizable','Cumplir',[4,5]]].map(([a,b,n])=>`<div><b>${a}</b><small>${b}</small><p>${n.map(i=>`<button data-i="${i}" class="${i===h?'hoy':i<h?'ya':''}" aria-label="${i}. ${TM[i-1][0]}">${i}</button>`).join('')}</p></div>`).join('')}</div><p class="say" aria-live="polite"></p>`;
+const q=i=>{$('.say',e).textContent=`${i} · ${TM[i-1][0]}: ${TM[i-1][1]}`;$$('button',e).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};$$('button',e).forEach(b=>b.onclick=()=>q(+b.dataset.i));q(h)});
+
+/* plenaria: la variable del día queda cerrada hasta que alguien la abre */
+const dato=()=>{$('#dato').hidden=!d.rev;$('#rev').hidden=!!d.rev};
+$('#rev').onclick=()=>{d.rev=1;gu();pinta()};
 
 /* elegir lugar */
 const bol=$('#bolsa');
 const lado=()=>bol.style.transform=d.ini?`translateX(${d.ini==='China'?'':'-'}88px)`:'';
-[['ini','ini'],['fin','fin']].forEach(([id,k])=>$$('#'+id+' button').forEach(b=>b.onclick=()=>{d[k]=b.dataset.v;gu();pinta()}));
+[['ini','ini'],['fin','fin'],['med','med']].forEach(([id,k])=>$$('#'+id+' button').forEach(b=>b.onclick=()=>{d[k]=b.dataset.v;gu();pinta()}));
 {let x0=null;bol.onpointerdown=e=>{x0=e.clientX;bol.setPointerCapture(e.pointerId);bol.classList.add('mv')};
 bol.onpointermove=e=>{if(x0!==null)bol.style.transform=`translateX(${Math.max(-100,Math.min(100,e.clientX-x0))}px)`};
 const so=e=>{if(x0===null)return;const v=e.clientX-x0;x0=null;bol.classList.remove('mv');if(e.type==='pointerup'&&Math.abs(v)>35)d.ini=v>0?'China':'San Francisco';gu();pinta()};bol.onpointerup=so;bol.onpointercancel=so}
@@ -207,12 +229,23 @@ $('#sup').innerHTML=SU.map((x,i)=>`<button data-i="${i}">${x.n}</button>`).join(
 const ponS=i=>{su=i;const x=SU[i];sr.min=x.a;sr.max=x.z;sr.step=x.s;sr.value=sv[i];pinta()};
 $$('#sup button').forEach(b=>b.onclick=()=>ponS(+b.dataset.i));sr.oninput=()=>{sv[su]=+sr.value;pinta()};
 
+/* dato nuevo: margen por cada 100 clientes de hoy, con los números que escribe el alumno */
+const cr=$('#cr');cr.value=d.pc||0;cr.oninput=()=>{d.pc=+cr.value;gu();pinta()};
+const nuevo=()=>{const [s,f,a,r]=['v_s','v_f','v_a','v_o'].map(k=>num(d.c[k])),x=d.pc||0,ok=[s,f,a,r].every(v=>v!==null),c=f+a+r;
+ $('#cv').textContent=`Se van ${f0(x)} de cada 100`;$('#vt').textContent=ok?`Con tus números: San Francisco US$ ${f2(s)} · China US$ ${f2(c)}`:'Completa las cuatro casillas.';
+ const A=ok?(120-s)*100:0,B=ok?(120-c)*(100-x):0,m=Math.max(A,B,1);
+ $('#b3').innerHTML=ok?[['San Francisco',A,'var(--M)'],['China',B,'var(--V)']].map(([n,v,k])=>`<div class="br"><div><span>${n}</span><span>US$ ${f0(Math.round(v))}</span></div><div class="bb"><i style="width:${Math.max(0,v)/m*100}%;background:${k}"></i></div></div>`).join('')+'<p style="font-size:14px">Lo que queda por cada 100 clientes de hoy.</p>':'';
+ $('#cm2').textContent=!ok?'':Math.abs(A-B)<1?'Da lo mismo.':`Aquí queda más en ${A>B?'San Francisco':'China'}.`};
+
 const falta=n=>`Te ${n===1?'falta 1 costo':`faltan ${n} costos`} por escribir.`;
 const pinta=()=>{
+ dato();nuevo();$$('#med button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===d.med));$('#v3').textContent=d.med||'Sin decidir';
+ {const e=(p.elige||'').trim(),t=$('#trae');t.hidden=!e;t.textContent=e?`De Proveedores traes: «Me eligen por ${e}».`:''}
  $$('#ini button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===d.ini));$$('#fin button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===d.fin));lado();
  $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));cadena();
  const s=suma('S'),n=suma('N'),fa=s.n+n.n;$('#tS').textContent=f2(s.t);$('#tN').textContent=f2(n.t);
  $('#b1').innerHTML=barras(s,n);$('#dif').textContent=fa?falta(fa)+' Las barras todavía están incompletas.':`Entre tus dos totales hay US$ ${f2(Math.abs(s.t-n.t))} por bolso.`;
+ $('#aho').textContent=fa?'':`Con tus números: al fabricar, la diferencia es US$ ${f2(Math.abs(s.fa-n.fa))}. Al llegar al cliente, US$ ${f2(Math.abs(s.t-n.t))}.`;
  const x=SU[su],v=sv[su],F=x.F(v/x.b),s2={...suma('S',F),osc:1},n2=suma('N',F);
  $$('#sup button').forEach((b,i)=>b.setAttribute('aria-pressed',i===su));$('#sv').textContent=x.u(v);sr.setAttribute('aria-valuetext',x.u(v));$('#sh').textContent=x.h;$('#b2').innerHTML=barras(s2,n2);
  $('#sm').textContent=fa?falta(fa)+' Complétalos para probar.':(Math.sign(s2.t-n2.t)!==Math.sign(s.t-n.t)?'Aquí cambia cuál de tus totales es menor.':'El orden de tus totales no cambia.');
@@ -221,21 +254,26 @@ const pinta=()=>{
  const pd=l=>{const q=d.ped[l];return q?`entre «${CAD[l][q-1]}» y «${CAD[l][q]}»`:'—'},o=v=>(v||'').trim()||'—';
  $('#res').textContent=`TIMBUK2 · MI POSICIÓN
 
-Decisión: ${o(d.fin)}
+Línea nueva, al mirar: ${o(d.ini)}
+Línea nueva, ahora: ${o(d.fin)}
 La promesa necesita: ${o(d.dPor)}
-Número que la sostiene: ${o(d.dNum)}
-Supuesto clave: ${o(d.dSup)}
-Cambiaría si: ${o(d.dCam)}
-
+Lo sostengo con: ${o(d.dNum)}
 Mis totales por bolso${fa?' (incompletos)':''}: San Francisco US$ ${f2(s.t)} · China US$ ${f2(n.t)}
 Fuera de la cuenta: ${o(d.fuera)}
+Cambiaría si: ${o(d.dCam)}
 
-A medida · lo eligen por: ${o(d.mGana)}
-Línea nueva · la eligen por: ${o(d.nGana)}
+Dos promesas
+A medida: califica ${o(d.mCal)} · gana ${o(d.mGana)}
+Línea nueva: califica ${o(d.nCal)} · gana ${o(d.nGana)}
 El pedido entra, a medida: ${pd('m')}
 El pedido entra, línea nueva: ${pd('n')}
 
-Al principio elegí: ${o(d.ini)}
+Con el dato nuevo
+A medida se hace en: ${o(d.med)}
+Porque: ${o(d.nuM)}
+
+La promesa configura la operación
+Lo que queda del ahorro: ${o(d.tmq)}
 Lo que ahora veo: ${o(d.veo)}
 
 Mi emprendimiento
@@ -246,9 +284,9 @@ Necesito una operación que: ${o(p.opera)}`};
 /* andamios: siempre con otro producto */
 const PAN=[['¿Por qué eligen a cada una?','<small>Una panadería con dos líneas</small><b>Tortas por encargo</b><p>La eligen por el diseño a pedido y el sabor.</p><p>Queda fuera si no llega el día de la fiesta.</p><b>Pan del día</b><p>Lo eligen por precio y cercanía.</p><p>Queda fuera si no está fresco a la hora.</p>'],['¿Cuándo entra el pedido?','<small>La misma panadería</small><b>Tortas por encargo</b><p>Primero alguien encarga. Después se bate, se hornea y se decora para esa persona.</p><b>Pan del día</b><p>Se hornea de madrugada. El cliente aparece después y toma lo que hay en la vitrina.</p>'],['¿Cómo trabaja cada línea?','<small>La misma panadería</small><b>Tortas por encargo</b><p>Pocas por día y todas distintas. Mucho trabajo a mano. Casi nada terminado en espera.</p><b>Pan del día</b><p>Miles iguales por tanda. Amasadora y horno grandes. Pan en la vitrina.</p>']];
 const MOC=[['Por hora','1,5 horas a US$ 20 la hora',['Cada hora cuesta US$ 20.','Cada mochila usa 1,5 horas.','1,5 × 20'],'US$ 30'],['Por año','Una máquina: US$ 60.000 al año',['La máquina sirve para todas las mochilas del año.','Son 6.000 mochilas.','60.000 ÷ 6.000'],'US$ 10'],['Por viaje','5 viajes al año, a US$ 2.400 cada uno',['Todos los viajes: 5 × 2.400 = 12.000 al año.','Se reparten entre 6.000 mochilas.','12.000 ÷ 6.000'],'US$ 2'],['En porcentaje','Arancel de 10 % sobre US$ 30',['10 % es 0,10.','30 × 0,10'],'US$ 3'],['Por tiempo de espera','5 semanas, a 20 % anual sobre US$ 30',['Un año entero de espera: 30 × 0,20 = US$ 6.','Solo espera 5 de las 50 semanas: 5 ÷ 50 = 0,10 del año.','6 × 0,10'],'US$ 0,60']];
-$$('[data-a]').forEach(b=>b.onclick=()=>{const m=b.dataset.a==='moc';abre(m?`<h2>Todo a costo por unidad</h2><p>Practica con otro producto: 6.000 mochilas al año, durante 50 semanas. Son ejemplos sueltos, no los sumes.</p><div class="hs" tabindex="0">${MOC.map(x=>`<div class="pz"><small>${x[0]}</small><b>${x[1]}</b>${x[2].map(y=>`<p>${y}</p>`).join('')}<span class="r">${x[3]}</span></div>`).join('')}</div><p class="nota">Desliza de lado. Cifras ilustrativas.</p>`:`<h2>${PAN[+b.dataset.i][0]}</h2><div class="pz" style="background:var(--L);border-radius:14px;padding:18px">${PAN[+b.dataset.i][1]}</div><p class="say">Ahora vuelve a Timbuk2. ¿En qué se parece y en qué no?</p>`,+b.dataset.i)});
+$$('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='caf')return abre(cafe());const m=b.dataset.a==='moc';abre(m?`<h2>Todo a costo por unidad</h2><p>Practica con otro producto: 6.000 mochilas al año, durante 50 semanas. Son ejemplos sueltos, no los sumes.</p><div class="hs" tabindex="0">${MOC.map(x=>`<div class="pz"><small>${x[0]}</small><b>${x[1]}</b>${x[2].map(y=>`<p>${y}</p>`).join('')}<span class="r">${x[3]}</span></div>`).join('')}</div><p class="nota">Desliza de lado. Cifras ilustrativas.</p>`:`<h2>${PAN[+b.dataset.i][0]}</h2><div class="pz" style="background:var(--L);border-radius:14px;padding:18px">${PAN[+b.dataset.i][1]}</div><p class="say">Ahora vuelve a Timbuk2. ¿En qué se parece y en qué no?</p>`,+b.dataset.i)});
 
-const alBorrar=()=>{d={ped:{},dim:{m:{},n:{}},c:{}};L='m';sv=SU.map(x=>x.b);dims();ponS(0)};
+const alBorrar=()=>{d={ped:{},dim:{m:{},n:{}},c:{}};L='m';cr.value=0;sv=SU.map(x=>x.b);dims();ponS(0)};
 dims();ponS(0);
 
 $$('textarea').forEach(a=>{if(a.value)alto(a)});mira();
