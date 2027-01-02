@@ -123,7 +123,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:0;backg
 
 @media(max-height:680px){.sc{padding-top:calc(21px + var(--st))}}
 /* Tu recorrido: las palabras vivas del menú de cada capítulo, en vertical */
-.rec{--tx:#17142A;--pr:#6A35C2;--af:#C9155F;color:var(--tx)}#libro.rec{height:max(470px,56vh);position:relative;border-radius:14px;transition:background .35s;padding:4px 0}#recorrido{transition:background .35s;padding-bottom:calc(62px + var(--sb))}.rec.noche{--tx:#fff;--pr:#D9C9FF;--af:#FF9CC8}
+.rec{--tx:#17142A;--pr:#6A35C2;--af:#C9155F;color:var(--tx)}#recorrido{transition:background .35s;padding-bottom:calc(62px + var(--sb))}.rec.noche{--tx:#fff;--pr:#D9C9FF;--af:#FF9CC8}
 .rec>svg{position:absolute;inset:0;width:100%;height:100%}.rec ol{list-style:none;padding:0;margin:0;height:100%;display:flex;flex-direction:column-reverse;position:relative}.rec li{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;position:relative;gap:3px}
 .rec small{font-size:13px;font-weight:700;line-height:1.1;color:var(--pr)}.rec li>em{font-style:normal;font-size:12.5px;font-weight:700;line-height:1.1;color:var(--af);white-space:nowrap}.rec .pa{font-weight:900;font-size:22px;letter-spacing:-.045em;line-height:1.1;display:flex;align-items:center;height:25px;align-self:flex-start;position:relative;white-space:nowrap}
 .rec button{touch-action:none;color:inherit}.rec .viv{position:absolute;right:0;top:50%;transform:translateY(-50%)}
@@ -132,6 +132,12 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:0;backg
 .rec .per{overflow:hidden}.rec .per button{position:absolute;left:49%;right:0;top:0;bottom:0;background:#E2197C;color:#fff;font-size:14px;text-align:right;padding-right:4px;transition:transform .12s}
 .rec .con span{transition:transform .45s,color .45s;display:inline-block;position:relative;z-index:1}.rec .con span:nth-child(2n){color:#6A35C2}.rec .con span:nth-child(3n){color:#E2197C}.rec.noche .con span:nth-child(2n){color:#D9C9FF}.rec.noche .con span:nth-child(3n){color:#FF9CC8}.rec .con i{position:absolute;left:-5%;width:110%;height:4px;background:#19B8D2;top:52%;opacity:.55}.rec .con.des span:nth-child(2n){transform:translateY(-.3em) rotate(-9deg)}.rec .con.des span:nth-child(3n){transform:translateY(.3em) rotate(8deg)}.rec .con.des span:nth-child(5n){transform:translateY(-.2em) rotate(12deg)}
 .rec .pis{width:104px;height:42px;border-bottom:2px solid currentColor}.rec .pis i{position:absolute;width:11px;height:11px;border-radius:50%;bottom:4px;margin-left:-5.5px}.rec .mn{position:absolute;min-width:22px;height:22px;background:#F7DF4F;color:#17142A;font-weight:900;font-size:13px;display:grid;place-items:center;transform:rotate(-6deg);left:10px;top:0;z-index:1}
+.rec li:first-child>em,.rec li:first-child>small{white-space:normal;max-width:200px}
+/* menú del libro: número, pregunta e ícono */
+.idx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.idx li{flex:1;display:flex;min-height:66px}.idx button{display:grid;grid-template-columns:54px minmax(0,1fr) 40px;gap:0 6px;align-items:center;width:100%;text-align:left;color:var(--V)}
+.idx b{font-weight:900;font-size:66px;line-height:.72;letter-spacing:-.06em;height:.72em;color:var(--T)}.idx span{font-weight:800;font-size:19.5px;line-height:1.14;letter-spacing:-.025em;text-wrap:balance}
+.idx svg{width:40px;height:40px;color:#E2197C}.idx .luego b{color:#C6C0D6}.idx .luego svg{color:#A9A1BE}
+@media(max-width:380px){.idx button{grid-template-columns:46px minmax(0,1fr) 34px}.idx b{font-size:56px}.idx span{font-size:17.5px}.idx svg{width:34px;height:34px}}@media(max-height:640px){.idx li{min-height:54px}}
 @media(max-width:380px){.rec li>em{font-size:11.3px}.rec small{font-size:12px}.rec .pis,.rec .tab{width:84px}}
 
 /* bloque final */
@@ -432,7 +438,7 @@ Que la semana se acomodara tomó un mes.</p></section>
 
 <div id="velo"></div>
 <div class="hoja" id="hmapa" role="dialog" aria-label="Mapa"><div class="asa"><h2>¿A dónde quieres ir?</h2></div>
- <div class="cu"><div id="vcap"><div id="red"></div><p class="nota">En gris, el índice. En violeta, el camino que hiciste tú.</p></div><div id="libro" class="rec" hidden></div></div>
+ <div class="cu"><div id="vcap"><div id="red"></div><p class="nota">En gris, el índice. En violeta, el camino que hiciste tú.</p></div><ol id="libro" class="idx" hidden></ol></div>
  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-v="cap">Este capítulo</button><button role="tab" aria-selected="false" data-v="lib">Todo el libro</button></div>
  <div class="pie"><button id="mano">Uso la mano izquierda</button><button id="cero">Borrar mi camino</button></div><div class="pie"><button id="esc">Versión de escritorio</button><button id="pvib">Probar la vibración</button></div><div class="pie"><span id="rvib" aria-live="polite"></span></div></div>
 <div class="hoja" id="hretrato" role="dialog" aria-label="Tu retrato"><div class="asa"><h2>Retrato de tu organización</h2></div><div class="cu"></div><button class="cta" id="fin">Mira el camino que hiciste</button></div>
@@ -572,7 +578,7 @@ function abreMapa(){const P=i=>[E[i].m[0],E[i].m[1]/ALTO*100],L=(a,b)=>{const[x1
   E.map((e,i)=>`<button data-i="${i}" class="${i===cur?'a':camino.includes(i)?'v':''}" style="left:${e.m[0]}%;top:${e.m[1]}px">${e.n}</button>`).join('');
  $$('#red button').forEach(b=>b.onclick=()=>salta(+b.dataset.i));abre('#hmapa');const q=$('#hmapa .cu');q.scrollTop=E[cur].m[1]-q.clientHeight/2}
 $('#bm').onclick=abreMapa;$('#fin').onclick=abreMapa;
-$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(o=>o.setAttribute('aria-selected',o===b));$('#vcap').hidden=b.dataset.v!=='cap';$('#libro').hidden=b.dataset.v==='cap';if(b.dataset.v==='lib')traza($('#libro'))});
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(o=>o.setAttribute('aria-selected',o===b));$('#vcap').hidden=b.dataset.v!=='cap';$('#libro').hidden=b.dataset.v==='cap'});
 const mano=()=>{const z=lee('pw-movil-zurda',false);$('#dock').classList.toggle('zurda',z);$('#app').classList.toggle('zd',z);$('#mano').textContent=z?'Uso la mano derecha':'Uso la mano izquierda'};mano();
 $('#mano').onclick=()=>{graba('pw-movil-zurda',!lee('pw-movil-zurda',false));mano()};
 $('#cero').onclick=()=>{camino=[cur];graba('pw-c1-movil-camino',camino);abreMapa()};
@@ -986,9 +992,20 @@ vuelve('if',['Todos están haciendo bien su trabajo','El cliente sigue esperando
  return`<g opacity="${g}"><path d="M173,48Q173,80 54,136M173,48V136M173,48Q173,80 292,136" fill="none" stroke="${T}" stroke-width="3" stroke-dasharray="4 7"/><rect x="113" y="6" width="120" height="42" fill="#fff" stroke="${T}" stroke-width="4"/>${tx(173,33,'Gerencia',17)}${[86,173,260].map(x=>`<rect x="${x-15}" y="72" width="30" height="36" fill="#fff" stroke="${T}" stroke-width="3.5"/><path d="M${x-7},90l5,6 9,-12" fill="none" stroke="${T}" stroke-width="4"/>`).join('')}</g><g opacity="${o}" fill="none" stroke="${V}" stroke-width="7" stroke-linecap="round"><path d="M0,166H346" stroke-dasharray="1 13"/><path d="M285,196C280,246 190,246 178,202M166,216L177,199L194,210"/><path d="M322,196V254" stroke-dasharray="1 13"/></g>`+X.map((x,i)=>`<rect x="${x}" y="138" width="104" height="56" fill="#fff" stroke="${T}" stroke-width="4"/>${tx(x+52,172,['Operaciones','Comercial','Tecnología'][i],15.5)}<circle cx="${x+96}" cy="138" r="12" fill="${T}"/><path d="M${x+90},138l4,5 8,-10" fill="none" stroke="#fff" stroke-width="3"/>`).join('')+`<g opacity="${o}">${tx(66,226,'espera',17,V)}${tx(230,262,'vuelve atrás',17,V)}<circle cx="318" cy="282" r="21" fill="${M}"/>${tx(288,304,'el cliente',17,'#B8105F','end')}${tx(113,122,'nadie lo mira',16,V)}</g>`});
 
 /* ---------- Tu recorrido: el menú vivo de cada capítulo ---------- */
-const RC=[['CONFIGURAR','¿Qué hace posible actuar juntos?','Lo que organizamos nos organiza'],['ORIENTAR','¿Qué orienta la acción colectiva?','Orientar es tomar decisiones sobre lo (des)conocido'],['DESCUBRIR','¿Qué se puede (des)cubrir?','Actuar también es descubrir'],['VALORAR','¿Dónde emerge el valor?','El valor emerge'],['CONTINUIDAD','¿Qué necesita continuar?','Sin fin – cómo sostener lo que importa'],['RITMO','¿Cómo coexisten los tiempos?','Articular ritmos y calendarios'],['CAPACIDADES','¿Qué podemos llegar a hacer juntos?','Conseguirlo no es lo mismo que ser capaces.']];
+const RC=[['CONFIGURAR','¿Cómo nos organiza lo que organizamos?','Cómo toma forma lo que podemos hacer juntos'],['ORIENTAR','¿Qué orienta la acción colectiva?','Orientar es tomar decisiones sobre lo (des)conocido'],['DESCUBRIR','¿Qué se puede (des)cubrir?','Actuar también es descubrir'],['VALORAR','¿Dónde emerge el valor?','El valor emerge'],['CONTINUIDAD','¿Qué necesita continuar?','Sin fin – cómo sostener lo que importa'],['RITMO','¿Cómo coexisten los tiempos?','Articular ritmos y calendarios'],['CAPACIDADES','¿Qué podemos llegar a hacer juntos?','Conseguirlo no es lo mismo que ser capaces.']];
 const traza=h=>{const p=$('.via',h);if(p&&!quieto){const l=p.getTotalLength();p.animate([{strokeDasharray:l,strokeDashoffset:l},{strokeDasharray:l,strokeDashoffset:0}],{duration:1600,easing:'ease-in-out'})}const n=lee('pw-c1-notas',[]).length,m=$('.mn',h);m.hidden=!n;m.style.display=n?'':'none';m.textContent=n};
-$$('.rec').forEach(h=>{const fondo=h.id==='libro'?h:h.closest('.sc');
+/* menú del libro: una lista simple; f recibe el capítulo tocado. Íconos de Sergio (Organizarnos-menu.html, 2-ene) */
+const IC=[
+'<rect x="4" y="6" width="14" height="14"/><rect x="23" y="22" width="13" height="13"/><path d="M11 20v9h12M18 13h12v9"/>',
+'<circle cx="20" cy="20" r="15"/><path d="M12 28l5-11 11-5-5 11z" fill="currentColor"/>',
+'<path d="M5 20q15-22 30 0-15 22-30 0Z"/><circle cx="20" cy="20" r="5"/>',
+'<path d="M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/>',
+'<path d="M20 20C-2-10-2 50 20 20S42 50 20 20"/>',
+'<path d="M4 17v6m8-14v22m8-26v30m8-23v16m8-11v6"/>',
+'<circle cx="14" cy="14" r="10"/><circle cx="26" cy="14" r="10"/><circle cx="20" cy="25" r="10"/>'];
+const indice=(h,f)=>{h.innerHTML=RC.map(([a,q],i)=>`<li><button${i?' class="luego"':''} aria-label="Capítulo ${i+1}, ${a}. ${q}${i?' Todavía no está disponible':''}"><b>${i+1}</b><span>${q}</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[i]}</svg></button></li>`).join('');$$('button',h).forEach((b,i)=>b.onclick=()=>f(i))};
+indice($('#libro'),i=>{if(!i)return salta(1);toque(12)});$$('#libro .luego').forEach(b=>b.disabled=true);
+$$('.rec').forEach(h=>{const fondo=h.closest('.sc');
  h.innerHTML='<svg aria-hidden="true"></svg><ol>'+RC.map(([a,q,f],i)=>`<li><small>${q}</small>${['<span class="pa">CONFIGURAR</span>','<span class="pa"><button class="dia" role="slider" aria-label="Girar entre día y noche" aria-valuetext="Día"><i></i></button>RIENTAR</span>','<span class="pa per">DESCUBRIR<button aria-label="Desliza para descubrir">⠿</button></span>','<span class="pa">VALORAR</span>','<button class="pa con des" aria-label="CONTINUIDAD. Ordenar las letras sobre el hilo">'+[...'CONTINUIDAD'].map(c=>`<span>${c}</span>`).join('')+'<i></i></button>','<span class="pa">RITMO</span>','<span class="pa">CAPACIDADES</span>'][i]}<em>${f}</em>${i?i===5?'<button class="viv pis" aria-label="Reproducir o pausar los ritmos"><i style="background:#E2197C"></i><i style="background:#19B8D2"></i><i style="background:#6A35C2"></i></button>':'':'<b class="mn" hidden></b><button class="viv tab" aria-label="Arrastra la pieza y suéltala donde encaja"></button>'}</li>`).join('')+'</ol>';
  const L=$$('li',h);
  lienzo(h,(w,H)=>{const a=H/7,P=L.map((l,i)=>[i%2?34:18,H-a*(i+.5)]);L.forEach((l,i)=>l.style.paddingLeft=(i%2?60:44)+'px');const c=(p,q)=>{const m=(p[1]+q[1])/2;return`C${p[0]},${m} ${q[0]},${m} ${q}`};let d='M'+P[0];for(let i=1;i<7;i++)d+=c(P[i-1],P[i]);const s=$(':scope>svg',h);s.setAttribute('viewBox',`0 0 ${w} ${H}`);
