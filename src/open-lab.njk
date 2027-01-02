@@ -1,0 +1,62 @@
+---
+permalink: /open-lab/
+title: Open Lab
+descripcion: Open Lab, un laboratorio sin paredes. Preguntas que se prueban en clases, lecturas y equipos, y que cambian con quien participa.
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} — {{ site.titulo }}</title>
+  <meta name="description" content="{{ descripcion }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:title" content="{{ title }} — {{ site.titulo }}">
+  <meta property="og:description" content="{{ descripcion }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/compartir.png">
+  <meta name="theme-color" content="#B8F400">
+  <link rel="icon" href="/assets/img/iconos/build-a-verse.ico" sizes="32x32">
+  <link rel="icon" href="/assets/img/iconos/build-a-verse.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/iconos/build-a-verse-180.png">
+  <link rel="stylesheet" href="/assets/css/avatar.css">
+  <link rel="stylesheet" href="/assets/css/open-lab.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cab"><a class="volver" href="/"><span>{% set avId = "lab" %}{% include "avatar.njk" %}</span>Volver a las tres puertas</a></header>
+  <main id="contenido">
+    <section class="hero">
+      <div><h1>Open Lab</h1><p class="lema">Un laboratorio sin paredes.</p>
+      <p>Las preguntas se prueban donde pasan las cosas: en un aula, en un equipo, en una lectura compartida. Lo que ocurre ahí cambia la pregunta, y volvemos a probar.</p></div>
+      <div class="dib" aria-hidden="true">{% include "lab-mesa.njk" %}</div>
+    </section>
+    <section class="mesa" aria-labelledby="t-mesa">
+      <h2 id="t-mesa">Lo que hay sobre la mesa</h2>
+      <ul>
+      {%- for e in openlab.ensayos %}
+        <li class="e {{ e.estado }}">
+          <p class="estado">{% if e.estado == "entra" %}Puedes entrar{% elif e.estado == "mesa" %}En marcha{% else %}Pronto{% endif %}</p>
+          {%- if e.dibujo == "social" %}
+          <svg class="ico" viewBox="0 0 220 120" aria-hidden="true"><g stroke="#111" stroke-width="5"><circle cx="62" cy="60" r="46" fill="#00E5F0"/><circle cx="118" cy="60" r="46" fill="#FFE135" fill-opacity=".85"/><circle cx="174" cy="60" r="40" fill="none" stroke-dasharray="9 9"/></g><circle cx="48" cy="58" r="8"/><circle cx="130" cy="58" r="8"/></svg>
+          {%- elif e.dibujo == "bolso" %}
+          <svg class="ico" viewBox="0 0 200 170" aria-hidden="true"><path d="M38 62C40 4 160 4 162 62" fill="none" stroke="#111" stroke-width="9"/><rect x="18" y="58" width="164" height="100" rx="12" fill="#5B16F0"/><path d="M18 58h54v62H18z" fill="#00E5F0"/><path d="M72 58h56v62H72z" fill="#FFE135"/><path d="M128 58h54v62h-54z" fill="#FF2E93"/><path d="M52 104v30M148 104v30" stroke="#111" stroke-width="11"/><rect x="18" y="58" width="164" height="100" rx="12" fill="none" stroke="#111" stroke-width="6"/></svg>
+          {%- endif %}
+          <h3>{{ e.nombre }}</h3><p class="preg">{{ e.pregunta }}</p>
+          {%- if e.texto %}<p>{{ e.texto }}</p>{% endif %}
+          {%- if e.donde %}<p class="donde">{{ e.donde }}</p>{% endif %}
+          {%- if e.enlace %}<a class="ir" href="{{ e.enlace }}">{{ e.accion }} <span aria-hidden="true">→</span></a>{% endif %}
+        </li>
+      {%- endfor %}
+        <li class="e tuya"><h3>Un lugar en la mesa</h3><p class="preg">¿Qué pregunta traes tú?</p><a class="ir" href="{{ site.linkedin }}">Escríbeme <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </section>
+    <section class="huellas" aria-labelledby="t-h">
+      <h2 id="t-h">Últimas huellas</h2>
+      <ol>{% for h in openlab.huellas %}<li><time>{{ h.fecha }}</time><p>{{ h.texto }}</p><span>{{ h.de }}</span></li>{% endfor %}</ol>
+    </section>
+  </main>
+  <footer><span>{{ site.autor }} · sguevara.com</span><span><a href="/build-a-verse/">Build-a-verse</a> · <a href="/tanmayo/">Tanmayo</a></span></footer>
+</body>
+</html>

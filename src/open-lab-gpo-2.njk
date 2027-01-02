@@ -1,0 +1,51 @@
+---
+permalink: /open-lab/gpo-2/
+title: GPO II · Open Lab
+descripcion: Casos de Gerencia de Producción y Operaciones II para tomar posición desde el celular, ordenados en tres bloques.
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} — {{ site.titulo }}</title>
+  <meta name="description" content="{{ descripcion }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:title" content="{{ title }} — {{ site.titulo }}">
+  <meta property="og:description" content="{{ descripcion }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/compartir.png">
+  <meta name="theme-color" content="#FFE135">
+  <link rel="icon" href="/assets/img/iconos/build-a-verse.ico" sizes="32x32">
+  <link rel="icon" href="/assets/img/iconos/build-a-verse.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/iconos/build-a-verse-180.png">
+  <link rel="stylesheet" href="/assets/css/avatar.css">
+  <link rel="stylesheet" href="/assets/css/open-lab.css">
+</head>
+<body class="gpo">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cab"><a class="volver" href="/open-lab/"><span>{% set avId = "lab" %}{% include "avatar.njk" %}</span>Volver al Open Lab</a></header>
+  <main id="contenido">
+    <section class="hero corto"><div><h1>GPO II</h1><p class="lema">Gerencia de Producción y Operaciones II</p>
+      <p>Cada caso termina en una decisión tuya. Se recorre desde el celular y se pone a prueba con otros.</p></div></section>
+    {%- for b in gpo2.bloques %}
+    <section class="bloque" aria-labelledby="b{{ b.n }}">
+      <h2 id="b{{ b.n }}"><small>Bloque {{ b.n }}</small>{{ b.pregunta }}</h2>
+      <ol>
+      {%- for c in b.casos %}
+        <li>{% if c.enlace %}<a class="caso" href="{{ c.enlace }}" data-clave="{{ c.clave }}">{% else %}<div class="caso falta">{% endif %}
+          <b class="n">{{ c.n }}</b><span class="tx"><b>{{ c.nombre }}</b>{% if c.pregunta %}<span>{{ c.pregunta }}</span>{% endif %}</span><span class="est">{% if c.enlace %}Entrar{% else %}Pronto{% endif %}</span>
+        {% if c.enlace %}</a>{% else %}</div>{% endif %}</li>
+      {%- endfor %}
+      </ol>
+    </section>
+    {%- endfor %}
+  </main>
+  <footer><span>{{ site.autor }} · sguevara.com</span><span><a href="/build-a-verse/">Build-a-verse</a> · <a href="/tanmayo/">Tanmayo</a></span></footer>
+  <script>
+    // Si ya escribió algo en un caso en este teléfono, el menú dice «Seguir»
+    document.querySelectorAll("[data-clave]").forEach(function (a) { try { if (localStorage.getItem(a.dataset.clave)) a.querySelector(".est").textContent = "Seguir"; } catch (e) {} });
+  </script>
+</body>
+</html>
