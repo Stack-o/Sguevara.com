@@ -59,18 +59,24 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 #bar{padding-top:11px}#bar #ib{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:30px;background:var(--L);padding:0 12px;white-space:nowrap}#bar #ib svg{width:18px;height:18px;margin:0;flex:none}#ib small{font-size:13px;font-weight:500;color:var(--G)}
 #idx button{display:flex;align-items:center;gap:10px}#idx i{font-style:normal;font-size:13px;color:var(--G);width:20px;flex:none}#idx [aria-current]{background:var(--L)}
 .qres{align-self:flex-start;font-size:15px;font-weight:700;padding:5px 12px;border-radius:30px;margin-bottom:4px}.qres.sl{background:var(--C)}.qres.tp{background:var(--Y)}.cd:has(.qres){justify-content:flex-start}
+#idx h3{font-size:14px;color:var(--V);margin:16px 0 2px}#idx h3:first-child{margin-top:0}
+.tm .pr{background:var(--T);color:#fff;font-weight:900;text-align:center;padding:11px;font-size:18px}.tm .ap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tm .ap>div{background:#fff;border:2.5px solid var(--T);border-top:0;padding:10px 4px 12px;text-align:center}.tm .ap b{display:block;font-size:14px}.tm small{font-size:13px;color:var(--G)}.tm .ap p{display:flex;justify-content:center;gap:4px;margin-top:8px}.tm button{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--T);font-weight:900}.tm .ya{background:var(--C)}.tm .hoy{background:var(--Y);box-shadow:0 0 0 4px var(--V)}.tm [aria-pressed=true]{text-decoration:underline}.tm .say{margin-top:12px}
+.mi{display:grid;gap:8px}.mi p{background:#fff;color:var(--T);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.3}.mi p+p{background:var(--Y);font-weight:700}.mi small{display:block;font-size:13px;font-weight:700;color:var(--G)}.mi p+p small{color:var(--T)}
+#dato{display:grid;gap:14px}.ab{min-height:150px;border:3px dashed currentColor;border-radius:16px;font-weight:900;font-size:22px;padding:16px;width:100%}.vd{background:#fff;color:var(--T);border-radius:20px 20px 20px 4px;padding:18px;font-weight:900;font-size:23px;line-height:1.15;letter-spacing:-.02em}
+#dato .sub{justify-self:start}
 </style></head><body>
 <style>.of{display:grid;gap:9px}.of div{display:flex;justify-content:space-between;align-items:baseline;background:#fff;color:var(--T);border-radius:12px;padding:13px 16px;font-weight:700}.of b{font-size:25px;letter-spacing:-.03em}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri .zn{min-height:78px;font-size:16px;padding:8px 4px}.zn small{display:block;font-size:14px;margin-top:5px}
 .fl{display:grid;gap:7px;border-bottom:1.5px solid rgba(23,20,42,.2);padding-bottom:11px}.fl b{font-size:17px}.fl .seg button{font-size:15px}
 .rq{padding-left:20px;display:grid;gap:4px;font-size:16px;line-height:1.3}.pv{display:grid;gap:9px;padding-bottom:6px}.pv h3{font-size:19px}.chs.os button{border-color:var(--T)}.chs.os [aria-pressed=true]{background:var(--T);color:#fff}
-.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th,.tb td{text-align:right;padding:9px 3px;border-bottom:1px solid #D5CFE0;vertical-align:top}.tb th:first-child{text-align:left}.tb td,.tb tr:first-child th{white-space:nowrap}.esp.tr{grid-template-columns:1fr 1fr}.esp.tr div:first-child{grid-column:1/-1;min-height:84px}.esp.tr div:last-child{background:#fff}</style>
+.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th,.tb td{text-align:right;padding:9px 3px;border-bottom:1px solid #D5CFE0;vertical-align:top}.tb th:first-child{text-align:left}.tb td,.tb tr:first-child th{white-space:nowrap}.esp.tr{grid-template-columns:1fr 1fr}.esp.tr div:first-child{grid-column:1/-1;min-height:84px}.esp.tr div:last-child{background:#fff}.esp.tr b{font-size:20px}.ama .zn[aria-pressed=true]{background:var(--T);color:#fff;border-color:var(--T)}.cia .co span,.ama .co span{color:var(--T)}
+.flu{display:grid;align-content:start}.flu b{font-size:16px;margin-bottom:8px}.flu button{min-height:54px;border:2.5px solid var(--T);border-radius:10px;background:#fff;font-weight:700;font-size:15px;line-height:1.15;padding:6px 8px}.flu button+button{margin-top:16px;position:relative}.flu button+button:before{content:"";position:absolute;left:50%;top:-18.5px;height:16px;width:2.5px;background:var(--T)}.flu [aria-pressed=true]{background:var(--M);color:#fff}</style>
 <div id="app"><main id="feed" tabindex="-1">
 
-<section class="sc" data-n="Proveedores"><span class="t">Bloque 1 · ¿Por qué nos elige el cliente?</span>
+<section class="sc" data-n="Proveedores" data-g="Preparar"><span class="t">Bloque 1 · ¿Por qué nos elige el cliente?</span>
 <h1 style="font-size:clamp(36px,11.4vw,54px)">Proveedores</h1><p class="say" style="font-size:20px">Tres ofertas, dos restaurantes</p>
 <div class="st"><svg viewBox="0 0 320 180" style="max-width:320px;width:100%;margin:auto" role="img" aria-label="Un camión de reparto cargado con cajas de tres colores"><g stroke="#17142A" stroke-width="6" stroke-linejoin="round"><path d="M14 34h190v104H14z" fill="#fff"/><path d="M30 86h48v44H30z" fill="#19B8D2"/><path d="M84 86h48v44H84z" fill="#F7DF4F"/><path d="M138 86h48v44h-48z" fill="#E2197C"/><path d="M57 42h48v44H57z" fill="#F7DF4F"/><path d="M111 42h48v44h-48z" fill="#19B8D2"/><path d="M204 66h54l44 40v32h-98z" fill="#6A35C2"/><path d="M222 80h30l24 24h-54z" fill="#fff"/><circle cx="66" cy="142" r="21" fill="#17142A"/><circle cx="250" cy="142" r="21" fill="#17142A"/></g><circle cx="66" cy="142" r="8" fill="#fff"/><circle cx="250" cy="142" r="8" fill="#fff"/></svg></div>
-<p class="say" style="color:var(--V)">¿En qué decidimos competir?</p><p class="nota">Sube con el pulgar. Lo que escribes se guarda solo en este teléfono.</p></section>
+<p class="say" style="color:var(--V);font-size:20px">¿En qué decidimos competir?</p><p class="nota">Sube con el pulgar. Lo que escribes se guarda solo en este teléfono.</p></section>
 
 <section class="sc cia" data-n="Al mirar"><span class="t">Al mirar</span><h2>Tu restaurante necesita pollo. Por ahora solo conoces el precio.</h2>
 <p>Bs por kilo. ¿A quién le comprarías?</p><div class="st"><div class="tri" data-e="ini"></div></div>
@@ -82,25 +88,22 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 <div class="cd"><span class="qres sl">Santa Lucía</span><b>Su mañana</b>Necesita los pollos a las 9:00. Si llegan tarde pierde 60 ventas, y cada una le deja Bs 40. A veces un pedido de empresa, confirmado 24 horas antes, sube el día a 110 pollos.</div>
 <div class="cd"><span class="qres tp">Tío Pepe</span><b>Almuerzo de domingo</b>Abre solo los domingos y las familias van a pasar un buen rato. Su pedido habitual es de 80 pollos de 2 kg.</div>
 <div class="cd"><span class="qres tp">Tío Pepe</span><b>Sus domingos fuertes</b>Con reservas y eventos puede vender hasta 160. Lo sabe el viernes al mediodía y recibe el sábado al mediodía. Cada pollo vendido le deja Bs 80 antes de pagar el pollo.</div></div></div>
-<p class="nota">Datos ilustrativos.</p><p><a href="https://miro.com/app/board/uXjVEAQBYEI=/?moveToWidget=3458764694179263643" target="_blank" rel="noopener">Abrir la lectura en Miro</a></p></section>
+<p class="nota">Datos ilustrativos.</p></section>
 
-<section class="sc" data-n="La promesa de Santa Lucía"><span class="t">La promesa · Santa Lucía</span><h2>¿Qué compra quien pasa a buscar su almuerzo?</h2>
-<div class="st" style="gap:14px"><label class="nt">Vuelve por…<textarea data-k="sVuelve"></textarea></label><label class="nt b">No volvería si…<textarea data-k="sNo"></textarea></label></div></section>
+<section class="sc lil" data-n="Sigue el pollo"><span class="t">El flujo</span><h2>Si el pollo llega tarde o no alcanza, ¿dónde se corta primero?</h2>
+<p class="nota">Toca un paso en cada restaurante.</p><div class="two" id="flu"></div>
+<label class="nt">A Santa Lucía vuelven porque…<textarea data-k="sVuelve"></textarea></label><label class="nt b">A Tío Pepe vuelven porque…<textarea data-k="tVuelve"></textarea></label></section>
 
-<section class="sc" data-n="La promesa de Tío Pepe"><span class="t">La promesa · Tío Pepe</span><h2>¿Y una familia que reservó su mesa del domingo?</h2>
-<div class="st" style="gap:14px"><label class="nt">Vuelve por…<textarea data-k="tVuelve"></textarea></label><label class="nt b">No volvería si…<textarea data-k="tNo"></textarea></label></div>
-<p class="say">¿Le piden lo mismo a su proveedor de pollo?</p></section>
+<section class="sc vio" data-n="La cafetería"><span class="t">Un andamio</span><h2>«Hay que ser buenos en todo». ¿Por qué eso no es una estrategia?</h2>
+<div class="st"><div data-caf></div></div><p class="say" style="font-size:20px">Calificar te deja en la lista. Ganar hace que te elijan.</p></section>
 
-<section class="sc lil" data-n="Las tres ofertas"><span class="t">Las ofertas</span><h2>Mira una dimensión a la vez.</h2><div class="chs os" id="dim"></div><p id="dq" class="nota"></p><div class="of" id="ofs"></div>
-<label class="nt d">¿Qué oferta cambia más cuando dejas de mirar el precio?<textarea data-k="mira"></textarea></label></section>
+<section class="sc lil" data-n="Las tres ofertas"><span class="t">Las ofertas</span><h2>Mira una dimensión a la vez.</h2><div class="chs os" id="dim"></div><p id="dq" class="nota"></p><div class="st" style="justify-content:flex-start"><div class="of" id="ofs"></div></div></section>
 
-<section class="sc" data-n="Quién puede servir a Santa Lucía"><span class="t">Antes de comparar · Santa Lucía</span><h2>¿Quién puede entrar a la comparación?</h2>
-<ul class="rq"><li>Registro sanitario vigente</li><li>Variación de peso de ±150 g por pollo como máximo</li><li>Acepta cambios con 24 horas de anticipación o menos</li><li>Puede entregar hasta 110 pollos en un día</li></ul>
-<div data-f="S" style="display:grid;gap:11px"></div><label class="nt c">El dato que me hizo decidir<textarea data-k="sFil"></textarea></label><div style="display:flex;gap:8px"><button class="sub" data-a="of">Ver ofertas</button><button class="sub" data-a="cal">¿Te trabas?</button></div></section>
-
-<section class="sc" data-n="Quién puede servir a Tío Pepe"><span class="t">Antes de comparar · Tío Pepe</span><h2>¿Y a Tío Pepe?</h2>
-<ul class="rq"><li>Registro sanitario vigente</li><li>Variación de peso de ±250 g por pollo como máximo</li><li>Al menos 85 % de entregas a tiempo</li><li>Acepta cambios con 24 horas de anticipación</li></ul>
-<div data-f="T" style="display:grid;gap:11px"></div><label class="nt c">El dato que me hizo decidir<textarea data-k="tFil"></textarea></label><div style="display:flex;gap:8px"><button class="sub" data-a="of">Ver ofertas</button><button class="sub" data-a="cal">¿Te trabas?</button></div></section>
+<section class="sc" data-n="Quién califica"><span class="t">Calificar</span><h2>¿Quién se queda en la lista de cada uno?</h2>
+<div class="seg" id="zf"><button data-z="S">Santa Lucía</button><button data-z="T">Tío Pepe</button></div>
+<div data-zf="S" style="display:grid;gap:14px"><ul class="rq"><li>Registro sanitario vigente</li><li>Variación de peso de ±150 g por pollo como máximo</li><li>Acepta cambios con 24 horas de anticipación o menos</li><li>Puede entregar hasta 110 pollos en un día</li></ul><div data-f="S" style="display:grid;gap:11px"></div></div>
+<div data-zf="T" style="display:grid;gap:14px"><ul class="rq"><li>Registro sanitario vigente</li><li>Variación de peso de ±250 g por pollo como máximo</li><li>Al menos 85 % de entregas a tiempo</li><li>Acepta cambios con 24 horas de anticipación</li></ul><div data-f="T" style="display:grid;gap:11px"></div></div>
+<div style="display:flex;gap:8px"><button class="sub" data-a="of">Ver ofertas</button><button class="sub" data-a="caf">¿Te trabas?</button></div></section>
 
 <section class="sc" data-n="Un día en Santa Lucía"><span class="t">La evidencia · Bs por día</span><h2>¿Cuánto le cuesta abastecerse, contando los retrasos?</h2><p>Un día habitual. El teléfono suma lo que escribes; no te dirá si está bien.</p>
 <div data-n2="S" style="display:grid;gap:16px"></div><div style="display:flex;gap:8px"><button class="sub" data-a="of">Ver ofertas</button><button class="sub" data-a="ret">¿Te trabas?</button></div></section>
@@ -108,31 +111,39 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:88%;margin:auto 
 <section class="sc" data-n="Un domingo en Tío Pepe"><span class="t">La evidencia · Bs por domingo</span><h2>¿Cuánto margen puede ganar un domingo fuerte?</h2><p>El teléfono multiplica tus dos números.</p>
 <div data-n2="T" style="display:grid;gap:16px"></div><div style="display:flex;gap:8px"><button class="sub" data-a="of">Ver ofertas</button><button class="sub" data-a="mar">¿Te trabas?</button></div></section>
 
-<section class="sc ama" data-n="Tus números juntos"><span class="t">La evidencia</span><h2>¿Le conviene el mismo proveedor a los dos?</h2>
-<p class="say">Santa Lucía · costo del día</p><div id="bS" style="display:grid;gap:10px"></div><p class="say">Tío Pepe · margen del domingo</p><div id="bT" style="display:grid;gap:10px"></div>
-<label class="nt" style="background:#fff">¿Qué pesa en esta decisión y no aparece en las barras?<textarea data-k="fuera"></textarea></label></section>
+<section class="sc ama" data-n="Decide"><span class="t">Decide con lo que sabes hoy</span><h2>¿Quién gana para cada uno?</h2>
+<p class="say">Santa Lucía · costo del día</p><div id="bS" style="display:grid;gap:10px"></div><div class="tri" data-e="finS"></div>
+<p class="say">Tío Pepe · margen del domingo</p><div id="bT" style="display:grid;gap:10px"></div><div class="tri" data-e="finT"></div>
+<label class="nt" style="background:#fff">Lo sostengo con este número…<textarea data-k="nS"></textarea></label><label class="nt" style="background:#fff">Pesa, pero no aparece en las barras…<textarea data-k="fuera"></textarea></label></section>
 
-<section class="sc osc" data-n="Qué tendría que cambiar"><span class="t">Pon a prueba tu cuenta</span><h2>¿Qué tendría que pasar para que cambies de proveedor?</h2>
+<section class="sc osc" data-n="Hasta dónde se sostiene"><span class="t">Pon a prueba tu decisión</span><h2>¿Hasta dónde se sostiene?</h2>
 <div class="chs" id="sup"></div><div><p class="big" id="sv"></p><input type="range" id="sr" aria-label="Valor del supuesto"><p class="nota" id="sh"></p></div><div id="b2" style="display:grid;gap:12px"></div><p class="say" id="sm" aria-live="polite"></p>
-<label class="nt">¿Qué tan probable te parece? ¿Por qué?<textarea data-k="prob"></textarea></label></section>
+<label class="nt">Cambiaría de decisión si…<textarea data-k="cam"></textarea></label></section>
 
-<section class="sc cia" data-n="Del otro lado"><span class="t">Cambia de lado</span><h2>Ahora diriges uno de los tres proveedores. Este año solo puedes mejorar una cosa.</h2>
-<div class="st" style="gap:14px"><label class="nt">Soy el proveedor… y mejoraría…<textarea data-k="lMej"></textarea></label><label class="nt b">Con eso gano a clientes que…<textarea data-k="lGana"></textarea></label><label class="nt c">Y dejo ir a los que…<textarea data-k="lDeja"></textarea></label></div></section>
+<section class="sc lil" data-n="Un dato nuevo" data-g="Plenaria"><span class="t">En la plenaria</span><h2>Ya decidiste. Ahora llega un dato nuevo.</h2>
+<button class="ab" id="rev">Abrir el dato</button>
+<div id="dato" hidden><p class="vd">Al Proveedor 1 le acaban de aprobar el registro sanitario.</p><div id="pv1" style="display:grid;gap:10px"></div><button class="sub" data-a="of">Ver ofertas</button>
+<p class="say">Santa Lucía · costo del día</p><div id="pS" style="display:grid;gap:10px"></div><div class="tri" data-e="nueS"></div><p class="say">Tío Pepe · margen del domingo</p><div id="pT" style="display:grid;gap:10px"></div><div class="tri" data-e="nueT"></div>
+<label class="nt">Mantengo o cambio porque…<textarea data-k="nuS"></textarea></label></div></section>
 
-<section class="sc" data-n="Decide"><span class="t">Decide</span><h2>Santa Lucía le compra a…</h2><div class="tri" data-e="finS"></div><label class="nt">El número que la sostiene<textarea data-k="nS"></textarea></label>
-<h2>Tío Pepe le compra a…</h2><div class="tri" data-e="finT"></div><label class="nt b">El número que la sostiene<textarea data-k="nT"></textarea></label><label class="nt c">Lo que descarté antes de mirar el precio<textarea data-k="desc"></textarea></label><label class="nt d">Cambiaría de decisión si…<textarea data-k="cam"></textarea></label></section>
+<section class="sc" data-n="Del otro lado"><span class="t">Cambia de silla</span><h2>Diriges el Proveedor 2. No cambiaste nada, pero ahora compites con uno más.</h2>
+<div class="st" style="gap:14px"><label class="nt">Este año mejoraría…<textarea data-k="lMej"></textarea></label><label class="nt c">Y dejaría ir a los clientes que…<textarea data-k="lDeja"></textarea></label></div></section>
 
-<section class="sc vio" data-n="Al volver a mirar"><span class="t">Al volver a mirar</span><h2>¿Qué pasó con tu primera elección?</h2>
+<section class="sc vio" data-n="Al volver a mirar" data-g="Conectar"><span class="t">Al volver a mirar</span><h2>¿Qué sostuviste y qué cambiaste?</h2>
 <div class="esp tr"><div><span>Al mirar solo el precio</span><b id="v0"></b></div><div><span>Santa Lucía</span><b id="v1"></b></div><div><span>Tío Pepe</span><b id="v2"></b></div></div><p class="nota" id="vp"></p>
 <div class="st"><label class="nt">¿Qué ves ahora que al principio no veías?<textarea data-k="veo"></textarea></label></div></section>
 
-<section class="sc ama" data-n="Tu emprendimiento"><span class="t">Tu emprendimiento</span><h2>¿En qué compite el tuyo?</h2>
-<div class="st" style="gap:14px"><label class="nt" style="background:#fff">Me eligen por…<textarea data-p="elige"></textarea></label><label class="nt" style="background:#fff">Por eso renuncio a…<textarea data-p="renuncia"></textarea></label><label class="nt" style="background:#fff">Dale la vuelta a tu frase. ¿Alguien podría ganar haciendo lo opuesto?<textarea data-p="opuesto"></textarea></label></div>
-<p class="nota">Las dos primeras frases te esperan en Timbuk2, en este mismo teléfono.</p><p><a href="https://www.youtube.com/watch?v=iuYlGRnC7J8" target="_blank" rel="noopener">Video: un plan no es una estrategia</a></p></section>
+<section class="sc lil" data-n="El tablero maestro"><span class="t">Tablero maestro · bloque 1</span><h2>Competir es elegir.</h2>
+<div class="tm" data-tm="1"></div><div class="mi"><p><small>Lo que confundíamos</small>Hacerlo todo bien y comprar lo más barato</p><p><small>Ganador ≠ calificador</small>Elegir en qué ganar, con qué calificar y a qué renunciar</p></div>
+<label class="nt" style="background:#fff">¿A qué cliente renuncia el proveedor que elige servir a Santa Lucía?<textarea data-k="tmq"></textarea></label></section>
 
-<section class="sc" data-n="Para la plenaria"><span class="t">Para la plenaria</span><h2>Compáralo con tu grupo y lleguen con una posición.</h2>
+<section class="sc ama" data-n="Tu emprendimiento"><span class="t">Tu emprendimiento</span><h2>¿En qué compite el tuyo?</h2>
+<div class="st" style="gap:14px"><label class="nt" style="background:#fff">Me eligen por…<textarea data-p="elige"></textarea></label><label class="nt" style="background:#fff">Por eso renuncio a…<textarea data-p="renuncia"></textarea></label><label class="nt" style="background:#fff">Dale la vuelta a tu frase. ¿Alguien podría ganar haciendo lo opuesto?<textarea data-p="opuesto"></textarea></label></div></section>
+
+<section class="sc" data-n="Lo que te llevas"><span class="t">Lo que te llevas</span><h2>¿Puede un proveedor ganar a los dos? Timbuk2 lo intenta.</h2>
+<a class="btn" style="background:var(--V)" href="/open-lab/gpo-2/timbuk2/">Seguir con Timbuk2</a>
 <div id="res"></div><button class="btn" id="cop">Copiar mi resumen</button><p class="nota" id="cm" aria-live="polite">Copia el resumen antes de cambiar de teléfono o borrar el navegador.</p>
-<a class="btn" style="background:var(--V)" href="/open-lab/gpo-2/timbuk2/">Seguir con Timbuk2</a><a class="btn" href="/open-lab/gpo-2/">Volver a los casos</a><button class="sub" id="bor">Borrar lo que escribí</button></section>
+<button class="sub" id="bor">Borrar lo que escribí</button></section>
 </main>
 <nav id="bar" aria-label="Recorrido"><a href="/open-lab/gpo-2/" aria-label="Volver a todos los casos">Casos</a><button id="ib" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>Menú</span><small id="nPant"></small></button><div id="pg"><i></i></div><button id="up" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button id="dn" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></nav>
 <dialog id="dlg"><div class="dl" id="dc"></div></dialog></div>
@@ -156,14 +167,29 @@ const fe=$('#feed'),S=$$('.sc');let ac=0;
 const ve=i=>{const s=S[Math.max(0,Math.min(S.length-1,i))];fe.scrollTo({top:s.offsetTop,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const mira=()=>{const y=fe.scrollTop+fe.clientHeight*.4;ac=S.reduce((a,s,i)=>s.offsetTop<=y?i:a,0);$('#pg i').style.width=ac/(S.length-1)*100+'%';$('#nPant').textContent=`${ac+1} de ${S.length}`};fe.onscroll=mira;
 $('#up').onclick=()=>ve(ac-1);$('#dn').onclick=()=>ve(ac+1);
-$('#ib').onclick=()=>{abre(`<h2>¿A dónde quieres ir?</h2><button class="btn" id="irIni">↑ Ir al principio</button><div id="idx">${S.map((s,i)=>`<button data-i="${i}" ${i===ac?'aria-current="true"':''}><i>${i+1}</i>${s.dataset.n}</button>`).join('')}</div>`);$('#irIni').onclick=()=>{dlg.close();ve(0)};$$('#idx button').forEach(b=>b.onclick=()=>{dlg.close();ve(+b.dataset.i)})};
+$('#ib').onclick=()=>{abre(`<h2>¿A dónde quieres ir?</h2><button class="btn" id="irIni">↑ Ir al principio</button><div id="idx">${S.map((s,i)=>`${s.dataset.g?`<h3>${s.dataset.g}</h3>`:''}<button data-i="${i}" ${i===ac?'aria-current="true"':''}><i>${i+1}</i>${s.dataset.n}</button>`).join('')}</div>`);$('#irIni').onclick=()=>{dlg.close();ve(0)};$$('#idx button').forEach(b=>b.onclick=()=>{dlg.close();ve(+b.dataset.i)})};
 $('#cop').onclick=async()=>{const t=$('#res').textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const r=document.createRange();r.selectNodeContents($('#res'));const g=getSelection();g.removeAllRanges();g.addRange(r);try{ok=document.execCommand('copy')}catch(e){}}$('#cm').textContent=ok?'Copiado. Pégalo en el chat de tu grupo.':'No se pudo copiar. El texto quedó seleccionado: cópialo a mano.'};
 $('#bor').onclick=()=>{abre('<h2>¿Borrar lo que escribiste?</h2><p>Se borra lo de este caso y las frases de tu emprendimiento en este teléfono. No se puede recuperar.</p><button class="btn" id="si">Sí, borrar</button>');$('#si').onclick=()=>{try{localStorage.removeItem(K);localStorage.removeItem(KP)}catch(e){}p={};$$('textarea,[data-c]').forEach(a=>{a.value='';if(a.tagName==='TEXTAREA')a.style.height=''});alBorrar();dlg.close();$('#cm').textContent='Listo, se borró.'}};
 
-/* ofertas: mismos datos y mismo orden que 01 A en Miro, sin nombres de empresas reales */
+/* andamio 1 · calificar y ganar (mismo texto que _generadores/andamios/contenido.py, and01) */
+const CAF=[['Ponte de cliente','Cerca de tu oficina hay tres cafeterías. Las tres son limpias, abren temprano y cobran parecido.','¿Cuál eliges?'],['Lo que te deja en la lista','Si una está sucia, ni la miras. Pero estar limpia no hace que la elijas: las tres lo están.','¿Qué te hace elegir?'],['Lo que inclina la elección','Tienes diez minutos y una de ellas entrega en dos. Vas a esa.','¿Todos eligen igual?'],['Otro cliente, otra razón','Quien va a reunirse una hora busca mesa y silencio. Que entreguen en dos minutos le da igual.','¿Se puede ganar con los dos?'],['Elegir es renunciar','Entregar en dos minutos pide menú corto y pocas mesas. Lo mismo que gana a un cliente pierde al otro.','']];
+const caf=k=>`<div class="hs" tabindex="0" aria-label="Cinco tarjetas. Desliza de lado">${CAF.map(([t,x,q])=>`<div class="${k}"><b>${t}</b><span>${x}</span>${q?`<span style="color:var(--V);font-weight:700">${q}</span>`:''}</div>`).join('')}</div>`;
+$$('[data-caf]').forEach(e=>e.innerHTML=caf('cd'));
+const cafe=()=>`<h2>La cafetería</h2>${caf('pz')}<p class="say">Calificar te deja en la lista. Ganar hace que te elijan.</p>`;
+
+/* tablero maestro del bloque 1: la promesa sobre tres apoyos (_generadores/tablero-maestro/gen_bloque1.py) */
+const TM=[['Proveedores','¿En qué decidimos competir?'],['Timbuk2','¿Qué operación necesita nuestra promesa?'],['IKEA','¿Cómo hacemos económicamente viable esa promesa?'],['Pizza USA','¿Cómo convertimos la promesa en desempeño?'],['Producto y proceso','¿Qué proceso puede sostener ese desempeño?']];
+$$('[data-tm]').forEach(e=>{const h=+e.dataset.tm;e.innerHTML=`<div class="pr">La promesa al mercado</div><div class="ap">${[['Competitiva','Elegir',[1]],['Viable','Diseñar',[2,3]],['Realizable','Cumplir',[4,5]]].map(([a,b,n])=>`<div><b>${a}</b><small>${b}</small><p>${n.map(i=>`<button data-i="${i}" class="${i===h?'hoy':i<h?'ya':''}" aria-label="${i}. ${TM[i-1][0]}">${i}</button>`).join('')}</p></div>`).join('')}</div><p class="say" aria-live="polite"></p>`;
+const q=i=>{$('.say',e).textContent=`${i} · ${TM[i-1][0]}: ${TM[i-1][1]}`;$$('button',e).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};$$('button',e).forEach(b=>b.onclick=()=>q(+b.dataset.i));q(h)});
+
+/* plenaria: la variable del día queda cerrada hasta que alguien la abre */
+const dato=()=>{$('#dato').hidden=!d.rev;$('#rev').hidden=!!d.rev};
+$('#rev').onclick=()=>{d.rev=1;gu();pinta()};
+
+/* ofertas: mismos datos y mismo orden que el tablero de clase 01 A, sin nombres de empresas reales */
 const PV=['Proveedor 1','Proveedor 2','Proveedor 3'];
 const DIM=[['Costo','Bs por kilo',['18,20','19,80','20,60']],['Confiabilidad','Entregas a tiempo',['90 %','98 %','93 %']],['Calidad','Variación de peso por pollo',['± 150 g','± 80 g','± 120 g']],['Rapidez','Tiempo mínimo para modificar el pedido',['24 h','24 h','12 h']],['Flexibilidad','Aumento máximo sobre el pedido habitual',['+20 %','+15 %','+100 %']],['Registro','Registro sanitario',['en trámite','vigente','vigente']]];
-const prep=()=>{for(const k of['f','c'])d[k]||={};d.f.S||={};d.f.T||={}};prep();
+const prep=()=>{for(const k of['f','c','w'])d[k]||={};d.f.S||={};d.f.T||={}};prep();
 $$('[data-e]').forEach(c=>{const k=c.dataset.e;c.innerHTML=PV.map((n,i)=>`<button class="zn" data-i="${i}">${n}${k==='ini'?`<small>Bs ${DIM[0][2][i]}</small>`:''}</button>`).join('');$$('button',c).forEach(b=>b.onclick=()=>{d[k]=+b.dataset.i;gu();pinta()})});
 let di=0;$('#dim').innerHTML=DIM.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');$$('#dim button').forEach(b=>b.onclick=()=>{di=+b.dataset.i;pinta()});
 
@@ -171,44 +197,57 @@ let di=0;$('#dim').innerHTML=DIM.map((x,i)=>`<button data-i="${i}">${x[0]}</butt
 $$('[data-f]').forEach(c=>{const z=c.dataset.f;c.innerHTML=PV.map((n,i)=>`<div class="fl"><b>${n}</b><div class="seg" role="group" aria-label="${n}"><button data-i="${i}" data-v="1">Entra</button><button data-i="${i}" data-v="0">Queda fuera</button></div></div>`).join('');$$('button',c).forEach(b=>b.onclick=()=>{d.f[z][b.dataset.i]=+b.dataset.v;gu();pinta()})});
 const entra=z=>[0,1,2].filter(i=>d.f[z][i]!==0);
 
+/* flujo: dónde se corta en cada restaurante */
+const FL={S:['Santa Lucía',['Pide el pollo','Lo recibe a las 9:00','Lo cocina','Entrega en 25 minutos']],T:['Tío Pepe',['Pide el viernes','Lo recibe el sábado','Lo cocina el domingo','Sirve la mesa']]};
+$('#flu').innerHTML=Object.entries(FL).map(([z,[n,L]])=>`<div class="flu" role="group" aria-label="${n}"><b>${n}</b>${L.map((x,i)=>`<button data-w="${z}" data-i="${i}">${x}</button>`).join('')}</div>`).join('');
+$$('[data-w]').forEach(b=>b.onclick=()=>{d.w[b.dataset.w]=+b.dataset.i;gu();pinta()});
+
 /* cuentas: la página no guarda resultados */
 const PR=DIM[0][2],CU={S:[['a','Compra del día',i=>`200 kg, a Bs ${PR[i]} el kilo`],['b','Pérdida esperada por retrasos',i=>`Bs 2.400 por retraso. Llega a tiempo ${DIM[1][2][i]} de las veces`]],T:[['a','Pollos que podría vender',i=>`Pedido habitual de 80, aumento máximo de ${DIM[4][2][i]}. Tope: 160`],['b','Margen por pollo',i=>`Bs 80, menos 2 kg a Bs ${PR[i]}`]]};
 for(const z of['S','T'])$(`[data-n2=${z}]`).innerHTML=PV.map((n,i)=>`<div class="pv" data-pv="${i}"><h3>${n}</h3>${CU[z].map(([k,t,x])=>`<label class="co"><span><b>${t}</b>${x(i)}</span><input inputmode="decimal" autocomplete="off" data-c="${z+i+k}" placeholder="0"></label>`).join('')}<p class="tot"><span>Tu total</span><b></b></p></div>`).join('')+'<p class="say" hidden>Dejaste fuera a los tres. Vuelve al paso anterior y revisa quién entra.</p>';
-$$('[data-c]').forEach(i=>{i.value=d.c[i.dataset.c]??'';i.oninput=()=>{d.c[i.dataset.c]=i.value;gu();pinta()}});
-const val=(z,i,F={})=>{const a=num(d.c[z+i+'a']),b=num(d.c[z+i+'b']);if(a===null||b===null)return null;return z==='S'?a+b*(F.r??1):Math.min(a,F.q??1e9)*b};
-const barras=(z,F)=>{const L=entra(z).map(i=>[i,val(z,i,F)]),m=Math.max(1,...L.map(x=>x[1]||0));return L.map(([i,v])=>`<div class="br"><div><span>${PV[i]}</span><span>${v===null?'Falta la cuenta':'Bs '+f2(v)}</span></div><div class="bb"><i style="width:${(v||0)/m*100}%;background:${['var(--C)','var(--M)','var(--V)'][i]}"></i></div></div>`).join('')||'<p>No dejaste entrar a ninguno.</p>'};
+/* el Proveedor 1 vuelve a la cuenta en la plenaria: mismas casillas, en otro lugar */
+$('#pv1').innerHTML=['S','T'].map(z=>`<b>Proveedor 1 · ${FL[z][0]}</b>`+CU[z].map(([k,t,x])=>`<label class="co"><span><b>${t}</b>${x(0)}</span><input inputmode="decimal" autocomplete="off" data-c="${z}0${k}" placeholder="0"></label>`).join('')).join('');
+$$('[data-c]').forEach(i=>{const k=i.dataset.c;i.value=d.c[k]??'';i.oninput=()=>{d.c[k]=i.value;$$(`[data-c="${k}"]`).forEach(o=>{if(o!==i)o.value=i.value});gu();pinta()}});
+const val=(z,i,F={})=>{const a=num(d.c[z+i+'a']),b=num(d.c[z+i+'b']);if(a===null||b===null)return null;return z==='S'?(F.a?.[i]??a)+b*(F.r??1):Math.min(a,F.q??1e9)*b};
+const barras=(z,F)=>{const L=(F?.E??entra(z)).map(i=>[i,val(z,i,F)]),m=Math.max(1,...L.map(x=>x[1]||0));return L.map(([i,v])=>`<div class="br"><div><span>${PV[i]}</span><span>${v===null?'Falta la cuenta':'Bs '+f2(v)}</span></div><div class="bb"><i style="width:${(v||0)/m*100}%;background:${['var(--C)','var(--M)','var(--V)'][i]}"></i></div></div>`).join('')||'<p>No dejaste entrar a ninguno.</p>'};
 /* primero según el criterio de cada restaurante: menor costo o mayor margen */
 const primero=(z,F)=>{const L=entra(z).map(i=>[i,val(z,i,F)]);if(L.length<2||L.some(x=>x[1]===null))return null;return L.reduce((a,b)=>(z==='S'?b[1]<a[1]:b[1]>a[1])?b:a)[0]};
-const SU=[{n:'Santa Lucía: costo de un retraso',z:'S',b:2400,a:0,t:8000,s:100,u:v=>`Bs ${f0(v)} por retraso`,h:'Dato inicial: Bs 2.400.',F:v=>({r:v/2400})},{n:'Tío Pepe: ventas del domingo',z:'T',b:160,a:60,t:160,s:1,u:v=>`${f0(v)} pollos`,h:'Dato inicial: hasta 160 pollos.',F:v=>({q:v})}];
+const SU=[{n:'Santa Lucía: costo de un retraso',z:'S',b:2400,a:0,t:8000,s:100,u:v=>`Bs ${f0(v)} por retraso`,h:'Dato inicial: Bs 2.400.',F:v=>({r:v/2400})},{n:'Santa Lucía: precio del Proveedor 2',z:'S',b:19.8,a:18,t:24,s:.1,u:v=>`Bs ${f2(v)} por kilo`,h:'Dato inicial: Bs 19,80.',F:v=>({a:{1:200*v}})},{n:'Tío Pepe: ventas del domingo',z:'T',b:160,a:60,t:160,s:1,u:v=>`${f0(v)} pollos`,h:'Dato inicial: hasta 160 pollos.',F:v=>({q:v})}];
 let su=0,sv=SU.map(x=>x.b);const sr=$('#sr');$('#sup').innerHTML=SU.map((x,i)=>`<button data-i="${i}">${x.n}</button>`).join('');
 const ponS=i=>{su=i;const x=SU[i];sr.min=x.a;sr.max=x.t;sr.step=x.s;sr.value=sv[i];pinta()};
 $$('#sup button').forEach(b=>b.onclick=()=>ponS(+b.dataset.i));sr.oninput=()=>{sv[su]=+sr.value;pinta()};
 
+let zf='S';$$('#zf button').forEach(b=>b.onclick=()=>{zf=b.dataset.z;pinta()});
 const pinta=()=>{
+ $$('#zf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zf));$$('[data-zf]').forEach(e=>e.hidden=e.dataset.zf!==zf);
+ for(const z of['S','T'])$('#p'+z).innerHTML=barras(z,{E:[...new Set([0,...entra(z)])]});
  $$('[data-e]').forEach(c=>$$('button',c).forEach((b,i)=>b.setAttribute('aria-pressed',d[c.dataset.e]===i)));
  $$('#dim button').forEach((b,i)=>b.setAttribute('aria-pressed',i===di));$('#dq').textContent=DIM[di][1];$('#ofs').innerHTML=PV.map((n,i)=>`<div><span>${n}</span><b>${DIM[di][2][i]}</b></div>`).join('');
  $$('[data-f]').forEach(c=>$$('button',c).forEach(b=>b.setAttribute('aria-pressed',d.f[c.dataset.f][b.dataset.i]===+b.dataset.v)));
  for(const z of['S','T']){const c=$(`[data-n2=${z}]`),en=entra(z);$$('[data-pv]',c).forEach((q,i)=>{q.hidden=!en.includes(i);const v=val(z,i);$('.tot b',q).textContent=v===null?'—':f2(v)});c.lastElementChild.hidden=en.length>0;$('#b'+z).innerHTML=barras(z)}
  const x=SU[su],v=sv[su],F=x.F(v),a=primero(x.z),b=primero(x.z,F);$$('#sup button').forEach((q,i)=>q.setAttribute('aria-pressed',i===su));$('#sv').textContent=x.u(v);sr.setAttribute('aria-valuetext',x.u(v));$('#sh').textContent=x.h;$('#b2').innerHTML=barras(x.z,F);
  const cr=x.z==='S'?'menor costo':'mayor margen';$('#sm').textContent=entra(x.z).length<2?'Necesitas al menos dos proveedores en la comparación.':a===null?'Completa tus cuentas para probar.':a===b?`El de ${cr} sigue siendo el mismo.`:`Aquí cambia el de ${cr}.`;
+ $$('[data-w]').forEach(b=>b.setAttribute('aria-pressed',d.w[b.dataset.w]===+b.dataset.i));dato();
  const P=i=>i==null?'Sin elegir':PV[i],o=t=>(t||'').trim()||'—',fu=z=>[0,1,2].filter(i=>d.f[z][i]===0).map(P).join(', ')||'ninguno',nu=z=>entra(z).map(i=>{const q=val(z,i);return `${P(i)} ${q===null?'—':'Bs '+f2(q)}`}).join(' · ')||'—';
- $('#v0').textContent=P(d.ini);$('#v1').textContent=P(d.finS);$('#v2').textContent=P(d.finT);$('#vp').textContent=d.iniPor?`Escribiste: «${d.iniPor}»`:'';
+ $('#v0').textContent=P(d.ini);const pa=(a,b)=>b==null||a===b?P(a):`${P(a)} → ${P(b)}`;$('#v1').textContent=pa(d.finS,d.nueS);$('#v2').textContent=pa(d.finT,d.nueT);$('#vp').textContent=d.iniPor?`Escribiste: «${d.iniPor}»`:'';
  $('#res').textContent=`PROVEEDORES · MI POSICIÓN
 
-Santa Lucía le compra a: ${P(d.finS)}
-Número: ${o(d.nS)}
-Tío Pepe le compra a: ${P(d.finT)}
-Número: ${o(d.nT)}
-Descarté antes del precio: ${o(d.desc)}
+Al mirar el precio: ${P(d.ini)}
+Santa Lucía: ${P(d.finS)}
+Tío Pepe: ${P(d.finT)}
+Lo sostengo con: ${o(d.nS)}
+Costo del día: ${nu('S')}
+Margen del domingo: ${nu('T')}
+Fuera de la cuenta: ${o(d.fuera)}
 Cambiaría si: ${o(d.cam)}
 
-Fuera para Santa Lucía: ${fu('S')}
-Costo del día: ${nu('S')}
-Fuera para Tío Pepe: ${fu('T')}
-Margen del domingo: ${nu('T')}
-No está en la cuenta: ${o(d.fuera)}
+Con el dato nuevo
+Santa Lucía: ${P(d.nueS)}
+Tío Pepe: ${P(d.nueT)}
+Porque: ${o(d.nuS)}
 
-Al principio elegí: ${P(d.ini)}
+Competir es elegir
+Quien sirve a Santa Lucía renuncia a: ${o(d.tmq)}
 Lo que ahora veo: ${o(d.veo)}
 
 Mi emprendimiento
@@ -219,11 +258,11 @@ Lo opuesto: ${o(p.opuesto)}`};
 /* andamios: siempre con otro producto */
 const caja=L=>`<div class="hs" tabindex="0">${L.map(([t,b,x,r])=>`<div class="pz"><small>${t}</small><b>${b}</b>${x.map(y=>`<p>${y}</p>`).join('')}${r?`<span class="r">${r}</span>`:''}</div>`).join('')}</div><p class="nota">Desliza de lado. Cifras ilustrativas.</p>`;
 const AN={of:()=>`<h2>Las tres ofertas</h2><table class="tb"><tr><th></th><th>Prov. 1</th><th>Prov. 2</th><th>Prov. 3</th></tr>${DIM.map(x=>`<tr><th>${x[0]}<br><span style="font-weight:400">${x[1]}</span></th>${x[2].map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table>`,
-cal:()=>`<h2>Primero quién entra, después quién gana</h2>${caja([['Una clínica compra guantes','Lo que exige',['Certificado médico vigente.','Entrega en 48 horas o menos.']],['Paso 1','Marca A: la más barata',['Entrega en 24 horas: cumple.','No tiene certificado: no cumple.','Basta un requisito sin cumplir. No se compara su precio.'],'Queda fuera'],['Paso 2','Marcas B y C',['Las dos tienen certificado y entregan en 48 horas.','Cumplir no las hace ganar: las deja competir.'],'Entran'],['Paso 3','¿Qué decide entre B y C?',['Recién aquí la clínica mira lo que más le importa a ella.','Otra clínica, con las mismas dos marcas, podría elegir distinto.']]])}`,
+caf:cafe,
 ret:()=>`<h2>Poner un retraso en bolivianos</h2>${caja([['Una cafetería compra leche','Lo que paga',['40 litros al día, a Bs 7 el litro.','40 × 7'],'Bs 280'],['De porcentaje a riesgo','Llega a tiempo 90 % de las veces',['Las demás veces llega tarde: 100 % − 90 % = 10 %.','10 % es 0,10.'],'0,10'],['Lo que pierde','Cada retraso le cuesta Bs 300',['No pasa todos los días: pasa 1 de cada 10.','En promedio, por día: 300 × 0,10'],'Bs 30'],['Juntos','Costo esperado de un día',['280 + 30'],'Bs 310']])}`,
 mar:()=>`<h2>Cuánto puede vender y cuánto le queda</h2>${caja([['Una florería en un día fuerte','¿Cuántos ramos consigue?',['Pide 50 ramos. Su proveedor puede aumentar 30 %.','30 % es 0,30. 50 × 1,30 = 65 ramos.']],['El tope','¿Cuántos puede vender?',['Consigue 65, pero ese día solo le compran 60.','Cuenta el menor de los dos.'],'60 ramos'],['Por ramo','¿Cuánto le queda?',['Cada ramo le deja Bs 25 antes de pagar las flores.','Usa 3 tallos a Bs 4: 3 × 4 = Bs 12.','25 − 12'],'Bs 13'],['Juntos','Margen del día',['60 × 13'],'Bs 780']])}`};
 $$('[data-a]').forEach(b=>b.onclick=()=>abre(AN[b.dataset.a]()));
-const alBorrar=()=>{d={};prep();sv=SU.map(x=>x.b);ponS(0)};
+const alBorrar=()=>{zf='S';d={};prep();sv=SU.map(x=>x.b);ponS(0)};
 ponS(0);
 
 $$('textarea').forEach(a=>{if(a.value)alto(a)});mira();
