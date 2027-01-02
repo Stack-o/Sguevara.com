@@ -36,7 +36,7 @@ export default function (eleventyConfig) {
 
   // Open Lab · GPO II: casos para celular (páginas autónomas) → /open-lab/gpo-2/<caso>/. El menú es src/open-lab-gpo-2.njk
   // Fuente: actualizacion-clases/ops2-estrategia/2-preparacion-docente/semana-1/capitulo-movil/fuente (gen.py <repo>)
-  for (const caso of ["proveedores", "timbuk2", "ikea"]) {
+  for (const caso of ["proveedores", "timbuk2", "ikea", "pizza-usa"]) {
     eleventyConfig.addPassthroughCopy({ [`src/_open-lab-${caso}`]: `open-lab/gpo-2/${caso}` });
     eleventyConfig.ignores.add(`src/_open-lab-${caso}/**`);
   }

@@ -5,7 +5,7 @@
       { "n": 1, "nombre": "Proveedores", "pregunta": "¿En qué decidimos competir?", "enlace": "/open-lab/gpo-2/proveedores/", "clave": "ops2-b1-proveedores" },
       { "n": 2, "nombre": "Timbuk2", "pregunta": "¿Qué operación necesita nuestra promesa?", "enlace": "/open-lab/gpo-2/timbuk2/", "clave": "ops2-b1-timbuk2" },
       { "n": 3, "nombre": "IKEA", "pregunta": "¿Cómo hacemos económicamente viable esa promesa?", "enlace": "/open-lab/gpo-2/ikea/", "clave": "ops2-b1-ikea" },
-      { "n": 4, "nombre": "Pizza USA", "pregunta": "¿Cómo convertimos la promesa en desempeño?" },
+      { "n": 4, "nombre": "Pizza USA", "pregunta": "¿Cómo convertimos la promesa en desempeño?", "enlace": "/open-lab/gpo-2/pizza-usa/", "clave": "ops2-b1-pizza-usa" },
       { "n": 5, "nombre": "Producto y proceso", "pregunta": "¿Qué proceso puede sostener ese desempeño?" } ] },
     { "n": 2, "pregunta": "¿Cuánto podemos entregar bien?", "casos": [
       { "n": 6, "nombre": "Casino" }, { "n": 7, "nombre": "Kristen's I" }, { "n": 8, "nombre": "Kristen's II" }, { "n": 9, "nombre": "Tesla" }, { "n": 10, "nombre": "Hank Kolb" } ] },
